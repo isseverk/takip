@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 20
     environment:
       name: github-pages
-      url: ${{ steps.yayin.outputs.page_url }}
+      url: ${{ steps.yayin1.outputs.page_url || steps.yayin2.outputs.page_url || steps.yayin3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
 
@@ -97,5 +97,30 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
-      - id: yayin
+
+      # GitHub'ın bilinen hatası (actions/deploy-pages#451): az önce yüklenen sayfa paketi
+      # birkaç saniye "bulunamadı" görünebiliyor. Önce bekle, olmazsa iki kez daha dene;
+      # ancak üç deneme de başarısız olursa çalışma hata verir ve e-posta gelir.
+      - name: Paketin görünmesini bekle
+        run: sleep 15
+      - name: Yayınla (1. deneme)
+        id: yayin1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Tekrar denemeden önce bekle
+        if: steps.yayin1.outcome == 'failure'
+        run: sleep 45
+      - name: Yayınla (2. deneme)
+        id: yayin2
+        if: steps.yayin1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Son denemeden önce bekle
+        if: steps.yayin2.outcome == 'failure'
+        run: sleep 90
+      - name: Yayınla (son deneme)
+        id: yayin3
+        if: steps.yayin2.outcome == 'failure'
         uses: actions/deploy-pages@v5
