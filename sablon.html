@@ -323,7 +323,7 @@ footer a{color:var(--soluk)}
             <li>En altta <b>Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
             <li>Ad: <code>Takip uygulaması</code>. Süre: en uzununu seç.</li>
             <li><b>Repository access → Only select repositories →</b> <code>takip</code> deposunu seç.</li>
-            <li><b>Permissions → Repository permissions</b> bölümünde <b>Contents: Read and write</b> seç. "Şimdi kontrol et" düğmesi için <b>Actions: Read and write</b> da seçebilirsin.</li>
+            <li><b>Permissions → Repository permissions</b> bölümünde <b>Contents: Read and write</b> seç.</li>
             <li><b>Generate token</b>'a bas, çıkan <code>github_pat_…</code> yazısını kopyalayıp yukarıya yapıştır.</li>
           </ol>
         </details>
@@ -340,7 +340,7 @@ footer a{color:var(--soluk)}
     <div class="kart">
       <div class="ayar">
         <h3>Şimdi kontrol et</h3>
-        <p>Kontroller normalde yarım saatte bir kendiliğinden yapılır. Beklemek istemezsen hemen başlatabilirsin.</p>
+        <p>Uygulamayı açtığında akış yarım saatten eskiyse kontrol kendiliğinden başlar. İstersen buradan da başlatabilirsin.</p>
         <button class="dugme" id="simdiBtn">Kontrolü başlat</button>
         <div class="durum-yazi" id="simdiDurum"></div>
       </div>
@@ -824,7 +824,7 @@ footer a{color:var(--soluk)}
       const yeni = await r.json();
       const degisti = yeni.olusturma !== V.olusturma;
       V = yeni; veriHazirla(); hepsiniCiz();
-      if (!sessiz) tost(degisti ? "Akış güncellendi" : "Akış zaten güncel");
+      if (!sessiz) tost(await kontrolGerekirse(true) ? "Yeni yazılar aranıyor, 1–2 dakika içinde gelir" : degisti ? "Akış güncellendi" : "Akış zaten güncel");
     } catch (e) {
       if (!sessiz) tost(navigator.onLine === false ? "İnternet yok — son kaydedilen akış gösteriliyor" : "Yenilenemedi, biraz sonra tekrar dene");
     } finally { b.classList.remove("donuyor"); }
@@ -939,17 +939,21 @@ footer a{color:var(--soluk)}
     $("dahaBtn").hidden = liste.length <= durum.limit;
 
     const yeniSay = ogeler.filter(yeniMi).length;
-    const ds = $("durumSatir"); ds.replaceChildren();
-    ds.append("Son kontrol " + onceki(new Date(V.olusturma)));
-    if (yeniSay) ds.append(el("span",{class:"yeni-rozet", text: yeniSay + " yeni"}));
+    durumSatirCiz();
     document.title = (yeniSay ? `(${yeniSay}) ` : "") + V.baslik;
     rozetler();
+  }
+  function durumSatirCiz(){
+    const yeniSay = ogeler.filter(yeniMi).length;
+    const ds = $("durumSatir"); ds.replaceChildren();
+    ds.append(kontrolSuruyor() ? "Yeni yazılar aranıyor…" : "Son kontrol " + onceki(new Date(V.olusturma)));
+    if (yeniSay) ds.append(el("span",{class:"yeni-rozet", text: yeniSay + " yeni"}));
   }
   function rozetler(){
     const okunmamisYeni = ogeler.filter(o => yeniMi(o) && !okunanlar.has(o.id)).length;
     const r = $("akisRozet"); r.hidden = !okunmamisYeni; r.textContent = okunmamisYeni > 99 ? "99+" : okunmamisYeni;
     if ("setAppBadge" in navigator) { try { okunmamisYeni ? navigator.setAppBadge(okunmamisYeni) : navigator.clearAppBadge(); } catch(e){} }
-    const sorun = (V.denetim||[]).filter(d => d.durum && d.durum !== "tamam").length + bekleyenOneriler().length;
+    const sorun = (V.denetim||[]).filter(d => d.durum && d.durum !== "tamam" && !denetimGizli(d)).length + bekleyenOneriler().length;
     const k = $("kaynakRozet"); k.hidden = !sorun; k.textContent = sorun;
   }
 
@@ -1033,11 +1037,23 @@ footer a{color:var(--soluk)}
     if (!$("yazarLevha").open) $("yazarLevha").showModal();
   }
 
+  // "30 gün gösterme" denmiş yazar uyarısı; durum değişirse (ör. sessiz → erişilemiyor) yeniden görünür
+  function denetimGizli(d){
+    const g = depo.al("denetim_gizli", {})[d.ad];
+    return !!g && g.durum === d.durum && Date.now() - g.z < 30*864e5;
+  }
+  function denetimGizle(d, gizle){
+    const g = depo.al("denetim_gizli", {});
+    if (gizle) g[d.ad] = {durum: d.durum, z: Date.now()}; else delete g[d.ad];
+    const acikti = !!document.querySelector("#denetimUyari details[open]");
+    depo.yaz("denetim_gizli", g); denetimCiz(); rozetler();
+    const det = document.querySelector("#denetimUyari details"); if (det) det.open = acikti;
+  }
   function denetimCiz(){
     const D = V.denetim || [];
     const ikon = {tamam:"✓", sessiz:"!", bos:"!", kismen:"!", erisilemiyor:"✗", tasinmis_olabilir:"⇄"};
     const sinif = d => d === "tamam" || !d ? "tamam" : (d === "erisilemiyor" || d === "tasinmis_olabilir") ? "hata" : "uyari";
-    const sorunlu = D.filter(d => d.durum && d.durum !== "tamam");
+    const sorunlu = D.filter(d => d.durum && d.durum !== "tamam" && !denetimGizli(d));
     const kutu = $("denetimUyari"); kutu.replaceChildren();
     if (sorunlu.length){
       const det = el("details",{class:"uyari-kutu"}, el("summary",{text:`⚠ ${sorunlu.length} yazar için takip listesini kontrol et`}));
@@ -1047,6 +1063,8 @@ footer a{color:var(--soluk)}
         const o = (d.oneriler||[])[0];
         if (o && o.ornek_link) li.append(" — ", el("a",{href:o.ornek_link, target:"_blank", rel:"noopener", text:"örnek yazı"}));
         li.append(el("button",{class:"dugme", type:"button", text:"Düzelt", onclick: () => { sekmeAc("kaynaklar"); durum.kaynakAra = d.ad; $("kaynakAra").value = d.ad; kaynaklarCiz(); }}));
+        li.append(el("button",{class:"dugme", type:"button", text:"30 gün gösterme", onclick: () => { denetimGizle(d, true);
+          tost(`${d.ad} uyarısı 30 gün gizlendi`, 7000, {yazi:"Geri al", fn: () => denetimGizle(d, false)}); }}));
         ul.append(li);
       }
       det.append(ul);
@@ -1143,6 +1161,56 @@ footer a{color:var(--soluk)}
     if (r.status === 403) return "Anahtarın bu işlem için izni yok (Contents: Read and write gerekli).";
     if (r.status === 404) return "Depo bulunamadı. Depo adını ve anahtarın bu depoya erişimi olduğunu kontrol et.";
     return "GitHub hatası: " + r.status;
+  }
+  // ───────── AÇILIŞTA KONTROL
+  // GitHub yarım saatlik otomatik çalışmayı günde bir-iki kereye kadar seyreltebiliyor. Bu yüzden akış eskiyse
+  // kontrolü uygulama başlatır (repository_dispatch; anahtarın Contents izni yeter) ve sonucu bekleyip gösterir.
+  const KONTROL = {eski: 30*60e3, eskiElle: 5*60e3, sure: 8*60e3, ara: 15*60e3, hazir: false, z: null};
+  // başlatılmış ama sonucu (yeni veri.json) henüz gelmemiş kontrol
+  function bekleyenKontrol(){
+    const k = depo.al("kontrol", null), gecen = k ? Date.now() - k.bas : -1;
+    return k && k.olusturma === V.olusturma && gecen >= 0 && gecen < 6*3600e3 ? k : null;
+  }
+  function kontrolSuruyor(){ const k = bekleyenKontrol(); return !!k && Date.now() - k.bas < KONTROL.sure; }
+  async function kontrolBaslat(){
+    let r;
+    try { r = await GH.istek(`/repos/${GH.depo()}/dispatches`, {method:"POST", body: JSON.stringify({event_type:"kontrol"})}); }
+    catch(e){ throw new Error("GitHub'a ulaşılamadı. İnternet bağlantını kontrol et."); }
+    if (!r.ok) throw new Error(hataMetni(r));
+    depo.yaz("kontrol", {bas: Date.now(), olusturma: V.olusturma});
+    depo.yaz("kontrol_deneme", {z: Date.now(), hata: ""});
+    kontrolIzle();
+  }
+  // akış eskiyse kontrol başlatır; kontrol sürüyorsa true döner. elle: ↻ düğmesi ya da aşağı çekme
+  async function kontrolGerekirse(elle){
+    if (!HTTP || !GH.bagli() || navigator.onLine === false) return false;
+    if (kontrolSuruyor()){ kontrolIzle(); return true; }
+    if (Date.now() - new Date(V.olusturma).getTime() < (elle ? KONTROL.eskiElle : KONTROL.eski)) return false;
+    if (!elle && Date.now() - (depo.al("kontrol_deneme", {}).z || 0) < KONTROL.ara) return false;
+    const deneme = {z: Date.now(), hata: ""};
+    depo.yaz("kontrol_deneme", deneme);
+    try { await kontrolBaslat(); return true; }
+    catch(e){ depo.yaz("kontrol_deneme", Object.assign(deneme, {hata: e.message})); gecikmeCiz(); return false; }
+  }
+  function kontrolIzle(){
+    clearTimeout(KONTROL.z); gecikmeCiz();
+    if (!kontrolSuruyor() || document.visibilityState !== "visible") return;
+    const gecen = Date.now() - bekleyenKontrol().bas;
+    KONTROL.z = setTimeout(kontrolYokla, Math.max(75e3 - gecen, 12e3));   // çalışma en az bir dakika sürüyor
+  }
+  async function kontrolYokla(){
+    let yeni = null;
+    try { const r = await fetch("veri.json?t=" + Date.now(), {cache: "no-store"}); if (r.ok) yeni = await r.json(); } catch(e){}
+    if (!yeni || yeni.olusturma === V.olusturma){ kontrolIzle(); return; }
+    const onceki_ = new Set(ogeler.map(o => o.id));
+    V = yeni; veriHazirla(); gecikmeCiz();
+    const say = ogeler.filter(o => !onceki_.has(o.id)).length;
+    // aşağıda bir şey okunuyorsa ekranı altından kaydırma; "Göster"e basınca yenilensin
+    const mesgul = window.scrollY > 200 || !!document.querySelector("dialog[open]");
+    if (!mesgul) hepsiniCiz();
+    if (!say) tost("Kontrol bitti, yeni yazı yok");
+    else if (mesgul) tost(`${say} yeni yazı geldi`, 15000, {yazi: "Göster", fn: () => { hepsiniCiz(); sekmeAc("akis"); }});
+    else tost(`${say} yeni yazı geldi`);
   }
   const b64 = { coz(s){ const b = atob(s.replace(/\n/g,"")); return new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))); },
     kodla(s){ const by = new TextEncoder().encode(s); let x = ""; for (let i = 0; i < by.length; i += 0x8000) x += String.fromCharCode.apply(null, by.subarray(i, i + 0x8000)); return btoa(x); } };
@@ -1610,12 +1678,11 @@ footer a{color:var(--soluk)}
   $("simdiBtn").addEventListener("click", async () => {
     const s = $("simdiDurum");
     if (!GH.bagli()){ s.className = "durum-yazi kotu"; s.textContent = "Önce GitHub bağlantısını kur."; return; }
+    if (kontrolSuruyor()){ s.className = "durum-yazi"; s.textContent = "Kontrol zaten sürüyor, birazdan biter."; return; }
     s.className = "durum-yazi"; s.textContent = "Başlatılıyor…";
     try {
-      const r = await GH.istek(`/repos/${GH.depo()}/actions/workflows/takip.yml/dispatches`, {method:"POST", body: JSON.stringify({ref:"main"})});
-      if (r.status === 204){ s.className = "durum-yazi iyi"; s.textContent = "✓ Kontrol başladı. 3–5 dakika sonra akışı yenile."; }
-      else if (r.status === 403 || r.status === 404){ s.className = "durum-yazi kotu"; s.textContent = "Anahtarın bunun için izni yok. Anahtar ayarlarında Actions: Read and write iznini ekle."; }
-      else throw new Error(hataMetni(r));
+      await kontrolBaslat();
+      s.className = "durum-yazi iyi"; s.textContent = "✓ Kontrol başladı. 1–2 dakika içinde akış kendiliğinden yenilenecek.";
     } catch(e){ s.className = "durum-yazi kotu"; s.textContent = e.message; }
   });
   $("okunduSifirla").addEventListener("click", () => {
@@ -1676,7 +1743,8 @@ footer a{color:var(--soluk)}
   // uygulama arka plandan dönünce sessizce yenile
   let sonYenileme = Date.now();
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && Date.now() - sonYenileme > 3*60e3){ sonYenileme = Date.now(); yenile(true); esitle(); }
+    if (document.visibilityState === "visible" && Date.now() - sonYenileme > 3*60e3){ sonYenileme = Date.now(); yenile(true).then(() => kontrolGerekirse(false)); esitle(); }
+    else if (document.visibilityState === "visible") kontrolIzle();   // yarım kalan beklemeyi sürdür
     if (document.visibilityState === "hidden" && ES.zamanlayici) esitle();   // bekleyen değişikliği kaçırmadan gönder
   });
 
@@ -1686,15 +1754,24 @@ footer a{color:var(--soluk)}
   veriHazirla();
   function gecikmeCiz(){
     const k = $("gecikmeUyari"); k.replaceChildren();
+    durumSatirCiz();
     const saat = (Date.now() - new Date(V.olusturma).getTime()) / 3600e3;
-    if (!(saat > 2)) return;
-    const depoAdi = GH.depo();
+    const bagli = HTTP && GH.bagli(), cevrimdisi = navigator.onLine === false;
+    if (!(saat > (bagli || cevrimdisi ? 2 : 18)) || kontrolSuruyor()) return;
+    if (bagli && !cevrimdisi && !KONTROL.hazir) return;   // açılıştaki deneme henüz bitmedi
+    const hata = depo.al("kontrol_deneme", {}).hata;
+    const metin = cevrimdisi ? "İnternet bağlantın yok; son kaydedilen akışı görüyorsun."
+      : !bagli ? "GitHub otomatik kontrolleri seyrek yapıyor. Bu cihazda GitHub bağlantısını kurarsan uygulama her açıldığında kendisi kontrol eder."
+      : hata ? "Kontrol başlatılamadı: " + hata
+      : bekleyenKontrol() ? "Kontrol başlatıldı ama sonucu gelmedi. GitHub'da geçici bir arıza olabilir."
+      : "Yeni yazılara henüz bakılamadı.";
+    const dugmeler = el("div",{style:"margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"});
+    if (!cevrimdisi && bagli) dugmeler.append(el("button",{class:"dugme", type:"button", text:"Tekrar dene", onclick: () => yenile(false)}));
+    if (!cevrimdisi && (!bagli || hata)) dugmeler.append(el("button",{class:"dugme", type:"button", text:"Ayarlar'ı aç", onclick: () => sekmeAc("ayarlar")}));
+    if (!cevrimdisi && bagli && !hata) dugmeler.append(el("a",{class:"dugme", style:"text-decoration:none", href:`https://github.com/${GH.depo()}/actions`, target:"_blank", rel:"noopener", text:"GitHub'da çalışmalara bak"}));
     k.append(el("div",{class:"uyari-kutu", style:"display:block"},
       el("b",{text:`⏸ Son kontrol ${onceki(new Date(V.olusturma))} yapıldı`}),
-      el("div",{style:"font-size:13.5px;margin-top:4px",
-        text: navigator.onLine === false ? "İnternet bağlantın yok; son kaydedilen akışı görüyorsun." :
-          "Kontroller normalde yarım saatte bir yapılır. GitHub'daki otomatik çalışma durmuş ya da hata vermiş olabilir."}),
-      depoAdi ? el("div",{style:"margin-top:8px"}, el("a",{class:"dugme", style:"text-decoration:none;display:inline-block", href:`https://github.com/${depoAdi}/actions`, target:"_blank", rel:"noopener", text:"GitHub'da çalışmalara bak"})) : null));
+      el("div",{style:"font-size:13.5px;margin-top:4px", text: metin}), dugmeler));
   }
   function hepsiniCiz(){ gecikmeCiz(); akisCiz(); denetimCiz(); saglikCiz(); kurCiz(); if (durum.sekme === "kaynaklar") kaynaklarCiz(); if (durum.sekme === "ayarlar") ayarlarCiz(); if (durum.sekme === "bulten") bultenCiz(); rozetler(); }
   hepsiniCiz();
@@ -1716,7 +1793,7 @@ footer a{color:var(--soluk)}
     if (p.get("ekle")) ekleAc();
     history.replaceState(null, "", location.pathname);
   }
-  if (HTTP) setTimeout(() => yenile(true), 400);
+  if (HTTP) setTimeout(() => yenile(true).then(() => kontrolGerekirse(false)).finally(() => { KONTROL.hazir = true; gecikmeCiz(); }), 400);
   if (HTTP) setTimeout(() => esitle(), 1500);
 })();
 </script>
