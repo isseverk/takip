@@ -186,6 +186,18 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "barış terkoğlu",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-terkoglu",
+          "etiket": "Cumhuriyet",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -503,9 +515,9 @@
       "aciklama": "Notbir, 12punto"
     },
     "barış terkoğlu": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:19:03+00:00",
-      "aciklama": "Cumhuriyet, 12punto · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
+      "durum": "bulundu",
+      "zaman": "2026-12-18T23:39:27.965Z",
+      "aciklama": "Cumhuriyet (onaylandı)"
     },
     "akif beki": {
       "durum": "bulunamadi",
@@ -648,76 +660,6 @@
         }
       ],
       "aciklama": "Notbir, 12punto"
-    },
-    "barış terkoğlu": {
-      "zaman": "2026-12-18T23:19:03+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-terkoglu",
-          "etiket": "Cumhuriyet",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "cumhuriyet.com.tr sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "Patronların mahkemeleri mahkemelerin patronları Senin sözün bir onunki bir, onun biri senin birinden daha ağır…",
-                "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-terkoglu/patronlarin-mahkemeleri-mahkemelerin-patronlari-2565572",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Bu kamunun düzeni müzeni yok! Zorbalıkla camdan vitrin kuranın düşmanı gerçeğin çakıltaşlarıdır.",
-                "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-terkoglu/bu-kamunun-duzeni-muzeni-yok-2564658",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Şehitlik vurgunu da siyasete dayandı İnanmaya hazır birileri varsa her şeyi tesadüfle açıklamak mümkündür. Türkiye ilk…",
-                "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-terkoglu/sehitlik-vurgunu-da-siyasete-dayandi-2563552",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|cumhuriyet.com.tr"
-        },
-        {
-          "tur": "sayfa",
-          "url": "https://12punto.com.tr/haberleri/baris-terkoglu",
-          "etiket": "12punto",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "12punto.com.tr sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "YENİ Parti'den istifa eden Deniz Yavuzyılmaz'ın sessizliği dikkat çekti: Özgür Özel'in telefonlarına da çıkmıyor",
-                "url": "https://12punto.com.tr/gundem/yeni-partiden-istifa-eden-deniz-yavuzyilmazin-sessizligi-dikkat-cekti-ozgur-ozelin-telefonlarina-da-cikmiyor-172382",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Barış Terkoğlu'ndan Hasan Mezarcı paylaşımı: Eşi, 'Yahuda Havari' ile evlendi",
-                "url": "https://12punto.com.tr/gundem/baris-terkoglundan-hasan-mezarci-paylasimi-esi-yahuda-havari-ile-evlendi-161337",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Son Dakika: Gözaltına alınan Emekli Albay Orkun Özeller hakkında karar",
-                "url": "https://12punto.com.tr/gundem/son-dakika-gozaltina-alinan-emekli-albay-orkun-ozeller-hakkinda-karar-159937",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|12punto.com.tr"
-        }
-      ],
-      "aciklama": "Cumhuriyet, 12punto · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
     },
     "soli özel": {
       "zaman": "2026-12-18T23:26:42+00:00",
@@ -953,6 +895,9 @@
     ],
     "yıldıray oğur": [
       "site|serbestiyet.com"
+    ],
+    "barış terkoğlu": [
+      "site|12punto.com.tr"
     ]
   },
   "ad_esleme": {
