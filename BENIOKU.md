@@ -3,8 +3,8 @@
 Takip ettiğin yazarların yeni köşe yazılarını, YouTube videolarını, podcast bölümlerini, Bluesky ve Telegram paylaşımlarını, Ekşi Sözlük entry'lerini ve Instagram paylaşımlarını tek bir yerde toplar. Telefonuna uygulama olarak kurulur.
 
 Uygulamanın üç ekranı var:
-- **Akış:** Yeni içerikler en üstte, gün gün ayrılmış halde. Bir yazarın adına dokununca o yazarın sayfası açılır. Yazar filtresi, arama ve okundu işareti var. Yazar satırında **‹ ›** oklarıyla kayabilir ya da **☰ Yazar seç**'e dokunup listeden (isimle süzerek) seçebilirsin. Okunmuş bir yazının kartındaki **↺ Okunmadı yap** onu yeniden okunmamış yapar; Sağ üstteki **✓✓** görünenlerin hepsini okundu, yanındaki **◉** hepsini okunmadı sayar; ikisinden sonra da çıkan **Geri al** ile işlemi geri alabilirsin. Aşağı çekince yenilenir, internet yokken de son akışı gösterir. Kontroller 2 saatten uzun süredir yapılmadıysa en üstte uyarı çıkar.
-- **Günün özeti (☀ düğmesi):** Son 24 saatte, 3 günde ya da 7 günde gelenler kişiye göre toplu halde, yapay zekâ özetleriyle.
+- **Akış:** Yeni içerikler en üstte, gün gün ayrılmış halde. Bir yazarın adına dokununca o yazarın sayfası açılır. Yazar filtresi, arama ve okundu işareti var. Yazar satırında **‹ ›** oklarıyla kayabilir ya da **☰ Yazar seç**'e dokunup listeden (isimle süzerek) seçebilirsin. Okunmuş bir yazının kartındaki **↺ Okunmadı yap** onu yeniden okunmamış yapar. Aşağı çekince yenilenir (bilgisayarda **F5**), internet yokken de son akışı gösterir. Kontroller 2 saatten uzun süredir yapılmadıysa en üstte uyarı çıkar.
+- **Günün özeti:** Son 24 saatte, 3 günde ya da 7 günde gelenler kişiye göre toplu halde. Ana ekrandaki Takip simgesine uzun basıp **Günün özeti**'ni seçerek açılır.
 - **Kaynaklar:** Yazar ya da kanal ekleyip çıkarırsın, bir kaynağın adresini değiştirirsin, bir kişinin adını düzeltirsin (⋯ → **Adını düzelt**). Telefonda YouTube'da ya da Chrome'da açtığın bir sayfayı **Paylaş → Takip** ile doğrudan ekleyebilirsin.
 - **Ayarlar:** GitHub bağlantısı, cihazlar arası eşitleme ve "şimdi kontrol et" düğmesi.
 
@@ -163,6 +163,16 @@ Akış sayfasının en altındaki **"Kaynakların durumu"** bölümüne bak:
 - ! işareti, sayfanın açıldığını ama yazı bulunamadığını gösterir. Bu durumda site tasarımı ya da adresi değişmiş olabilir.
 
 Bilgisayarında `python takip.py --kontrol` komutunu çalıştırırsan her kaynağın kaç öğe bulduğunu ve ilk birkaç başlığı listeler. Bu komut hiçbir şey kaydetmez.
+
+## "Takip Akışım requires the following app: Chrome" uyarısı (Android)
+
+Takip, telefonda Chrome'un üzerinde çalışır. Bu uyarı, telefon Chrome'u bulamadığında ya da Chrome devre dışı olduğunda çıkar; program daha açılmadan geldiği için programdaki bir hatadan kaynaklanmaz.
+
+1. Telefonu yeniden başlat ve Takip'i yeniden aç (Chrome o sırada güncelleniyor olabilir).
+2. Uyarıdaki **INSTALL**'a bas. Play Store'da Chrome sayfası açılır: **Etkinleştir**, **Yükle** ya da **Güncelle** yazıyorsa ona bas.
+3. Olmazsa **Ayarlar → Uygulamalar → Chrome → Etkinleştir**.
+
+Chrome'un verilerini silme: GitHub anahtarı ve eşitleme parolası orada durur. Silindiyse Takip'in **Ayarlar** ekranından ikisini yeniden gir.
 
 ## Dosyalar
 

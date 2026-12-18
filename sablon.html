@@ -45,16 +45,11 @@ header .kap{padding-bottom:2px}
 h1{font:600 22px/1.1 var(--serif);margin:0;letter-spacing:-.01em;flex:1;min-width:0}
 .durum-satir{font-size:12.5px;color:var(--soluk);margin-top:3px;font-family:var(--sans);font-weight:400}
 .yeni-rozet{display:inline-block;background:var(--yeni-acik);color:var(--yeni);font-weight:600;border-radius:99px;padding:1px 8px;margin-left:6px}
-.ikon-dugme{width:40px;height:40px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kart);display:grid;place-items:center;cursor:pointer;flex:none}
-.ikon-dugme svg{width:20px;height:20px}
-.ikon-dugme[aria-pressed=true]{background:var(--vurgu-acik);color:var(--vurgu);border-color:var(--vurgu)}
-.ikon-dugme.donuyor svg{animation:don 0.9s linear infinite}
-@keyframes don{to{transform:rotate(360deg)}}
 .dugme{border:1px solid var(--cizgi);background:var(--kart);border-radius:10px;padding:8px 12px;font-size:14.5px;cursor:pointer}
 .dugme.ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff;font-weight:600}
 .dugme.tehlike{color:var(--hata)}
 .dugme:disabled{opacity:.5}
-.dugme:active,.ikon-dugme:active{transform:translateY(1px)}
+.dugme:active{transform:translateY(1px)}
 .filtreler{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .filtreler::-webkit-scrollbar{display:none}
 .cip{flex:none;border:1px solid var(--cizgi);background:var(--kart);border-radius:99px;padding:5px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
@@ -243,18 +238,6 @@ footer a{color:var(--soluk)}
   <div class="kap">
     <div class="ust">
       <h1><span id="baslik">__BASLIK__</span><div class="durum-satir" id="durumSatir"></div></h1>
-      <button class="ikon-dugme" id="bultenBtn" title="Günün özeti" aria-label="Günün özeti">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-      <button class="ikon-dugme" id="yenileBtn" title="Yenile" aria-label="Yenile">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-      </button>
-      <button class="ikon-dugme" id="okunduBtn" title="Görünenlerin hepsini okundu say" aria-label="Hepsini okundu say">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5l4.5 4.5L15 8.5"/><path d="M9.5 15.5L11 17l8.5-8.5"/></svg>
-      </button>
-      <button class="ikon-dugme" id="okunmadiBtn" title="Görünenlerin hepsini okunmadı say" aria-label="Hepsini okunmadı say">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
-      </button>
     </div>
     <div id="akisUst">
       <input class="arama" id="arama" type="search" placeholder="Başlıkta veya yazarda ara…" autocomplete="off">
@@ -817,7 +800,7 @@ footer a{color:var(--soluk)}
 
   async function yenile(sessiz){
     if (!HTTP) { if (!sessiz) location.reload(); return; }
-    const b = $("yenileBtn"); b.classList.add("donuyor");
+    if (!sessiz) tost("Yenileniyor…", 15000);
     try {
       const r = await fetch("veri.json?t=" + Date.now(), {cache: "no-store"});
       if (!r.ok) throw new Error(r.status);
@@ -827,7 +810,7 @@ footer a{color:var(--soluk)}
       if (!sessiz) tost(await kontrolGerekirse(true) ? "Yeni yazılar aranıyor, 1–2 dakika içinde gelir" : degisti ? "Akış güncellendi" : "Akış zaten güncel");
     } catch (e) {
       if (!sessiz) tost(navigator.onLine === false ? "İnternet yok — son kaydedilen akış gösteriliyor" : "Yenilenemedi, biraz sonra tekrar dene");
-    } finally { b.classList.remove("donuyor"); }
+    }
   }
 
   // ───────── AKIŞ
@@ -1181,7 +1164,7 @@ footer a{color:var(--soluk)}
     depo.yaz("kontrol_deneme", {z: Date.now(), hata: ""});
     kontrolIzle();
   }
-  // akış eskiyse kontrol başlatır; kontrol sürüyorsa true döner. elle: ↻ düğmesi ya da aşağı çekme
+  // akış eskiyse kontrol başlatır; kontrol sürüyorsa true döner. elle: aşağı çekme ya da uyarıdaki "Tekrar dene"
   async function kontrolGerekirse(elle){
     if (!HTTP || !GH.bagli() || navigator.onLine === false) return false;
     if (kontrolSuruyor()){ kontrolIzle(); return true; }
@@ -1259,7 +1242,7 @@ footer a{color:var(--soluk)}
     if (!l.length) return;
     const ul = el("ul"); for (const b of l) ul.append(el("li",{text: b.metin}));
     k.append(el("div",{class:"bekleyen"}, el("b",{text:"Kaydedildi, sıradaki kontrolde akışa yansıyacak"}),
-      el("div",{style:"font-size:13px;color:var(--soluk)", text:"Genellikle 2–5 dakika sürer. Sonra yukarıdan yenile."}), ul));
+      el("div",{style:"font-size:13px;color:var(--soluk)", text:"Genellikle 2–5 dakika sürer. Sonra sayfayı aşağı çekip yenile (bilgisayarda F5)."}), ul));
   }
 
   // ───────── KAYNAKLAR
@@ -1695,11 +1678,8 @@ footer a{color:var(--soluk)}
     durum.sekme = ad;
     for (const s of ["akis","bulten","kaynaklar","ayarlar"]) $("g-" + s).hidden = s !== ad;
     $("akisUst").hidden = ad !== "akis";
-    $("okunduBtn").hidden = ad !== "akis";
-    $("okunmadiBtn").hidden = ad !== "akis";
     document.querySelectorAll("nav.alt button").forEach(b => b.setAttribute("aria-current", b.dataset.sekme === ad ? "page" : "false"));
     $("baslik").textContent = ad === "akis" ? V.baslik : ad === "bulten" ? "Günün özeti" : ad === "kaynaklar" ? "Kaynaklar" : "Ayarlar";
-    $("bultenBtn").setAttribute("aria-pressed", String(ad === "bulten"));
     if (ad === "bulten") bultenCiz();
     if (ad === "kaynaklar") kaynaklarCiz();
     if (ad === "ayarlar") ayarlarCiz();
@@ -1713,20 +1693,6 @@ footer a{color:var(--soluk)}
   $("kaynakAra").addEventListener("input", e => { durum.kaynakAra = e.target.value; kaynaklarCiz(); });
   $("dahaBtn").addEventListener("click", () => { durum.limit += 120; akisCiz(); });
   $("ekleBtn").addEventListener("click", () => ekleAc());
-  $("yenileBtn").addEventListener("click", () => yenile(false));
-  $("bultenBtn").addEventListener("click", () => sekmeAc(durum.sekme === "bulten" ? "akis" : "bulten"));
-  $("okunmadiBtn").addEventListener("click", () => {
-    const geriAlinacak = filtrele().map(o => o.id).filter(id => okunanlar.has(id));
-    if (!geriAlinacak.length){ tost("Görünenlerin hiçbiri okunmuş değil"); return; }
-    okunmadiIsaretle(geriAlinacak); akisCiz();
-    tost(`${geriAlinacak.length} içerik okunmadı olarak işaretlendi`, 7000, {yazi: "Geri al", fn: () => { okunduIsaretle(geriAlinacak); akisCiz(); tost("Geri alındı"); }});
-  });
-  $("okunduBtn").addEventListener("click", () => {
-    const yeniOkunan = filtrele().map(o => o.id).filter(id => !okunanlar.has(id));
-    if (!yeniOkunan.length){ tost("Görünenlerin hepsi zaten okunmuş"); return; }
-    okunduIsaretle(yeniOkunan); akisCiz();
-    tost(`${yeniOkunan.length} içerik okundu olarak işaretlendi`, 7000, {yazi: "Geri al", fn: () => { okunmadiIsaretle(yeniOkunan); akisCiz(); tost("Geri alındı"); }});
-  });
   for (const d of [$("ekleLevha"), $("menuLevha"), $("yazarLevha"), $("adLevha"), $("yazarSecLevha")]) d.addEventListener("click", e => { if (e.target === d) d.close(); });
 
   // aşağı çekip yenile
