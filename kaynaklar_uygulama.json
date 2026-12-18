@@ -174,6 +174,18 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "yıldıray oğur",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.karar.com/yazarlar/yildiray-ogur",
+          "etiket": "KARAR",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -501,9 +513,9 @@
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "yıldıray oğur": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:19:52+00:00",
-      "aciklama": "Serbestiyet, KARAR"
+      "durum": "bulundu",
+      "zaman": "2026-12-18T23:39:10.078Z",
+      "aciklama": "KARAR (onaylandı)"
     },
     "elif çakır": {
       "durum": "bulundu",
@@ -706,76 +718,6 @@
         }
       ],
       "aciklama": "Cumhuriyet, 12punto · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
-    },
-    "yıldıray oğur": {
-      "zaman": "2026-12-18T23:19:52+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://serbestiyet.com/author/yildirayogurgmail-com/",
-          "etiket": "Serbestiyet",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "serbestiyet.com sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "Bazı Türklerin PKK hayal kırıklığı",
-                "url": "https://serbestiyet.com/gunun-yazilari/bazi-turklerin-pkk-hayal-kirikligi-255894/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Bir hiç uğruna Ya Rab!",
-                "url": "https://serbestiyet.com/gunun-yazilari/bir-hic-ugruna-ya-rab-255576/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Milletvekili, bakan, başbakan yardımcısı, Meclis başkanvekili oldu…",
-                "url": "https://serbestiyet.com/gunun-yazilari/milletvekili-bakan-basbakan-yardimcisi-meclis-baskanvekili-oldu-255345/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|serbestiyet.com"
-        },
-        {
-          "tur": "sayfa",
-          "url": "https://www.karar.com/yazarlar/yildiray-ogur",
-          "etiket": "KARAR",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "karar.com sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "Bazı Türklerin PKK hayal kırıklığı",
-                "url": "https://www.karar.com/yazarlar/yildiray-ogur/bazi-turklerin-pkk-hayal-kirikligi-1610229",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Bir hiç uğruna Ya Rab!",
-                "url": "https://www.karar.com/yazarlar/yildiray-ogur/bir-hic-ugruna-ya-rab-1610184",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Milletvekili, bakan, başbakan yardımcısı, Meclis başkanvekili oldu…",
-                "url": "https://www.karar.com/yazarlar/yildiray-ogur/milletvekili-bakan-basbakan-yardimcisi-meclis-baskanvekili-oldu-1610144",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|karar.com"
-        }
-      ],
-      "aciklama": "Serbestiyet, KARAR"
     },
     "soli özel": {
       "zaman": "2026-12-18T23:26:42+00:00",
@@ -1008,6 +950,9 @@
     ],
     "ibrahim kiras": [
       "site|diken.com.tr"
+    ],
+    "yıldıray oğur": [
+      "site|serbestiyet.com"
     ]
   },
   "ad_esleme": {
