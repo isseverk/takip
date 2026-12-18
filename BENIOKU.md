@@ -4,6 +4,7 @@ Takip ettiğin yazarların yeni köşe yazılarını, YouTube videolarını, pod
 
 Uygulamanın üç ekranı var:
 - **Akış:** Yeni içerikler en üstte, gün gün ayrılmış halde. Bir yazarın adına dokununca o yazarın sayfası açılır. Yazar filtresi, arama ve okundu işareti var. Yazar satırında **‹ ›** oklarıyla kayabilir ya da **☰ Yazar seç**'e dokunup listeden (isimle süzerek) seçebilirsin. Okunmuş bir yazının kartındaki **↺ Okunmadı yap** onu yeniden okunmamış yapar. Aşağı çekince yenilenir (bilgisayarda **F5**), internet yokken de son akışı gösterir. Kontroller 2 saatten uzun süredir yapılmadıysa en üstte uyarı çıkar.
+- **Gündem:** Türkiye'deki ve dünyadaki en önemli haberler, saat başı özetiyle. Ayrıntısı aşağıda **Gündem sekmesi** bölümünde.
 - **Günün özeti:** Son 24 saatte, 3 günde ya da 7 günde gelenler kişiye göre toplu halde. Ana ekrandaki Takip simgesine uzun basıp **Günün özeti**'ni seçerek açılır.
 - **Kaynaklar:** Yazar ya da kanal ekleyip çıkarırsın, bir kaynağın adresini değiştirirsin, bir kişinin adını düzeltirsin (⋯ → **Adını düzelt**). Telefonda YouTube'da ya da Chrome'da açtığın bir sayfayı **Paylaş → Takip** ile doğrudan ekleyebilirsin.
 - **Ayarlar:** GitHub bağlantısı, cihazlar arası eşitleme ve "şimdi kontrol et" düğmesi.
@@ -164,6 +165,18 @@ Akış sayfasının en altındaki **"Kaynakların durumu"** bölümüne bak:
 
 Bilgisayarında `python takip.py --kontrol` komutunu çalıştırırsan her kaynağın kaç öğe bulduğunu ve ilk birkaç başlığı listeler. Bu komut hiçbir şey kaydetmez.
 
+## Gündem sekmesi
+
+Program 40'tan fazla haber yayınının kendi RSS akışını okur, aynı olayı anlatan başlıkları birleştirir ve olayları **kaç ayrı yayının haber yaptığına göre** sıralar. Yapay zekâ kullanmaz; başlıklar yayınların kendi başlıklarıdır.
+
+- **Saat başı özeti:** Her saatin ilk kontrolünde, önceki özetten bu yana en az 3 ayrı yayında çıkan yeni olaylardan en çok 8 tanesi seçilir. Öne çıkan bir şey yoksa özet boş kalır. Eski özetler altında durur. **gelişiyor**: daha önce özete girmiş, sonra hızla büyümüş olay.
+- **Yayın sayısı:** "8 yayın"a dokununca aynı haberi kimin hangi başlıkla verdiği açılır. Aynı sahibin ikinci yayını sıralamada daha az sayılır.
+- **Dünya basını (İngilizce):** BBC, Guardian, Al Jazeera gibi yayınların en çok yazdığı olaylar.
+- **Süzülenler:** Burç, yayın akışı, "saat kaçta", çekiliş sonucu gibi sayfalar alınmaz.
+- **Kaynaklar:** Sekmenin en altındaki **Haber kaynaklarının durumu** hangi akışın okunduğunu gösterir. Kaynak eklemek, çıkarmak ya da özetin uzunluğunu değiştirmek için `gundem.yaml` dosyasını düzenle. Sekmeyi kapatmak için aynı dosyada `acik: false` yaz.
+
+Çok yayının yazması haberin doğru olduğu anlamına gelmez; önemli bir haberde birkaç yayının başlığını karşılaştır.
+
 ## Kontrolleri düzenli yapmak (cron-job.org)
 
 GitHub'ın kendi zamanlayıcısı güvenilir değil. Ücretsiz **cron-job.org**, kontrolü yarım saatte bir dışarıdan başlatabilir. Bir kere kurulur, programda bir şey değişmez. GitHub'ın zamanlayıcısı yedek olarak kalır.
@@ -216,5 +229,7 @@ Chrome'un verilerini silme: GitHub anahtarı ve eşitleme parolası orada durur.
 | `veri/durum.json` | Daha önce görülen yazıların kaydı. Bulutta depodaki **veri** dalında tutulur; o dalı silersen her şey "ilk çalıştırma" sayılır. |
 | `okundu` dalı | Eşitleme açıksa okundu işaretleri (şifreli). Silersen eşitleme baştan başlar, cihazlardaki kayıtlar kaybolmaz. |
 | `docs/` | Üretilen akış sayfası ve RSS |
+| `gundem.py` | Gündem sekmesinin programı |
+| `gundem.yaml` | Gündem'in haber kaynakları ve ayarları |
 | `.github/workflows/takip.yml` | Bulutta yarım saatlik otomatik çalışma |
 | `calistir.bat`, `zamanlayici_kur.bat` | Windows'ta çalıştırma ve otomatik zamanlama |

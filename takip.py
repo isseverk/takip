@@ -2277,6 +2277,21 @@ def calistir(ayar_yolu: Path, sadece_kontrol: bool = False, zorla_denetim: bool 
     # yazarlar hâlâ aynı yerde mi yazıyor?
     denetim_mesajlari = adres_denetimi(ist, ayar, durum, zorla=zorla_denetim)
 
+    # Gündem sekmesi: haber yayınlarından en önemli olaylar ve saat başı özet (gundem.yaml).
+    # Buradaki bir sorun yazar takibini etkilemesin.
+    try:
+        import gundem
+        g = gundem.guncelle(durum, Path(ayar_yolu).with_name("gundem.yaml"),
+                            lambda u: Istemci(bekleme=0, zaman_asimi=15).al(u, deneme=0))
+        if g:
+            okunan = [k for k in g["kaynaklar"] if not k["hata"]]
+            print(f"\nGündem: {len(okunan)}/{len(g['kaynaklar'])} akış okundu, {len(g.get('olaylar', []))} olay")
+            for k in g["kaynaklar"]:
+                if k["hata"]:
+                    print(f"  ✗ {k['ad']}: {k['hata']}")
+    except Exception as e:
+        print(f"! Gündem güncellenemedi: {type(e).__name__}: {e}")
+
     # akışı güncelle ve buda
     sinir = simdi() - timedelta(days=int(a.get("akista_tutulacak_gun", 45)))
     tum = yeni_ogeler + durum["ogeler"]
@@ -2567,6 +2582,12 @@ def sayfa_uret(ayar: dict, durum: dict, yol: Path):
                               anahtar=anahtar))
     kaynaklar.sort(key=lambda x: (x["durum"] == "tamam", x["yazar"] or ""))
     yazarlar = [y["ad"] for y in ayar["yazarlar"] if y.get("aktif") is not False]
+    try:
+        import gundem
+        gundem_verisi = gundem.cikti(durum.get("gundem"))
+    except Exception as e:
+        print(f"! Gündem sayfaya eklenemedi: {type(e).__name__}: {e}")
+        gundem_verisi = None
     veri = {
         "baslik": a.get("site_basligi", "Takip Akışım"),
         "olusturma": iso(simdi()),
@@ -2578,6 +2599,7 @@ def sayfa_uret(ayar: dict, durum: dict, yol: Path):
         "oneriler": (ayar.get("_uygulama") or {}).get("oneriler", {}),
         "favoriler": (ayar.get("_uygulama") or {}).get("favoriler", []),
         "yazarlar": yazarlar,
+        "gundem": gundem_verisi,
         "ogeler": [
             {k: o.get(k) for k in ("id", "url", "baslik", "ozet", "yazar", "kaynak", "tur", "tarih",
                                    "bulunma", "ilk", "konu_haberi", "kaynak_id", "dogrulama", "tarih_gun") if k in o or k in ("id", "url")}

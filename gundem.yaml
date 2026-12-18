@@ -1,0 +1,91 @@
+# ─────────────────────────────────────────────────────────────
+#  GÜNDEM — HABER KAYNAKLARI
+#  Takip'teki Gündem sekmesi bu listedeki yayınların kendi RSS akışlarını okur.
+#  Bir haberi kaç AYRI yayın verdiyse o kadar önemli sayılır; bu yüzden listenin
+#  farklı görüşlerden ve farklı sahiplerden yayınları içermesi sonucu dengeler.
+#
+#  Kaynak eklemek için bir satır kopyalayıp değiştir:
+#    ad    : yayının adı (aynı yayının birkaç akışı varsa aynı adı yaz, bir kez sayılır)
+#    url   : RSS adresi
+#    konu  : gundem / ekonomi / dunya / bilimtek / spor  (adresten anlaşılamazsa bu kullanılır)
+#    grup  : aynı sahibin yayınları (ikinci ve sonrası daha az sayılır)
+#    dil   : en → "Dünya basını" bölümüne girer
+#  Geçici kapatmak için satıra  aktif: false  ekle.
+# ─────────────────────────────────────────────────────────────
+
+ayarlar:
+  acik: true              # false: Gündem sekmesi tamamen kapanır
+  ozet_en_fazla: 8        # bir saat başı özetinde en çok kaç olay olsun
+  en_az_kaynak: 3         # özete girmek için en az kaç ayrı yayında çıkmış olmalı
+  saklama_saat: 36        # olaylar kaç saat tutulsun
+
+kaynaklar:
+  # ── Türkiye, genel
+  - {ad: Anadolu Ajansı, grup: kamu, url: "https://www.aa.com.tr/tr/rss/default?cat=guncel"}
+  - {ad: TRT Haber, grup: kamu, url: "https://www.trthaber.com/sondakika.rss"}
+  - {ad: NTV, url: "https://www.ntv.com.tr/gundem.rss"}
+  - {ad: NTV, url: "https://www.ntv.com.tr/turkiye.rss"}
+  - {ad: Habertürk, grup: haberturk, url: "https://www.haberturk.com/rss"}
+  - {ad: CNN Türk, grup: demiroren, url: "https://www.cnnturk.com/feed/rss/all/news"}
+  - {ad: Hürriyet, grup: demiroren, url: "https://www.hurriyet.com.tr/rss/anasayfa"}
+  - {ad: Milliyet, grup: demiroren, url: "https://www.milliyet.com.tr/rss/rssnew/sondakikarss.xml"}
+  - {ad: Sabah, url: "https://www.sabah.com.tr/rss/gundem.xml"}
+  - {ad: Yeni Şafak, url: "https://www.yenisafak.com/rss?xml=gundem"}
+  - {ad: Haber 7, url: "https://i12.haber7.net/sondakika/newsstand/latest.xml"}
+  - {ad: Karar, url: "https://www.karar.com/service/rss.php"}
+  - {ad: Cumhuriyet, url: "https://www.cumhuriyet.com.tr/rss/son_dakika.xml"}
+  - {ad: BirGün, url: "https://www.birgun.net/rss/home"}
+  - {ad: Evrensel, url: "https://www.evrensel.net/rss/haber.xml"}
+  - {ad: T24, url: "https://t24.com.tr/rss"}
+  - {ad: Halk TV, url: "https://halktv.com.tr/service/rss.php"}
+  - {ad: Diken, url: "https://www.diken.com.tr/feed/"}
+  - {ad: Medyascope, url: "https://medyascope.tv/feed/"}
+  - {ad: Gazete Oksijen, url: "https://gazeteoksijen.com/export/rss"}
+  - {ad: Artı Gerçek, url: "https://artigercek.com/service/rss.php"}
+  - {ad: Odatv, url: "https://www.odatv.com/rss.xml"}
+  - {ad: BBC Türkçe, url: "https://feeds.bbci.co.uk/turkce/rss.xml"}
+  - {ad: DW Türkçe, url: "https://rss.dw.com/rdf/rss-tur-all"}
+  - {ad: Euronews, url: "https://tr.euronews.com/rss"}
+  - {ad: Independent Türkçe, url: "https://www.indyturk.com/rss.xml"}
+
+  # ── Dünya (Türkçe)
+  - {ad: Anadolu Ajansı, grup: kamu, konu: dunya, url: "https://www.aa.com.tr/tr/rss/default?cat=dunya"}
+  - {ad: TRT Haber, grup: kamu, konu: dunya, url: "https://www.trthaber.com/dunya_articles.rss"}
+  - {ad: NTV, konu: dunya, url: "https://www.ntv.com.tr/dunya.rss"}
+  - {ad: CNN Türk, grup: demiroren, konu: dunya, url: "https://www.cnnturk.com/feed/rss/dunya/news"}
+
+  # ── Ekonomi
+  - {ad: Anadolu Ajansı, grup: kamu, konu: ekonomi, url: "https://www.aa.com.tr/tr/rss/default?cat=ekonomi"}
+  - {ad: TRT Haber, grup: kamu, konu: ekonomi, url: "https://www.trthaber.com/ekonomi_articles.rss"}
+  - {ad: NTV, konu: ekonomi, url: "https://www.ntv.com.tr/ekonomi.rss"}
+  - {ad: Habertürk, grup: haberturk, konu: ekonomi, url: "https://www.haberturk.com/rss/ekonomi.xml"}
+  - {ad: Bloomberg HT, grup: haberturk, konu: ekonomi, url: "https://www.bloomberght.com/rss"}
+  - {ad: CNBC-e, konu: ekonomi, url: "https://www.cnbce.com/rss"}
+  - {ad: Dünya, konu: ekonomi, url: "https://www.dunya.com/rss"}
+  - {ad: Ekonomim, konu: ekonomi, url: "https://www.ekonomim.com/export/rss"}
+
+  # ── Bilim ve teknoloji
+  - {ad: NTV, konu: bilimtek, url: "https://www.ntv.com.tr/teknoloji.rss"}
+  - {ad: Anadolu Ajansı, grup: kamu, konu: bilimtek, url: "https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji"}
+  - {ad: Webtekno, konu: bilimtek, url: "https://www.webtekno.com/rss.xml"}
+  - {ad: ShiftDelete, konu: bilimtek, url: "https://shiftdelete.net/feed"}
+
+  # ── Spor
+  - {ad: NTV Spor, konu: spor, url: "https://www.ntvspor.net/rss/anasayfa"}
+  - {ad: TRT Haber, grup: kamu, konu: spor, url: "https://www.trthaber.com/spor_articles.rss"}
+  - {ad: CNN Türk, grup: demiroren, konu: spor, url: "https://www.cnnturk.com/feed/rss/spor/news"}
+  - {ad: Sabah, konu: spor, url: "https://www.sabah.com.tr/rss/spor.xml"}
+
+  # ── Dünya basını (İngilizce)
+  - {ad: BBC, dil: en, konu: dunya, url: "https://feeds.bbci.co.uk/news/world/rss.xml"}
+  - {ad: The Guardian, dil: en, konu: dunya, url: "https://www.theguardian.com/world/rss"}
+  - {ad: Al Jazeera, dil: en, konu: dunya, url: "https://www.aljazeera.com/xml/rss/all.xml"}
+  - {ad: New York Times, dil: en, konu: dunya, url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"}
+  - {ad: DW, dil: en, konu: dunya, url: "https://rss.dw.com/rdf/rss-en-world"}
+  - {ad: France 24, dil: en, konu: dunya, url: "https://www.france24.com/en/rss"}
+  - {ad: NPR, dil: en, konu: dunya, url: "https://feeds.npr.org/1004/rss.xml"}
+  - {ad: CBS News, dil: en, konu: dunya, url: "https://www.cbsnews.com/latest/rss/world"}
+  - {ad: ABC News, dil: en, konu: dunya, url: "https://abcnews.go.com/abcnews/internationalheadlines"}
+  - {ad: Washington Post, dil: en, konu: dunya, url: "https://feeds.washingtonpost.com/rss/world"}
+  - {ad: The Hindu, dil: en, konu: dunya, url: "https://www.thehindu.com/news/international/feeder/default.rss"}
+  - {ad: Straits Times, dil: en, konu: dunya, url: "https://www.straitstimes.com/news/world/rss.xml"}
