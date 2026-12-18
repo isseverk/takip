@@ -106,38 +106,6 @@
   ],
   "aranacaklar": [
     {
-      "ad": "cansu çamlıbel",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "soli özel",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "uğur gürses",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "hakan kara",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "daron acemoğlu",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "ibrahim kahveci",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "burak arzova",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "arda mevlütoğlu",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
       "ad": "serdar kuzuloğlu",
       "zaman": "2026-12-18T23:13:25.094Z"
     },
@@ -472,6 +440,46 @@
       "durum": "onay_bekliyor",
       "zaman": "2026-12-18T23:20:58+00:00",
       "aciklama": "Sabah"
+    },
+    "cansu çamlıbel": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:26:00+00:00",
+      "aciklama": "T24"
+    },
+    "soli özel": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:26:42+00:00",
+      "aciklama": "Son Dakika"
+    },
+    "uğur gürses": {
+      "durum": "bulunamadi",
+      "zaman": "2026-12-18T23:27:17+00:00",
+      "aciklama": "Adı haberlerde geçiyor (gazeteoksijen.com, karar.com, bbc.com) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: YouTube kanalı (Uğur Gürses) 2025'den beri video yüklemiyor"
+    },
+    "hakan kara": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:27:48+00:00",
+      "aciklama": "Velev, Bold Medya · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); dunya.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "daron acemoğlu": {
+      "durum": "bulunamadi",
+      "zaman": "2026-12-18T23:28:27+00:00",
+      "aciklama": "Adı haberlerde geçiyor (gazeteoksijen.com, paraanaliz.com, serbestiyet.com) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: gazeteoksijen.com (adı geçiyor ama orada yazmıyor); odatv.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "ibrahim kahveci": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:29:08+00:00",
+      "aciklama": "KARAR · Önerilmeyenler: medyascope.tv (adı geçiyor ama orada yazmıyor)"
+    },
+    "burak arzova": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:29:30+00:00",
+      "aciklama": "Aposto · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "arda mevlütoğlu": {
+      "durum": "bulunamadi",
+      "zaman": "2026-12-18T23:30:15+00:00",
+      "aciklama": "Adı haberlerde geçiyor (aa.com.tr, cumhuriyet.com.tr, hurriyet.com.tr) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: YouTube kanalında (Arda Mevlütoğlu) video yok"
     }
   },
   "oneriler": {
@@ -1040,6 +1048,222 @@
         }
       ],
       "aciklama": "Sabah"
+    },
+    "cansu çamlıbel": {
+      "zaman": "2026-12-18T23:26:00+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/cansu-camlibel",
+          "etiket": "T24",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "t24.com.tr sitesindeki yazar sayfası; 10 yazı",
+            "ornekler": [
+              {
+                "baslik": "Kürt Araştırmaları Merkezi Direktörü Reha Ruhavioğlu: Kürtler, Yeni Parti açısından çantada keklik değiller,…",
+                "url": "https://t24.com.tr/yazarlar/cansu-camlibel/kurt-arastirmalari-merkezi-direktoru-reha-ruhavioglu,60336",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Kürtlerin Erdoğan’la baş başa kalma ihtimali",
+                "url": "https://t24.com.tr/yazarlar/cansu-camlibel/kurtlerin-erdoganla-bas-basa-kalma-ihtimali,60239",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Yazar Ahmet Taşgetiren: İslami camia devreye girmiyor, 'Benim oylarımla iktidara geldin, değerlerime bedel…",
+                "url": "https://t24.com.tr/yazarlar/cansu-camlibel/yazar-ahmet-tasgetiren-islami-camia-devreye-girmiyor-benim-oylarimla-iktidara-geldin-degerlerime-bedel-odetiyorsun-demeleri-lazim-tutukluluk-istisnadir-diyen-adalet-bakani-turkiyeyi-aptal-mi-saniyor,60131",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 10
+          },
+          "kimlik": "site|t24.com.tr"
+        }
+      ],
+      "aciklama": "T24"
+    },
+    "soli özel": {
+      "zaman": "2026-12-18T23:26:42+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.sondakika.com/soli-ozel",
+          "etiket": "Son Dakika",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "sondakika.com sitesindeki yazar sayfası; 11 yazı",
+            "ornekler": [
+              {
+                "baslik": "Koç Üniversitesi Yayınları'nın düzenlediği söyleşide Prof. Dr. Georgios Varouxakis'in \"Batı: Bir Kavramın Tarihi\"…",
+                "url": "https://www.sondakika.com/guncel/haber-bati-kavraminin-tarihi-koc-universitesi-yayinlari-20540184/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Okan Bayülgen ile Muhabbet Kralı programında gergin anlar yaşandı. Programın diğer konuğu Soli Özel arasında çıkan…",
+                "url": "https://www.sondakika.com/3-sayfa/haber-canli-yayinda-gergin-anlar-ilber-ortayli-18142562/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Kadir Has Üniversitesi Uluslararası İlişkiler Bölümü Öğretim Görevlisi Soli Özel’e göre ABD’nin yeni başkanı Donald…",
+                "url": "https://www.sondakika.com/yasam/haber-trump-turkiye-nin-beklentilerini-karsilamayabilir-9207769/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 11
+          },
+          "kimlik": "site|sondakika.com"
+        }
+      ],
+      "aciklama": "Son Dakika"
+    },
+    "hakan kara": {
+      "zaman": "2026-12-18T23:27:48+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://velev.press/yazarlar/hakan-kara",
+          "etiket": "Velev",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "velev.press sitesindeki yazar sayfası; 9 yazı",
+            "ornekler": [
+              {
+                "baslik": "Ünlü markalara üretim yapan 20 yıllık tekstil devi iflas etti",
+                "url": "https://velev.press/ekonomi/unlu-markalara-uretim-yapan-20-yillik-tekstil-devi-iflas-etti/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Ahmet Şık: Bir vaiz, 1 milyar lirayla fona nasıl girdi?",
+                "url": "https://velev.press/manset/ahmet-sik-bir-vaiz-1-milyar-lirayla-fona-nasil-girdi/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Bakan Güler: S-400’leri başka ihtiyaçlarla değiştirmek, elimizden çıkarmak istiyoruz",
+                "url": "https://velev.press/politika/bakan-guler-s-400leri-baska-ihtiyaclarla-degistirmek-elimizden-cikarmak-istiyoruz/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 9
+          },
+          "kimlik": "site|velev.press"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://boldmedya.com/yazarlar/hakan-kara",
+          "etiket": "Bold Medya",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "boldmedya.com sitesindeki yazar sayfası; 9 yazı",
+            "ornekler": [
+              {
+                "baslik": "10/09/2023",
+                "url": "https://boldmedya.com/2023/09/10/hakan-kara-kkmdekiler-dovize-donerse-merkez-bankasi-parasal-kontrolu-kaybeder/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Saray’a yakın Aksa Enerji’ye ABD’de rüşvetten ceza",
+                "url": "https://boldmedya.com/2026/12/16/saraya-yakin-aksa-enerjiye-abdde-rusvetten-ceza/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Muaz bebeğin annesi Nurhan Erdal Bahadır hayatını kaybetti",
+                "url": "https://boldmedya.com/2026/12/16/ciplak-arama-magduru-nurhan-bahadir-hayatini-kaybetti/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 9
+          },
+          "kimlik": "site|boldmedya.com"
+        }
+      ],
+      "aciklama": "Velev, Bold Medya · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); dunya.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "ibrahim kahveci": {
+      "zaman": "2026-12-18T23:29:08+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.karar.com/yazarlar/ibrahim-kahveci",
+          "etiket": "KARAR",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "karar.com sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "Faiz lobisi iş başında…",
+                "url": "https://www.karar.com/yazarlar/ibrahim-kahveci/faiz-lobisi-is-basinda-1610231",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Battık!",
+                "url": "https://www.karar.com/yazarlar/ibrahim-kahveci/battik-1610219",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "AK Parti iktidarının en büyük açlık krizi yaşanıyor",
+                "url": "https://www.karar.com/yazarlar/ibrahim-kahveci/ak-parti-iktidarinin-en-buyuk-aclik-krizi-yasaniyor-1610200",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|karar.com"
+        }
+      ],
+      "aciklama": "KARAR · Önerilmeyenler: medyascope.tv (adı geçiyor ama orada yazmıyor)"
+    },
+    "burak arzova": {
+      "zaman": "2026-12-18T23:29:30+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://aposto.com/en/executive/yazar/prof-dr-burak-arzova",
+          "etiket": "Aposto",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "aposto.com sitesindeki yazar sayfası; 2 yazı",
+            "ornekler": [
+              {
+                "baslik": "Türkçe",
+                "url": "https://aposto.com/executive/yazar/prof-dr-burak-arzova",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Cyber threats put the financial system under strain",
+                "url": "https://aposto.com/en/executive/s/cyber-threats-put-the-financial-system-under-strain",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 2
+          },
+          "kimlik": "site|aposto.com"
+        }
+      ],
+      "aciklama": "Aposto · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor)"
     }
   },
   "reddedilen": {
