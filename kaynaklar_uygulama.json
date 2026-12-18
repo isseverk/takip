@@ -559,42 +559,42 @@
     },
     "serdar kuzuloğlu": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:37:10+00:00",
+      "zaman": "2026-12-18T23:50:13+00:00",
       "aciklama": "MediaCat"
     },
     "önder algedik": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:37:54+00:00",
+      "zaman": "2026-12-18T23:50:56+00:00",
       "aciklama": "dokuz8HABER, Sendika.Org"
     },
     "çağrı mert bakırcı": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:39:21+00:00",
+      "zaman": "2026-12-18T23:52:21+00:00",
       "aciklama": "Gazete Oksijen"
     },
     "gideon rachman": {
       "durum": "bulunamadi",
-      "zaman": "2026-12-18T23:39:32+00:00",
+      "zaman": "2026-12-18T23:52:30+00:00",
       "aciklama": "Adı haberlerde geçiyor (indyturk.com, haberglobal.com) ama köşe sayfası bulunamadı; adresi elle ekle"
     },
     "anne applebaum": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:47:41+00:00",
+      "zaman": "2026-12-18T23:53:33+00:00",
       "aciklama": "YouTube, YouTube'da adı geçen"
     },
     "timothy snyder": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:48:01+00:00",
+      "zaman": "2026-12-18T23:53:54+00:00",
       "aciklama": "YouTube, YouTube'da adı geçen"
     },
     "martin wolf": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:48:10+00:00",
-      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalında (Martin Wolf - Reacts) video yok"
+      "zaman": "2026-12-18T23:54:04+00:00",
+      "aciklama": "YouTube, YouTube'da adı geçen"
     },
     "adam tooze": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:48:22+00:00",
+      "zaman": "2026-12-18T23:54:16+00:00",
       "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Adam Tooze) 2018'den beri video yüklemiyor"
     }
   },
@@ -632,7 +632,7 @@
       "aciklama": "Aposto · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor)"
     },
     "serdar kuzuloğlu": {
-      "zaman": "2026-12-18T23:37:10+00:00",
+      "zaman": "2026-12-18T23:50:13+00:00",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -670,7 +670,7 @@
       "aciklama": "MediaCat"
     },
     "önder algedik": {
-      "zaman": "2026-12-18T23:37:54+00:00",
+      "zaman": "2026-12-18T23:50:56+00:00",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -734,7 +734,7 @@
       "aciklama": "dokuz8HABER, Sendika.Org"
     },
     "çağrı mert bakırcı": {
-      "zaman": "2026-12-18T23:39:21+00:00",
+      "zaman": "2026-12-18T23:52:21+00:00",
       "kaynaklar": [
         {
           "tur": "google_haber",
@@ -759,7 +759,7 @@
       "aciklama": "Gazete Oksijen"
     },
     "anne applebaum": {
-      "zaman": "2026-12-18T23:47:41+00:00",
+      "zaman": "2026-12-18T23:53:33+00:00",
       "kaynaklar": [
         {
           "tur": "youtube",
@@ -804,19 +804,19 @@
               {
                 "baslik": "Does Trump Want Russia to Win the War? | Anne Applebaum",
                 "url": "https://www.youtube.com/watch?v=U7YEau4QqQU",
-                "tarih": "2026-12-15T23:47:41+00:00",
+                "tarih": "2026-12-15T23:53:33+00:00",
                 "kanal": "The Paikin Podcast"
               },
               {
                 "baslik": "Anne Applebaum: The U.S. now leads the global far right",
                 "url": "https://www.youtube.com/watch?v=JtZsWk9jGEA",
-                "tarih": "2026-12-15T23:47:41+00:00",
+                "tarih": "2026-12-15T23:53:33+00:00",
                 "kanal": "Long Reads, Explained"
               },
               {
                 "baslik": "Ljudbok: Demokratins skymning - Anne Applebaum Ljudbok - Demokratins skymning Ljudbok",
                 "url": "https://www.youtube.com/watch?v=NZhLq23-nBQ",
-                "tarih": "2026-12-14T23:47:41+00:00",
+                "tarih": "2026-12-14T23:53:33+00:00",
                 "kanal": "Audiobrary"
               }
             ],
@@ -828,7 +828,7 @@
       "aciklama": "YouTube, YouTube'da adı geçen"
     },
     "timothy snyder": {
-      "zaman": "2026-12-18T23:48:01+00:00",
+      "zaman": "2026-12-18T23:53:54+00:00",
       "kaynaklar": [
         {
           "tur": "youtube",
@@ -873,7 +873,7 @@
               {
                 "baslik": "Laguna Woods Democratic Club Presents: Timothy Snyder interview with Sen. Tina Smith",
                 "url": "https://www.youtube.com/watch?v=ro_EOqalYyA",
-                "tarih": "2026-12-16T23:48:01+00:00",
+                "tarih": "2026-12-16T23:53:54+00:00",
                 "kanal": "Village Television"
               },
               {
@@ -891,8 +891,40 @@
       "aciklama": "YouTube, YouTube'da adı geçen"
     },
     "martin wolf": {
-      "zaman": "2026-12-18T23:48:10+00:00",
+      "zaman": "2026-12-18T23:54:04+00:00",
       "kaynaklar": [
+        {
+          "tur": "youtube",
+          "kanal": "https://www.youtube.com/channel/UCiiW6NXlVCyI9Ft4kv52HcQ",
+          "kanal_id": "UCiiW6NXlVCyI9Ft4kv52HcQ",
+          "etiket": "YouTube",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "adı birebir tutan YouTube kanalı; 13 video, en yenisi bugün — kanalın gerçekten o kişiye ait olduğunu örneklerden kontrol et",
+            "ornekler": [
+              {
+                "baslik": "Random Stuff i have made a while back.",
+                "url": "https://www.youtube.com/watch?v=KkvNBi_Tqok",
+                "tarih": "2026-12-18T21:22:51+00:00",
+                "kanal": null
+              },
+              {
+                "baslik": "Under My Spell... (Speed Draw)",
+                "url": "https://www.youtube.com/watch?v=a-bYZe00zgU",
+                "tarih": "2026-10-23T17:12:54+00:00",
+                "kanal": null
+              },
+              {
+                "baslik": "Hell's Comin With Me - Poor Mans Poisons (Sonic A.I Cover)",
+                "url": "https://www.youtube.com/watch?v=pl2eenaGCJ0",
+                "tarih": "2026-10-21T01:32:57+00:00",
+                "kanal": null
+              }
+            ],
+            "sayi": 13
+          },
+          "kimlik": "youtube|uciiw6nxlvcyi9ft4kv52hcq"
+        },
         {
           "tur": "youtube_ara",
           "arama": "martin wolf",
@@ -904,7 +936,7 @@
               {
                 "baslik": "Martin Wolf auf sofasafari",
                 "url": "https://www.youtube.com/watch?v=k6xhjkmNzb0",
-                "tarih": "2026-12-12T23:48:10+00:00",
+                "tarih": "2026-12-12T23:54:04+00:00",
                 "kanal": "Marcel"
               },
               {
@@ -925,10 +957,10 @@
           "kimlik": "youtube_ara|martin wolf"
         }
       ],
-      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalında (Martin Wolf - Reacts) video yok"
+      "aciklama": "YouTube, YouTube'da adı geçen"
     },
     "adam tooze": {
-      "zaman": "2026-12-18T23:48:22+00:00",
+      "zaman": "2026-12-18T23:54:16+00:00",
       "kaynaklar": [
         {
           "tur": "youtube_ara",
@@ -941,19 +973,19 @@
               {
                 "baslik": "\"Even more monopolistic\" - Adam Tooze on China's green tech, checked",
                 "url": "https://www.youtube.com/watch?v=rbS9-TDMcQg",
-                "tarih": "2026-12-13T23:48:22+00:00",
+                "tarih": "2026-12-13T23:54:16+00:00",
                 "kanal": "PowerNPolitic"
               },
               {
                 "baslik": "The Deluge Audiobook by Adam Tooze",
                 "url": "https://www.youtube.com/watch?v=bUk9faJjdTQ",
-                "tarih": "2026-12-13T23:48:22+00:00",
+                "tarih": "2026-12-13T23:54:16+00:00",
                 "kanal": "Free Audiobook"
               },
               {
                 "baslik": "Adam Tooze: The Controversy Over Campus Activism and Statements Explained",
                 "url": "https://www.youtube.com/watch?v=GxLy9g0i-3c",
-                "tarih": "2026-12-12T23:48:22+00:00",
+                "tarih": "2026-12-12T23:54:16+00:00",
                 "kanal": "Activist Tracker"
               }
             ],
