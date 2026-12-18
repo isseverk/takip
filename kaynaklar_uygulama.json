@@ -102,6 +102,18 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "elif çakır",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.karar.com/yazarlar/elif-cakir",
+          "etiket": "KARAR",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -434,9 +446,9 @@
       "aciklama": "Serbestiyet, KARAR"
     },
     "elif çakır": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:20:16+00:00",
-      "aciklama": "KARAR, Diken"
+      "durum": "bulundu",
+      "zaman": "2026-12-18T23:37:17.280Z",
+      "aciklama": "KARAR (onaylandı)"
     },
     "ibrahim kiras": {
       "durum": "onay_bekliyor",
@@ -704,76 +716,6 @@
         }
       ],
       "aciklama": "Serbestiyet, KARAR"
-    },
-    "elif çakır": {
-      "zaman": "2026-12-18T23:20:16+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://www.karar.com/yazarlar/elif-cakir",
-          "etiket": "KARAR",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "karar.com sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "Aynı hevesle, aynı heyecanla…",
-                "url": "https://www.karar.com/yazarlar/elif-cakir/ayni-hevesle-ayni-heyecanla-1610221",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Şimdi de “buğday skandalı” çıktı iyi mi?",
-                "url": "https://www.karar.com/yazarlar/elif-cakir/simdi-de-bugday-skandali-cikti-iyi-mi-1610209",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Fon vurguncularından hukuk hesap soramıyor, canları cehenneme mi?",
-                "url": "https://www.karar.com/yazarlar/elif-cakir/fon-vurguncularindan-hukuk-hesap-soramiyor-canlari-cehenneme-mi-1610135",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|karar.com"
-        },
-        {
-          "tur": "sayfa",
-          "url": "https://www.diken.com.tr/yazarlar/elif-cakir",
-          "etiket": "Diken",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "diken.com.tr sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "İlk anayasamız Kanun-ı Esasi'nin 150'nci yılında, bize hâlâ 'enstitüsyon' lazım…",
-                "url": "https://www.diken.com.tr/ilk-anayasamiz-kanun-i-esasinin-150nci-yilinda-bize-hala-enstitusyon-lazim/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Hrant Dink cinayeti ve medya: Hedef göstermeden hesap sormaya",
-                "url": "https://www.diken.com.tr/hrant-dink-cinayeti-ve-medya-hedef-gostermeden-hesap-sormaya/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "İnsan bunu nasıl yapar?",
-                "url": "https://www.diken.com.tr/insan-bunu-nasil-yapar/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|diken.com.tr"
-        }
-      ],
-      "aciklama": "KARAR, Diken"
     },
     "ibrahim kiras": {
       "zaman": "2026-12-18T23:20:23+00:00",
@@ -1250,6 +1192,9 @@
       "site|velev.press"
     ],
     "akif beki": [
+      "site|diken.com.tr"
+    ],
+    "elif çakır": [
       "site|diken.com.tr"
     ]
   },
