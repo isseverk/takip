@@ -424,9 +424,9 @@
       "aciklama": "Cumhuriyet, 12punto · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
     },
     "akif beki": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:19:36+00:00",
-      "aciklama": "Diken · Önerilmeyenler: odatv.com (adı geçiyor ama orada yazmıyor)"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-18T23:36:38.397Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "yıldıray oğur": {
       "durum": "onay_bekliyor",
@@ -634,44 +634,6 @@
         }
       ],
       "aciklama": "Cumhuriyet, 12punto · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
-    },
-    "akif beki": {
-      "zaman": "2026-12-18T23:19:36+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://www.diken.com.tr/yazarlar/akif-beki",
-          "etiket": "Diken",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "diken.com.tr sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "İlk anayasamız Kanun-ı Esasi'nin 150'nci yılında, bize hâlâ 'enstitüsyon' lazım…",
-                "url": "https://www.diken.com.tr/ilk-anayasamiz-kanun-i-esasinin-150nci-yilinda-bize-hala-enstitusyon-lazim/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Hrant Dink cinayeti ve medya: Hedef göstermeden hesap sormaya",
-                "url": "https://www.diken.com.tr/hrant-dink-cinayeti-ve-medya-hedef-gostermeden-hesap-sormaya/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "İnsan bunu nasıl yapar?",
-                "url": "https://www.diken.com.tr/insan-bunu-nasil-yapar/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|diken.com.tr"
-        }
-      ],
-      "aciklama": "Diken · Önerilmeyenler: odatv.com (adı geçiyor ama orada yazmıyor)"
     },
     "yıldıray oğur": {
       "zaman": "2026-12-18T23:19:52+00:00",
@@ -1286,6 +1248,9 @@
     ],
     "tolga şardan": [
       "site|velev.press"
+    ],
+    "akif beki": [
+      "site|diken.com.tr"
     ]
   },
   "ad_esleme": {
