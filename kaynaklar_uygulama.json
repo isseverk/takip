@@ -104,7 +104,124 @@
     "BARIŞ TERKOĞLU",
     "UĞUR GÜRSES"
   ],
-  "aranacaklar": [],
+  "aranacaklar": [
+    {
+      "ad": "ruşen çakır",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "barış terkoğlu",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "akif beki",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "yıldıray oğur",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "elif çakır",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "ibrahim kiras",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "mustafa karaalioğlu",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "bercan tutar",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "cansu çamlıbel",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "soli özel",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "uğur gürses",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "hakan kara",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "daron acemoğlu",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "ibrahim kahveci",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "burak arzova",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "arda mevlütoğlu",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "serdar kuzuloğlu",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "önder algedik",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "çağrı mert bakırcı",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "gideon rachman",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "anne applebaum",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "timothy snyder",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "martin wolf",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "adam tooze",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "javier blas",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "paul krugman",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "matt levine",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "ethan mollick",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    },
+    {
+      "ad": "ben thompson",
+      "zaman": "2026-12-18T23:13:25.094Z"
+    }
+  ],
   "kesif": {
     "mustafa demirtaş": {
       "durum": "bulundu",
