@@ -162,6 +162,18 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "ibrahim kiras",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.karar.com/yazarlar/ibrahim-kiras",
+          "etiket": "KARAR",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -499,9 +511,9 @@
       "aciklama": "KARAR (onaylandı)"
     },
     "ibrahim kiras": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:20:23+00:00",
-      "aciklama": "Diken, KARAR"
+      "durum": "bulundu",
+      "zaman": "2026-12-18T23:38:46.903Z",
+      "aciklama": "KARAR (onaylandı)"
     },
     "mustafa karaalioğlu": {
       "durum": "bulundu",
@@ -765,76 +777,6 @@
       ],
       "aciklama": "Serbestiyet, KARAR"
     },
-    "ibrahim kiras": {
-      "zaman": "2026-12-18T23:20:23+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://www.diken.com.tr/yazarlar/ibrahim-kiras",
-          "etiket": "Diken",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "diken.com.tr sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "İlk anayasamız Kanun-ı Esasi'nin 150'nci yılında, bize hâlâ 'enstitüsyon' lazım…",
-                "url": "https://www.diken.com.tr/ilk-anayasamiz-kanun-i-esasinin-150nci-yilinda-bize-hala-enstitusyon-lazim/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Hrant Dink cinayeti ve medya: Hedef göstermeden hesap sormaya",
-                "url": "https://www.diken.com.tr/hrant-dink-cinayeti-ve-medya-hedef-gostermeden-hesap-sormaya/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "İnsan bunu nasıl yapar?",
-                "url": "https://www.diken.com.tr/insan-bunu-nasil-yapar/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|diken.com.tr"
-        },
-        {
-          "tur": "sayfa",
-          "url": "https://www.karar.com/yazarlar/ibrahim-kiras",
-          "etiket": "KARAR",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "karar.com sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "Avrupa’ya kızmak yeter mi? İbrahim Kiras",
-                "url": "https://www.karar.com/yazarlar/ibrahim-kiras/avrupaya-kizmak-yeter-mi-1610258",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Bu bir S-400 değil",
-                "url": "https://www.karar.com/yazarlar/ibrahim-kiras/bu-bir-s-400-degil-1610235",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Elitizmin sonu popülizm",
-                "url": "https://www.karar.com/yazarlar/ibrahim-kiras/elitizmin-sonu-populizm-1610174",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|karar.com"
-        }
-      ],
-      "aciklama": "Diken, KARAR"
-    },
     "soli özel": {
       "zaman": "2026-12-18T23:26:42+00:00",
       "kaynaklar": [
@@ -1062,6 +1004,9 @@
       "site|diken.com.tr"
     ],
     "mustafa karaalioğlu": [
+      "site|diken.com.tr"
+    ],
+    "ibrahim kiras": [
       "site|diken.com.tr"
     ]
   },
