@@ -150,6 +150,18 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "bercan tutar",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.sabah.com.tr/yazarlar/bercan-tutar",
+          "etiket": "Sabah",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -497,9 +509,9 @@
       "aciklama": "KARAR (onaylandı)"
     },
     "bercan tutar": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:20:58+00:00",
-      "aciklama": "Sabah"
+      "durum": "bulundu",
+      "zaman": "2026-12-18T23:38:25.191Z",
+      "aciklama": "Sabah (onaylandı)"
     },
     "cansu çamlıbel": {
       "durum": "bulundu",
@@ -822,44 +834,6 @@
         }
       ],
       "aciklama": "Diken, KARAR"
-    },
-    "bercan tutar": {
-      "zaman": "2026-12-18T23:20:58+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://www.sabah.com.tr/yazarlar/bercan-tutar",
-          "etiket": "Sabah",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "sabah.com.tr sitesindeki yazar sayfası; 21 yazı",
-            "ornekler": [
-              {
-                "baslik": "BERCAN TUTAR",
-                "url": "https://www.sabah.com.tr/yazarlar/bercan-tutar/arsiv/getall",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "G4: Dört merkezli yeni dünya düzeni",
-                "url": "https://www.sabah.com.tr/yazarlar/bercan-tutar/2026/12/15/g4-dort-merkezli-yeni-dunya-duzeni",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "İki olağan şüpheli",
-                "url": "https://www.sabah.com.tr/yazarlar/bercan-tutar/2026/12/13/iki-olagan-supheli",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 21
-          },
-          "kimlik": "site|sabah.com.tr"
-        }
-      ],
-      "aciklama": "Sabah"
     },
     "soli özel": {
       "zaman": "2026-12-18T23:26:42+00:00",
