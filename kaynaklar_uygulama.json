@@ -104,7 +104,12 @@
     "BARIŞ TERKOĞLU",
     "UĞUR GÜRSES"
   ],
-  "aranacaklar": [],
+  "aranacaklar": [
+    {
+      "ad": "tolga şardan",
+      "zaman": "2026-12-18T23:08:14.958Z"
+    }
+  ],
   "kesif": {
     "mustafa demirtaş": {
       "durum": "bulundu",
