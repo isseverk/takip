@@ -469,6 +469,7 @@ footer a{color:var(--soluk)}
     yazar_klasoru: [true, "Google Haberler üzerinden bulundu; adresi kişinin sitedeki yazar klasöründe."],
     baslik_kalibi: [true, "Google Haberler üzerinden bulundu; adresi kişinin adını taşıyan \"…-yazdı / -yorumladı\" kalıbında."],
     baslik_imzasi: [true, "Google Haberler üzerinden bulundu; başlığında kişinin imzası var (ör. \"… yorumladı:\")."],
+    aktarim: [true, "Köşe yazısını aktaran haber: yazının kendisi internette yayımlanmıyor, burada haberdeki özeti var."],
     kendi_sitesi: [true, "Kişinin kendi sitesinin akışından."],
     kanal: [true, "Kişinin kendi YouTube kanalından."],
     hesap: [true, "Kişinin kendi hesabından."],
@@ -477,7 +478,7 @@ footer a{color:var(--soluk)}
     baslik: [false, "Takip ettiğin Ekşi başlığına yazılan bir entry; kişinin kendisine ait değil."],
     belirsiz: [false, "Google Haberler'de adıyla çıktı ama site açılmadığı için imzası doğrulanamadı — başka birinin yazısı olabilir."]
   };
-  const KAYNAK_TUR = {sayfa:"Köşe", google_haber:"Köşe", youtube:"YouTube", youtube_ara:"YouTube'da adı geçen", rss:"Blog/RSS", bluesky:"Bluesky", telegram:"Telegram", podcast:"Podcast", eksi_yazar:"Ekşi", eksi_baslik:"Ekşi başlık", instagram:"Instagram"};
+  const KAYNAK_TUR = {sayfa:"Köşe", google_haber:"Köşe", aktarim:"Aktarım", youtube:"YouTube", youtube_ara:"YouTube'da adı geçen", rss:"Blog/RSS", bluesky:"Bluesky", telegram:"Telegram", podcast:"Podcast", eksi_yazar:"Ekşi", eksi_baslik:"Ekşi başlık", instagram:"Instagram"};
   const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
   const GUN = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
   const HTTP = location.protocol.startsWith("http");

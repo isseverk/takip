@@ -43,6 +43,9 @@ ayarlar:
 #   bluesky     : kullanici: hesap.bsky.social → kendi paylaşımları (yanıtlar atlanır)
 #   telegram    : kullanici: kanaladi          → herkese açık kanalın mesajları
 #   podcast     : url: Apple Podcasts / Spotify show adresi ya da podcastin RSS'i
+#   aktarim     : site: haber sitesi (ör. t24.com.tr) → köşe yazısı internette yayımlanmayan
+#                 kişinin yazılarını, o sitede onları aktaran haberlerden izler.
+#   Her kaynakta bos_uyarma: true → o sayfa boş gelirse uyarı verme (bilinen bir durum).
 # ─────────────────────────────────────────────────────────────
 
 yazarlar:
@@ -75,6 +78,10 @@ yazarlar:
         url: https://www.sozcu.com.tr/ismail-saymaz-a36
         link_deseni: 'sozcu\.com\.tr/[a-z0-9-]+-p\d+$'
         dogrula: true
+        bos_uyarma: true   # site 18 Kasım 2026'dan beri yazılarını yayımlamıyor; yeniden başlarsa kendiliğinden gelir
+      - tur: aktarim
+        etiket: T24 aktarımı
+        site: t24.com.tr
 
   - ad: Mahfi Eğilmez
     kaynaklar:

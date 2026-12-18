@@ -34,7 +34,7 @@ Kontrolleri GitHub'ın sunucuları yarım saatte bir yapar, bilgisayarının aç
 8. Bu adresi telefonda **Chrome** ile aç. Altta "Takip'i yükle" önerisi çıkar. Çıkmazsa ⋮ menüsünden **Uygulamayı yükle** seç. Ana ekrana Takip simgesi gelir.
 9. Uygulamada **Ayarlar → GitHub bağlantısı** bölümüne git. "Anahtar nasıl alınır?" adımlarını izleyip anahtarı yapıştır ve **Kaydet ve dene**'ye bas. Bu adım telefondan ekleme ve çıkarma yapabilmen için gerekli.
 
-Bundan sonra akış her yarım saatte bir kendiliğinden güncellenir. GitHub zamanlanmış işleri bazen birkaç dakika geciktirebilir.
+Bundan sonra akış her yarım saatte bir kendiliğinden güncellenir. GitHub zamanlanmış işleri yoğun saatlerde saatlerce geciktirebilir ya da atlayabilir; düzenli çalışması için aşağıdaki **Kontrolleri düzenli yapmak** bölümünü uygula.
 
 > GitHub, depoda 60 gün boyunca hiç değişiklik olmazsa zamanlanmış işleri durdurabilir. Program bunu önlemek için 50 günde bir depoya küçük bir "Canlı tut" kaydı atar. Yine de durursa GitHub e-posta atar; Actions sekmesinden tek tıkla yeniden açılır.
 >
@@ -163,6 +163,36 @@ Akış sayfasının en altındaki **"Kaynakların durumu"** bölümüne bak:
 - ! işareti, sayfanın açıldığını ama yazı bulunamadığını gösterir. Bu durumda site tasarımı ya da adresi değişmiş olabilir.
 
 Bilgisayarında `python takip.py --kontrol` komutunu çalıştırırsan her kaynağın kaç öğe bulduğunu ve ilk birkaç başlığı listeler. Bu komut hiçbir şey kaydetmez.
+
+## Kontrolleri düzenli yapmak (cron-job.org)
+
+GitHub'ın kendi zamanlayıcısı güvenilir değil. Ücretsiz **cron-job.org**, kontrolü yarım saatte bir dışarıdan başlatabilir. Bir kere kurulur, programda bir şey değişmez. GitHub'ın zamanlayıcısı yedek olarak kalır.
+
+**A. Yalnızca bu işe yarayan bir anahtar (GitHub)**
+1. `https://github.com/settings/personal-access-tokens/new` adresini aç.
+2. **Token name:** `takip-zamanlayici`. **Expiration:** en uzun süre.
+3. **Repository access → Only select repositories** → `takip`.
+4. **Permissions → Repository permissions → Actions: Read and write**. Başka izin verme. Uygulamadaki anahtarı burada kullanma; o, dosyaları da değiştirebilir.
+5. **Generate token**'a bas ve anahtarı kopyala.
+
+**B. Zamanlayıcı (cron-job.org)**
+1. Hesap aç, **Create cronjob**'a bas. **Title:** `Takip`
+2. **URL:** `https://api.github.com/repos/isseverk/takip/actions/workflows/takip.yml/dispatches`
+3. **Schedule:** 30 dakikada bir.
+4. **Advanced** sekmesinde:
+   - **Request method:** `POST`
+   - **Request body:** `{"ref":"main"}`
+   - **Headers:** `Authorization` → `Bearer ANAHTARIN` (Bearer'dan sonra bir boşluk), `Accept` → `application/vnd.github+json`
+5. Hata olursa e-posta gönderme seçeneğini aç. Anahtarın süresi dolunca böyle haberin olur.
+6. **Test run**'a bas. **200** ya da **204** başarılı demektir. **401**: anahtar yanlış. **403**: Actions izni eksik. **404**: adres yanlış ya da anahtar bu depoya açık değil.
+
+Anahtar sızarsa GitHub'da aynı sayfadan silmen yeterli. Programın kodunu ve takip listeni değiştiremez.
+
+## Yazıları internette yayımlanmayan yazar
+
+Sözcü'nün sitesi 18 Kasım 2026'dan beri İsmail Saymaz'ın yazılarını yayımlamıyor. Yazıları bu yüzden T24'te onları aktaran haberlerden izlenir ve akışta **T24 aktarımı** etiketiyle görünür. Bunlar yazının kendisi değil, haberdeki özetidir. T24'ün haber yapmadığı yazılar gelmez; televizyon ve sosyal medya sözleri alınmaz. Sözcü yazıları yeniden yayımlarsa onlar da kendiliğinden gelir.
+
+Aynı yöntemi başka biri için kullanmak istersen `kaynaklar.yaml` içinde kişinin kaynaklarına `tur: aktarim` ve `site: t24.com.tr` ekle.
 
 ## "Takip Akışım requires the following app: Chrome" uyarısı (Android)
 

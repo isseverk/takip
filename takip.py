@@ -876,6 +876,77 @@ def google_haber_kaynak_oku(ist: Istemci, k: dict, durum: dict, yazar: str) -> l
     return yedek_sonuclarini_suz(ist, ogeler, k2, f"https://{k['site']}/", durum, ad=k.get("bul") or yazar)
 
 
+# Köşe yazısını aktaran haberlerde geçen kalıplar: "… yazısında", "köşesinde", "kaleme aldı".
+# "köşe yazılarının arşivi", "yazımın bağlantısı" gibi yazıdan yalnızca söz eden kullanımlar bilerek yok.
+_AKTARIM_KALIBI = re.compile(r"\b(?:yazisinda|yazisindan|kosesinde|kosesinden|kosesine|kaleme aldi\w*"
+                             r"|yazisi(?:nin)? (?:tamami|ilgili|soyle|su sekilde))\b")
+AKTARIM_ACMA_SINIRI = 12      # bir kaynak için bir çalışmada en çok kaç haber sayfası açılsın
+
+
+def kose_yazisini_aktariyor_mu(metin: str, ad: str) -> bool:
+    """Haber, kişinin köşe yazısını mı aktarıyor? (televizyon ya da sosyal medya sözleri sayılmaz)
+    Kalıbın hemen öncesinde kişinin soyadı geçmeli; başkasının yazısından söz eden haber elenir."""
+    t, parcalar = sade(metin), sade(ad).split()
+    if not parcalar:
+        return False
+    soyad = re.compile(r"\b" + re.escape(parcalar[-1]))
+    return any(soyad.search(t[max(0, m.start() - 250):m.start()]) for m in _AKTARIM_KALIBI.finditer(t))
+
+
+def baslikta_konusan_o_mu(baslik: str, ad: str) -> bool:
+    """Haberin öznesi bu kişi mi? "Sözcü yazarı İsmail Saymaz: …", "İsmail Saymaz'dan …", "… Saymaz yazdı" evet;
+    "Fatih Altaylı: İsmail Saymaz haklı" hayır."""
+    b, soyad = sade(baslik), re.escape(sade(ad).split()[-1])
+    bas = " ".join(b.split(":")[0].split()[:5])
+    return bool(re.search(r"\b" + soyad, bas) or re.search(r"\b" + soyad + r"\s+(?:yazdi|kaleme aldi)\b", b))
+
+
+def aktarim_oku(ist: Istemci, k: dict, durum: dict, yazar: str) -> list[dict]:
+    """Köşe yazısı internette yayımlanmayan kişiyi, yazılarını haberleştiren bir siteden (site:) izler.
+    Google Haberler'de başlığın öznesi bu kişi olan haberler bulunur, haber açılır ve yalnızca
+    köşe yazısını aktaranlar alınır."""
+    ad = k.get("bul") or yazar
+    adaylar = [o for o in google_haber_oku(ist, ad, k["site"]) if baslikta_konusan_o_mu(o.get("_gn_baslik") or "", ad)]
+    onbellek = durum.setdefault("gn_cozum", {})
+    kararlar = durum.setdefault("aktarim_karar", {})
+    butce, sonuc, acilamayan = AKTARIM_ACMA_SINIRI, [], 0
+    for o in adaylar:
+        gk = _gn_kimlik(o["url"]) or o["url"]
+        if kararlar.get(gk) == "degil":
+            continue
+        if gk not in kararlar and butce <= 0:
+            continue                       # sonraki çalışmada bakılır
+        gercek = google_haber_adresi_coz(ist, o["url"], onbellek)
+        if not gercek:
+            acilamayan += 1
+            continue
+        o["gn_url"], o["url"] = o["url"], url_temizle(gercek)
+        o["_dogrulama"] = "aktarim"
+        o.pop("_yedek", None)
+        if gk not in kararlar:
+            butce -= 1
+            try:
+                metin = ist.al(o["url"], deneme=1)
+            except KaynakHatasi:
+                acilamayan += 1            # karar verilmedi; sonraki çalışmada yeniden denenir
+                continue
+            ayrinti_getir(ist, o, None, metin=metin)
+            govde = " ".join([o.get("ozet") or "", makale_metni(BeautifulSoup(metin, "html.parser"))])
+            kararlar[gk] = "yazi" if kose_yazisini_aktariyor_mu(govde, ad) else "degil"
+            if kararlar[gk] == "degil":
+                continue
+        # "Sözcü yazarı İsmail Saymaz: Başlık" → "Başlık"
+        on, _, kalan = o["baslik"].partition(":")
+        if kalan.strip() and len(on.split()) <= 7 and re.search(re.escape(sade(ad)) + r"( yazdi)?$", sade(on)):
+            o["baslik"] = kalan.strip()
+        sonuc.append(o)
+    durum["gn_cozum"] = dict(list(onbellek.items())[-300:])
+    durum["aktarim_karar"] = dict(list(kararlar.items())[-300:])
+    durum["aktarim_notu"] = (f"Köşe yazıları {k['site']} üzerinden, onları aktaran haberlerden izleniyor"
+                             + (f"; {acilamayan} haber henüz açılamadı" if acilamayan else ""))
+    return sonuc
+
+
 # Adreste kişinin adından hemen sonra gelince içeriğin ona ait olduğunu gösteren ekler
 # (medyascope.tv/…/rusen-cakir-yorumladi-…, …-rusen-cakir-video/, …-rusen-cakir-izleyicilerle-yorumladi/)
 IMZA_EKLERI = "yazdi|yorumladi|video|izleyicilerle|anlatiyor|degerlendirdi|soruyor|cevapliyor"
@@ -1343,7 +1414,7 @@ def _kaynak_alani(k: dict) -> str:
 def oneri_kimligi(k: dict) -> str:
     """Aynı yerin farklı adreslerle tekrar önerilmemesi için kaba kimlik (site bazında)."""
     tur = k.get("tur", "sayfa")
-    if tur in ("sayfa", "rss", "google_haber"):
+    if tur in ("sayfa", "rss", "google_haber", "aktarim"):
         return "site|" + _kaynak_alani(k)
     if tur == "youtube":
         return "youtube|" + str(k.get("kanal_id") or k.get("kanal") or "").lower().rstrip("/")
@@ -1453,13 +1524,14 @@ def eski_ozellik_kayitlarini_temizle(ayar_yolu: Path) -> None:
 
 
 # Kaynak türü → ürettiği içerik türü (akış temizliğinde kullanılır)
-KAYNAK_ICERIK_TURU = {"sayfa": "yazi", "rss": "yazi", "google_haber": "yazi", "youtube": "video", "youtube_ara": "video",
+KAYNAK_ICERIK_TURU = {"sayfa": "yazi", "rss": "yazi", "google_haber": "yazi", "aktarim": "yazi", "youtube": "video", "youtube_ara": "video",
                       "bluesky": "paylasim", "telegram": "paylasim", "podcast": "podcast",
                       "eksi_yazar": "eksi", "eksi_baslik": "eksi", "instagram": "instagram"}
 
 OKUYUCULAR = {
     "youtube_ara": youtube_ara_oku,
     "google_haber": google_haber_kaynak_oku,
+    "aktarim": aktarim_oku,
     "bluesky": bluesky_oku,
     "telegram": telegram_oku,
     "podcast": podcast_oku,
@@ -1474,10 +1546,10 @@ OKUYUCULAR = {
 
 # ───────────────────────── makale ayrıntısı ─────────────────────────
 
-def ayrinti_getir(ist: Istemci, oge: dict, yazar_adi: str | None) -> bool:
+def ayrinti_getir(ist: Istemci, oge: dict, yazar_adi: str | None, metin: str | None = None) -> bool:
     """Yeni bir yazının sayfasını açıp başlık/özet/tarih bilgisini tamamlar.
     yazar_adi verilirse sayfada bu ad geçmiyorsa False döner (başka yazarın yazısı)."""
-    metin = ist.al(oge["url"], deneme=1)
+    metin = metin or ist.al(oge["url"], deneme=1)
     corba = BeautifulSoup(metin, "html.parser")
 
     def meta(*adlar):
@@ -1993,9 +2065,12 @@ def calistir(ayar_yolu: Path, sadece_kontrol: bool = False, zorla_denetim: bool 
             print(f"✗ {etiket}: {e}")
             continue
 
+        # bos_uyarma: site yazıları yayımlamıyor (biliniyor); boş gelmesi sorun sayılmaz
+        bos_olagan = tur == "aktarim" or bool(k.get("bos_uyarma"))
         kd.update(son_deneme=iso(simdi()), son_basari=iso(simdi()), hata_sayisi=0, son_hata=None,
-                  son_bulunan=len(ogeler), durum="uyari" if not ogeler else "tamam",
-                  not_=(_yedek_notu(kd) if kd.get("yedek") == "google_haber"
+                  son_bulunan=len(ogeler), durum="uyari" if not ogeler and not bos_olagan else "tamam",
+                  not_=(kd.get("aktarim_notu") if tur == "aktarim"
+                        else _yedek_notu(kd) if kd.get("yedek") == "google_haber"
                         else "YouTube RSS akışı şu an kapalı; kanal sayfasından okunuyor" if kd.get("yedek") == "youtube_sayfa"
                         else "Sayfa engelli; sitenin RSS akışından okunuyor" if kd.get("yedek") == "site_rss"
                         else None))
@@ -2111,7 +2186,8 @@ def calistir(ayar_yolu: Path, sadece_kontrol: bool = False, zorla_denetim: bool 
             if tarihler:
                 kd["en_yeni_yazi"] = iso(max(tarihler))
         en_yeni = iso_oku(kd.get("en_yeni_yazi"))
-        if en_yeni and en_yeni < simdi() - timedelta(days=TERK_EDILMIS_GUN) and kd.get("durum") == "tamam":
+        if en_yeni and en_yeni < simdi() - timedelta(days=TERK_EDILMIS_GUN) and kd.get("durum") == "tamam" \
+                and not bos_olagan:
             kd.update(durum="uyari", not_=f"Bu sayfadaki en yeni yazı {en_yeni.astimezone(TR_SAAT):%d.%m.%Y} tarihli; "
                                           "kişi burada artık yazmıyor görünüyor. Kaynağı kaldırabilir ya da yeni adresini ekleyebilirsin")
         isaret = "★" if eklenen and not ilk_kez else "✓"
@@ -2323,7 +2399,7 @@ def adres_denetimi(ist: Istemci, ayar: dict, durum: dict, zorla: bool = False) -
         yd = yd_hepsi.setdefault(ad, {})
         yd.setdefault("izlemeye_baslama", iso(simdi()))
         kaynaklar = [kd for kd in durum["kaynaklar"].values() if kd.get("yazar") == ad]
-        yazi_var = any(kd.get("tur") in ("sayfa", "rss", "google_haber") for kd in kaynaklar)
+        yazi_var = any(kd.get("tur") in ("sayfa", "rss", "google_haber", "aktarim") for kd in kaynaklar)
         son = iso_oku(yd.get("son_yazi")) if yazi_var else iso_oku(yd.get("son_yazi") or yd.get("son_diger"))
         referans = son or iso_oku(yd["izlemeye_baslama"])
         gun = max(0, (simdi() - referans).days)
@@ -2342,7 +2418,8 @@ def adres_denetimi(ist: Istemci, ayar: dict, durum: dict, zorla: bool = False) -
             yd["son_tarama"] = iso(simdi())
 
         bilinen = {_alan_adi(kd.get("adres")) for kd in kaynaklar} | {
-            _alan_adi(k.get("url") or k.get("yazar_dizini")) for k in _liste(y.get("kaynaklar"))}
+            _alan_adi(k.get("url") or k.get("yazar_dizini")) for k in _liste(y.get("kaynaklar"))} | {
+            k["site"] for k in _liste(y.get("kaynaklar")) if k.get("site")}
         oneriler = [h for h in yd.get("haberlerde", []) if h["imzali"] >= 2 and h["alan"] not in bilinen]
         bilinen_imzali = any(h["imzali"] >= 1 and h["alan"] in bilinen for h in yd.get("haberlerde", []))
 
@@ -2388,6 +2465,8 @@ def _etiket_tahmin(k: dict, tur: str) -> str:
         return "Instagram"
     if tur == "google_haber":
         return (k.get("site") or "") + " (Google Haberler)"
+    if tur == "aktarim":
+        return (k.get("site") or "") + " aktarımı"
     if tur == "bluesky":
         return "Bluesky"
     if tur == "telegram":
