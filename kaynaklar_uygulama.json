@@ -555,9 +555,9 @@
       "aciklama": "T24 (onaylandı)"
     },
     "soli özel": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:26:42+00:00",
-      "aciklama": "Son Dakika"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-18T23:42:53.700Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "uğur gürses": {
       "durum": "bulunamadi",
@@ -591,44 +591,6 @@
     }
   },
   "oneriler": {
-    "soli özel": {
-      "zaman": "2026-12-18T23:26:42+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://www.sondakika.com/soli-ozel",
-          "etiket": "Son Dakika",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "sondakika.com sitesindeki yazar sayfası; 11 yazı",
-            "ornekler": [
-              {
-                "baslik": "Koç Üniversitesi Yayınları'nın düzenlediği söyleşide Prof. Dr. Georgios Varouxakis'in \"Batı: Bir Kavramın Tarihi\"…",
-                "url": "https://www.sondakika.com/guncel/haber-bati-kavraminin-tarihi-koc-universitesi-yayinlari-20540184/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Okan Bayülgen ile Muhabbet Kralı programında gergin anlar yaşandı. Programın diğer konuğu Soli Özel arasında çıkan…",
-                "url": "https://www.sondakika.com/3-sayfa/haber-canli-yayinda-gergin-anlar-ilber-ortayli-18142562/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Kadir Has Üniversitesi Uluslararası İlişkiler Bölümü Öğretim Görevlisi Soli Özel’e göre ABD’nin yeni başkanı Donald…",
-                "url": "https://www.sondakika.com/yasam/haber-trump-turkiye-nin-beklentilerini-karsilamayabilir-9207769/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 11
-          },
-          "kimlik": "site|sondakika.com"
-        }
-      ],
-      "aciklama": "Son Dakika"
-    },
     "burak arzova": {
       "zaman": "2026-12-18T23:29:30+00:00",
       "kaynaklar": [
@@ -766,6 +728,9 @@
     "hakan kara": [
       "site|velev.press",
       "site|boldmedya.com"
+    ],
+    "soli özel": [
+      "site|sondakika.com"
     ]
   },
   "ad_esleme": {
