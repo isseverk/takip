@@ -106,38 +106,6 @@
   ],
   "aranacaklar": [
     {
-      "ad": "ruşen çakır",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "barış terkoğlu",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "akif beki",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "yıldıray oğur",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "elif çakır",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "ibrahim kiras",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "mustafa karaalioğlu",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "bercan tutar",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
       "ad": "cansu çamlıbel",
       "zaman": "2026-12-18T23:13:25.094Z"
     },
@@ -392,6 +360,46 @@
       "durum": "onay_bekliyor",
       "zaman": "2026-12-18T23:09:04+00:00",
       "aciklama": "T24, Velev · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
+    },
+    "ruşen çakır": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:14:01+00:00",
+      "aciklama": "Notbir, 12punto"
+    },
+    "barış terkoğlu": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:14:49+00:00",
+      "aciklama": "Cumhuriyet, 12punto · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
+    },
+    "akif beki": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:15:24+00:00",
+      "aciklama": "Diken · Önerilmeyenler: odatv.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "yıldıray oğur": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:15:40+00:00",
+      "aciklama": "Serbestiyet, KARAR"
+    },
+    "elif çakır": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:16:04+00:00",
+      "aciklama": "KARAR, Diken"
+    },
+    "ibrahim kiras": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:16:12+00:00",
+      "aciklama": "Diken, KARAR"
+    },
+    "mustafa karaalioğlu": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:16:29+00:00",
+      "aciklama": "Diken, KARAR"
+    },
+    "bercan tutar": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:16:47+00:00",
+      "aciklama": "Sabah"
     }
   },
   "oneriler": {
@@ -464,6 +472,502 @@
         }
       ],
       "aciklama": "T24, Velev · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
+    },
+    "ruşen çakır": {
+      "zaman": "2026-12-18T23:14:01+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://notbir.com.tr/kose-yazarlari/rusen-cakir",
+          "etiket": "Notbir",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "notbir.com.tr sitesindeki yazar sayfası; 6 yazı",
+            "ornekler": [
+              {
+                "baslik": "Kültür ve Turizm Bakanlığı",
+                "url": "https://notbir.com.tr/konu/kultur-ve-turizm-bakanligi",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Habere git →",
+                "url": "https://notbir.com.tr/gundem/sile-belediyesi-davasinda-haluk-levent-ten-ahbap-savunmasi-onun-yerine-benim-tutuklanmam-gerekiyor",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Habere git →",
+                "url": "https://notbir.com.tr/gundem/helikopter-sozunden-kumarhaneye-sahte-makbuzdan-190-milyonluk-bahse-haluk-levent-dosyasinda-carpici-ifadeler",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 6
+          },
+          "kimlik": "site|notbir.com.tr"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://12punto.com.tr/haberleri/rusen-cakir",
+          "etiket": "12punto",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "12punto.com.tr sitesindeki yazar sayfası; 16 yazı",
+            "ornekler": [
+              {
+                "baslik": "Ahmet Hakan Ruşen Çakır'a geçmişteki Erdoğan fotoğrafını hatırlattı: ‘Seni oradan fotoğrafçı zor çıkardı…’",
+                "url": "https://12punto.com.tr/gundem/ahmet-hakan-rusen-cakira-gecmisteki-erdogan-fotografini-hatirlatti-seni-oradan-fotografci-zor-cikardi-159619",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Öcalan’dan Özgür Özel’e İmralı mesajı: Çerçeve yasayı bu sözlerle savundu",
+                "url": "https://12punto.com.tr/siyaset/ocalandan-ozgur-ozele-imrali-mesaji-cerceve-yasayi-bu-sozlerle-savundu-149320",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "AHBAP soruşturmasında altı isim bugün ifade verecek",
+                "url": "https://12punto.com.tr/adalet-hukuk/ahbap-sorusturmasinda-alti-isim-bugun-ifade-verecek-145472",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 16
+          },
+          "kimlik": "site|12punto.com.tr"
+        }
+      ],
+      "aciklama": "Notbir, 12punto"
+    },
+    "barış terkoğlu": {
+      "zaman": "2026-12-18T23:14:49+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-terkoglu",
+          "etiket": "Cumhuriyet",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "cumhuriyet.com.tr sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "Patronların mahkemeleri mahkemelerin patronları Senin sözün bir onunki bir, onun biri senin birinden daha ağır…",
+                "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-terkoglu/patronlarin-mahkemeleri-mahkemelerin-patronlari-2565572",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Bu kamunun düzeni müzeni yok! Zorbalıkla camdan vitrin kuranın düşmanı gerçeğin çakıltaşlarıdır.",
+                "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-terkoglu/bu-kamunun-duzeni-muzeni-yok-2564658",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Şehitlik vurgunu da siyasete dayandı İnanmaya hazır birileri varsa her şeyi tesadüfle açıklamak mümkündür. Türkiye ilk…",
+                "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-terkoglu/sehitlik-vurgunu-da-siyasete-dayandi-2563552",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|cumhuriyet.com.tr"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://12punto.com.tr/haberleri/baris-terkoglu",
+          "etiket": "12punto",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "12punto.com.tr sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "YENİ Parti'den istifa eden Deniz Yavuzyılmaz'ın sessizliği dikkat çekti: Özgür Özel'in telefonlarına da çıkmıyor",
+                "url": "https://12punto.com.tr/gundem/yeni-partiden-istifa-eden-deniz-yavuzyilmazin-sessizligi-dikkat-cekti-ozgur-ozelin-telefonlarina-da-cikmiyor-172382",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Barış Terkoğlu'ndan Hasan Mezarcı paylaşımı: Eşi, 'Yahuda Havari' ile evlendi",
+                "url": "https://12punto.com.tr/gundem/baris-terkoglundan-hasan-mezarci-paylasimi-esi-yahuda-havari-ile-evlendi-161337",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Son Dakika: Gözaltına alınan Emekli Albay Orkun Özeller hakkında karar",
+                "url": "https://12punto.com.tr/gundem/son-dakika-gozaltina-alinan-emekli-albay-orkun-ozeller-hakkinda-karar-159937",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|12punto.com.tr"
+        }
+      ],
+      "aciklama": "Cumhuriyet, 12punto · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
+    },
+    "akif beki": {
+      "zaman": "2026-12-18T23:15:24+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.diken.com.tr/yazarlar/akif-beki",
+          "etiket": "Diken",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "diken.com.tr sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "İlk anayasamız Kanun-ı Esasi'nin 150'nci yılında, bize hâlâ 'enstitüsyon' lazım…",
+                "url": "https://www.diken.com.tr/ilk-anayasamiz-kanun-i-esasinin-150nci-yilinda-bize-hala-enstitusyon-lazim/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Hrant Dink cinayeti ve medya: Hedef göstermeden hesap sormaya",
+                "url": "https://www.diken.com.tr/hrant-dink-cinayeti-ve-medya-hedef-gostermeden-hesap-sormaya/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "İnsan bunu nasıl yapar?",
+                "url": "https://www.diken.com.tr/insan-bunu-nasil-yapar/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|diken.com.tr"
+        }
+      ],
+      "aciklama": "Diken · Önerilmeyenler: odatv.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "yıldıray oğur": {
+      "zaman": "2026-12-18T23:15:40+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://serbestiyet.com/author/yildirayogurgmail-com/",
+          "etiket": "Serbestiyet",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "serbestiyet.com sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "Bazı Türklerin PKK hayal kırıklığı",
+                "url": "https://serbestiyet.com/gunun-yazilari/bazi-turklerin-pkk-hayal-kirikligi-255894/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Bir hiç uğruna Ya Rab!",
+                "url": "https://serbestiyet.com/gunun-yazilari/bir-hic-ugruna-ya-rab-255576/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Milletvekili, bakan, başbakan yardımcısı, Meclis başkanvekili oldu…",
+                "url": "https://serbestiyet.com/gunun-yazilari/milletvekili-bakan-basbakan-yardimcisi-meclis-baskanvekili-oldu-255345/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|serbestiyet.com"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://www.karar.com/yazarlar/yildiray-ogur",
+          "etiket": "KARAR",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "karar.com sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "Bazı Türklerin PKK hayal kırıklığı",
+                "url": "https://www.karar.com/yazarlar/yildiray-ogur/bazi-turklerin-pkk-hayal-kirikligi-1610229",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Bir hiç uğruna Ya Rab!",
+                "url": "https://www.karar.com/yazarlar/yildiray-ogur/bir-hic-ugruna-ya-rab-1610184",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Milletvekili, bakan, başbakan yardımcısı, Meclis başkanvekili oldu…",
+                "url": "https://www.karar.com/yazarlar/yildiray-ogur/milletvekili-bakan-basbakan-yardimcisi-meclis-baskanvekili-oldu-1610144",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|karar.com"
+        }
+      ],
+      "aciklama": "Serbestiyet, KARAR"
+    },
+    "elif çakır": {
+      "zaman": "2026-12-18T23:16:04+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.karar.com/yazarlar/elif-cakir",
+          "etiket": "KARAR",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "karar.com sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "Aynı hevesle, aynı heyecanla…",
+                "url": "https://www.karar.com/yazarlar/elif-cakir/ayni-hevesle-ayni-heyecanla-1610221",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Şimdi de “buğday skandalı” çıktı iyi mi?",
+                "url": "https://www.karar.com/yazarlar/elif-cakir/simdi-de-bugday-skandali-cikti-iyi-mi-1610209",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Fon vurguncularından hukuk hesap soramıyor, canları cehenneme mi?",
+                "url": "https://www.karar.com/yazarlar/elif-cakir/fon-vurguncularindan-hukuk-hesap-soramiyor-canlari-cehenneme-mi-1610135",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|karar.com"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://www.diken.com.tr/yazarlar/elif-cakir",
+          "etiket": "Diken",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "diken.com.tr sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "İlk anayasamız Kanun-ı Esasi'nin 150'nci yılında, bize hâlâ 'enstitüsyon' lazım…",
+                "url": "https://www.diken.com.tr/ilk-anayasamiz-kanun-i-esasinin-150nci-yilinda-bize-hala-enstitusyon-lazim/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Hrant Dink cinayeti ve medya: Hedef göstermeden hesap sormaya",
+                "url": "https://www.diken.com.tr/hrant-dink-cinayeti-ve-medya-hedef-gostermeden-hesap-sormaya/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "İnsan bunu nasıl yapar?",
+                "url": "https://www.diken.com.tr/insan-bunu-nasil-yapar/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|diken.com.tr"
+        }
+      ],
+      "aciklama": "KARAR, Diken"
+    },
+    "ibrahim kiras": {
+      "zaman": "2026-12-18T23:16:12+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.diken.com.tr/yazarlar/ibrahim-kiras",
+          "etiket": "Diken",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "diken.com.tr sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "İlk anayasamız Kanun-ı Esasi'nin 150'nci yılında, bize hâlâ 'enstitüsyon' lazım…",
+                "url": "https://www.diken.com.tr/ilk-anayasamiz-kanun-i-esasinin-150nci-yilinda-bize-hala-enstitusyon-lazim/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Hrant Dink cinayeti ve medya: Hedef göstermeden hesap sormaya",
+                "url": "https://www.diken.com.tr/hrant-dink-cinayeti-ve-medya-hedef-gostermeden-hesap-sormaya/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "İnsan bunu nasıl yapar?",
+                "url": "https://www.diken.com.tr/insan-bunu-nasil-yapar/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|diken.com.tr"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://www.karar.com/yazarlar/ibrahim-kiras",
+          "etiket": "KARAR",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "karar.com sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "Avrupa’ya kızmak yeter mi? İbrahim Kiras",
+                "url": "https://www.karar.com/yazarlar/ibrahim-kiras/avrupaya-kizmak-yeter-mi-1610258",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Bu bir S-400 değil",
+                "url": "https://www.karar.com/yazarlar/ibrahim-kiras/bu-bir-s-400-degil-1610235",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Elitizmin sonu popülizm",
+                "url": "https://www.karar.com/yazarlar/ibrahim-kiras/elitizmin-sonu-populizm-1610174",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|karar.com"
+        }
+      ],
+      "aciklama": "Diken, KARAR"
+    },
+    "mustafa karaalioğlu": {
+      "zaman": "2026-12-18T23:16:29+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.diken.com.tr/yazarlar/mustafa-karaalioglu",
+          "etiket": "Diken",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "diken.com.tr sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "İlk anayasamız Kanun-ı Esasi'nin 150'nci yılında, bize hâlâ 'enstitüsyon' lazım…",
+                "url": "https://www.diken.com.tr/ilk-anayasamiz-kanun-i-esasinin-150nci-yilinda-bize-hala-enstitusyon-lazim/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Hrant Dink cinayeti ve medya: Hedef göstermeden hesap sormaya",
+                "url": "https://www.diken.com.tr/hrant-dink-cinayeti-ve-medya-hedef-gostermeden-hesap-sormaya/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "İnsan bunu nasıl yapar?",
+                "url": "https://www.diken.com.tr/insan-bunu-nasil-yapar/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|diken.com.tr"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://www.karar.com/yazarlar/mustafa-karaalioglu",
+          "etiket": "KARAR",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "karar.com sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "Temel problemlerle uğraşmak niye gereksiz! Mustafa Karaalioğlu",
+                "url": "https://www.karar.com/yazarlar/mustafa-karaalioglu/temel-problemlerle-ugrasmak-niye-gereksiz-1610260",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Made in Türkiye, Made in Russia, Made in EU",
+                "url": "https://www.karar.com/yazarlar/mustafa-karaalioglu/made-in-turkiye-made-in-russia-made-in-eu-1610237",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Çözüm Süreci hangi kaygıya takılıyor?",
+                "url": "https://www.karar.com/yazarlar/mustafa-karaalioglu/cozum-sureci-hangi-kaygiya-takiliyor-1610202",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|karar.com"
+        }
+      ],
+      "aciklama": "Diken, KARAR"
+    },
+    "bercan tutar": {
+      "zaman": "2026-12-18T23:16:47+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.sabah.com.tr/yazarlar/bercan-tutar",
+          "etiket": "Sabah",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "sabah.com.tr sitesindeki yazar sayfası; 21 yazı",
+            "ornekler": [
+              {
+                "baslik": "BERCAN TUTAR",
+                "url": "https://www.sabah.com.tr/yazarlar/bercan-tutar/arsiv/getall",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "G4: Dört merkezli yeni dünya düzeni",
+                "url": "https://www.sabah.com.tr/yazarlar/bercan-tutar/2026/12/15/g4-dort-merkezli-yeni-dunya-duzeni",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "İki olağan şüpheli",
+                "url": "https://www.sabah.com.tr/yazarlar/bercan-tutar/2026/12/13/iki-olagan-supheli",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 21
+          },
+          "kimlik": "site|sabah.com.tr"
+        }
+      ],
+      "aciklama": "Sabah"
     }
   },
   "reddedilen": {
