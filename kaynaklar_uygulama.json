@@ -510,9 +510,9 @@
       "aciklama": "T24 (onaylandı)"
     },
     "ruşen çakır": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:18:14+00:00",
-      "aciklama": "Notbir, 12punto"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-18T23:39:46.757Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "barış terkoğlu": {
       "durum": "bulundu",
@@ -591,76 +591,6 @@
     }
   },
   "oneriler": {
-    "ruşen çakır": {
-      "zaman": "2026-12-18T23:18:14+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://notbir.com.tr/kose-yazarlari/rusen-cakir",
-          "etiket": "Notbir",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "notbir.com.tr sitesindeki yazar sayfası; 6 yazı",
-            "ornekler": [
-              {
-                "baslik": "Kültür ve Turizm Bakanlığı",
-                "url": "https://notbir.com.tr/konu/kultur-ve-turizm-bakanligi",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Habere git →",
-                "url": "https://notbir.com.tr/gundem/sile-belediyesi-davasinda-haluk-levent-ten-ahbap-savunmasi-onun-yerine-benim-tutuklanmam-gerekiyor",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Habere git →",
-                "url": "https://notbir.com.tr/gundem/helikopter-sozunden-kumarhaneye-sahte-makbuzdan-190-milyonluk-bahse-haluk-levent-dosyasinda-carpici-ifadeler",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 6
-          },
-          "kimlik": "site|notbir.com.tr"
-        },
-        {
-          "tur": "sayfa",
-          "url": "https://12punto.com.tr/haberleri/rusen-cakir",
-          "etiket": "12punto",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "12punto.com.tr sitesindeki yazar sayfası; 16 yazı",
-            "ornekler": [
-              {
-                "baslik": "Ahmet Hakan Ruşen Çakır'a geçmişteki Erdoğan fotoğrafını hatırlattı: ‘Seni oradan fotoğrafçı zor çıkardı…’",
-                "url": "https://12punto.com.tr/gundem/ahmet-hakan-rusen-cakira-gecmisteki-erdogan-fotografini-hatirlatti-seni-oradan-fotografci-zor-cikardi-159619",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Öcalan’dan Özgür Özel’e İmralı mesajı: Çerçeve yasayı bu sözlerle savundu",
-                "url": "https://12punto.com.tr/siyaset/ocalandan-ozgur-ozele-imrali-mesaji-cerceve-yasayi-bu-sozlerle-savundu-149320",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "AHBAP soruşturmasında altı isim bugün ifade verecek",
-                "url": "https://12punto.com.tr/adalet-hukuk/ahbap-sorusturmasinda-alti-isim-bugun-ifade-verecek-145472",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 16
-          },
-          "kimlik": "site|12punto.com.tr"
-        }
-      ],
-      "aciklama": "Notbir, 12punto"
-    },
     "soli özel": {
       "zaman": "2026-12-18T23:26:42+00:00",
       "kaynaklar": [
@@ -897,6 +827,10 @@
       "site|serbestiyet.com"
     ],
     "barış terkoğlu": [
+      "site|12punto.com.tr"
+    ],
+    "ruşen çakır": [
+      "site|notbir.com.tr",
       "site|12punto.com.tr"
     ]
   },
