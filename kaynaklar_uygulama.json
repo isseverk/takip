@@ -104,12 +104,7 @@
     "BARIŞ TERKOĞLU",
     "UĞUR GÜRSES"
   ],
-  "aranacaklar": [
-    {
-      "ad": "tolga şardan",
-      "zaman": "2026-12-18T23:08:14.958Z"
-    }
-  ],
+  "aranacaklar": [],
   "kesif": {
     "mustafa demirtaş": {
       "durum": "bulundu",
@@ -275,9 +270,85 @@
       "durum": "bulundu",
       "zaman": "2026-11-07T06:51:59+00:00",
       "aciklama": "Medyascope, YouTube"
+    },
+    "tolga şardan": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-18T23:09:04+00:00",
+      "aciklama": "T24, Velev · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
     }
   },
-  "oneriler": {},
+  "oneriler": {
+    "tolga şardan": {
+      "zaman": "2026-12-18T23:09:04+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/tolga-sardan-buyutec",
+          "etiket": "T24",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "t24.com.tr sitesindeki yazar sayfası; 10 yazı",
+            "ornekler": [
+              {
+                "baslik": "Merve bebeğin ölümünden 10 yıl sonra gelen soruşturma izni!",
+                "url": "https://t24.com.tr/yazarlar/tolga-sardan-buyutec/merve-bebegin-olumunden-10-yil-sonra-gelen-sorusturma-izni,60377",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "FETÖ’yle böyle mücadele ediliyor: İçişleri Bakanlığı’nın raporunda ihalelerin FETÖ’yle bağlantıları anlatıldı",
+                "url": "https://t24.com.tr/yazarlar/tolga-sardan-buyutec/fetoyle-boyle-mucadele-ediliyor-icisleri-bakanliginin-raporunda-ihalelerin-fetoyle-baglantilari-anlatildi,60341",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Ülkenin kamu güvenliğini yansıtan “vahim” tablo!",
+                "url": "https://t24.com.tr/yazarlar/tolga-sardan-buyutec/ulkenin-kamu-guvenligini-yansitan-vahim-tablo,60290",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 10
+          },
+          "kimlik": "site|t24.com.tr"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://velev.press/yazarlar/tolga-sardan",
+          "etiket": "Velev",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "velev.press sitesindeki yazar sayfası; 8 yazı",
+            "ornekler": [
+              {
+                "baslik": "Ünlü markalara üretim yapan 20 yıllık tekstil devi iflas etti",
+                "url": "https://velev.press/ekonomi/unlu-markalara-uretim-yapan-20-yillik-tekstil-devi-iflas-etti/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Ahmet Şık: Bir vaiz, 1 milyar lirayla fona nasıl girdi?",
+                "url": "https://velev.press/manset/ahmet-sik-bir-vaiz-1-milyar-lirayla-fona-nasil-girdi/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Bakan Güler: S-400’leri başka ihtiyaçlarla değiştirmek, elimizden çıkarmak istiyoruz",
+                "url": "https://velev.press/politika/bakan-guler-s-400leri-baska-ihtiyaclarla-degistirmek-elimizden-cikarmak-istiyoruz/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 8
+          },
+          "kimlik": "site|velev.press"
+        }
+      ],
+      "aciklama": "T24, Velev · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
+    }
+  },
   "reddedilen": {
     "BARIŞ PEHLİVAN": [
       "site|sondakika.com"
