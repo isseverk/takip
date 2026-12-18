@@ -565,9 +565,9 @@
       "aciklama": "Adı haberlerde geçiyor (gazeteoksijen.com, karar.com, bbc.com) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: YouTube kanalı (Uğur Gürses) 2025'den beri video yüklemiyor"
     },
     "hakan kara": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:27:48+00:00",
-      "aciklama": "Velev, Bold Medya · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); dunya.com (adı geçiyor ama orada yazmıyor)"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-18T23:42:04.045Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "daron acemoğlu": {
       "durum": "bulunamadi",
@@ -628,76 +628,6 @@
         }
       ],
       "aciklama": "Son Dakika"
-    },
-    "hakan kara": {
-      "zaman": "2026-12-18T23:27:48+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://velev.press/yazarlar/hakan-kara",
-          "etiket": "Velev",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "velev.press sitesindeki yazar sayfası; 9 yazı",
-            "ornekler": [
-              {
-                "baslik": "Ünlü markalara üretim yapan 20 yıllık tekstil devi iflas etti",
-                "url": "https://velev.press/ekonomi/unlu-markalara-uretim-yapan-20-yillik-tekstil-devi-iflas-etti/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Ahmet Şık: Bir vaiz, 1 milyar lirayla fona nasıl girdi?",
-                "url": "https://velev.press/manset/ahmet-sik-bir-vaiz-1-milyar-lirayla-fona-nasil-girdi/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Bakan Güler: S-400’leri başka ihtiyaçlarla değiştirmek, elimizden çıkarmak istiyoruz",
-                "url": "https://velev.press/politika/bakan-guler-s-400leri-baska-ihtiyaclarla-degistirmek-elimizden-cikarmak-istiyoruz/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 9
-          },
-          "kimlik": "site|velev.press"
-        },
-        {
-          "tur": "sayfa",
-          "url": "https://boldmedya.com/yazarlar/hakan-kara",
-          "etiket": "Bold Medya",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "boldmedya.com sitesindeki yazar sayfası; 9 yazı",
-            "ornekler": [
-              {
-                "baslik": "10/09/2023",
-                "url": "https://boldmedya.com/2023/09/10/hakan-kara-kkmdekiler-dovize-donerse-merkez-bankasi-parasal-kontrolu-kaybeder/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Saray’a yakın Aksa Enerji’ye ABD’de rüşvetten ceza",
-                "url": "https://boldmedya.com/2026/12/16/saraya-yakin-aksa-enerjiye-abdde-rusvetten-ceza/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Muaz bebeğin annesi Nurhan Erdal Bahadır hayatını kaybetti",
-                "url": "https://boldmedya.com/2026/12/16/ciplak-arama-magduru-nurhan-bahadir-hayatini-kaybetti/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 9
-          },
-          "kimlik": "site|boldmedya.com"
-        }
-      ],
-      "aciklama": "Velev, Bold Medya · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); dunya.com (adı geçiyor ama orada yazmıyor)"
     },
     "burak arzova": {
       "zaman": "2026-12-18T23:29:30+00:00",
@@ -832,6 +762,10 @@
     "ruşen çakır": [
       "site|notbir.com.tr",
       "site|12punto.com.tr"
+    ],
+    "hakan kara": [
+      "site|velev.press",
+      "site|boldmedya.com"
     ]
   },
   "ad_esleme": {
