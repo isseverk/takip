@@ -126,6 +126,18 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "ibrahim kahveci",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.karar.com/yazarlar/ibrahim-kahveci",
+          "etiket": "KARAR",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -503,9 +515,9 @@
       "aciklama": "Adı haberlerde geçiyor (gazeteoksijen.com, paraanaliz.com, serbestiyet.com) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: gazeteoksijen.com (adı geçiyor ama orada yazmıyor); odatv.com (adı geçiyor ama orada yazmıyor)"
     },
     "ibrahim kahveci": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:29:08+00:00",
-      "aciklama": "KARAR · Önerilmeyenler: medyascope.tv (adı geçiyor ama orada yazmıyor)"
+      "durum": "bulundu",
+      "zaman": "2026-12-18T23:37:41.619Z",
+      "aciklama": "KARAR (onaylandı)"
     },
     "burak arzova": {
       "durum": "onay_bekliyor",
@@ -982,44 +994,6 @@
         }
       ],
       "aciklama": "Velev, Bold Medya · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); dunya.com (adı geçiyor ama orada yazmıyor)"
-    },
-    "ibrahim kahveci": {
-      "zaman": "2026-12-18T23:29:08+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://www.karar.com/yazarlar/ibrahim-kahveci",
-          "etiket": "KARAR",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "karar.com sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "Faiz lobisi iş başında…",
-                "url": "https://www.karar.com/yazarlar/ibrahim-kahveci/faiz-lobisi-is-basinda-1610231",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Battık!",
-                "url": "https://www.karar.com/yazarlar/ibrahim-kahveci/battik-1610219",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "AK Parti iktidarının en büyük açlık krizi yaşanıyor",
-                "url": "https://www.karar.com/yazarlar/ibrahim-kahveci/ak-parti-iktidarinin-en-buyuk-aclik-krizi-yasaniyor-1610200",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|karar.com"
-        }
-      ],
-      "aciklama": "KARAR · Önerilmeyenler: medyascope.tv (adı geçiyor ama orada yazmıyor)"
     },
     "burak arzova": {
       "zaman": "2026-12-18T23:29:30+00:00",
