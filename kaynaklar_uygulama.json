@@ -114,6 +114,18 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "mustafa karaalioğlu",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.karar.com/yazarlar/mustafa-karaalioglu",
+          "etiket": "KARAR",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -456,9 +468,9 @@
       "aciklama": "Diken, KARAR"
     },
     "mustafa karaalioğlu": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:20:39+00:00",
-      "aciklama": "Diken, KARAR"
+      "durum": "bulundu",
+      "zaman": "2026-12-18T23:37:26.331Z",
+      "aciklama": "KARAR (onaylandı)"
     },
     "bercan tutar": {
       "durum": "onay_bekliyor",
@@ -776,76 +788,6 @@
               {
                 "baslik": "Elitizmin sonu popülizm",
                 "url": "https://www.karar.com/yazarlar/ibrahim-kiras/elitizmin-sonu-populizm-1610174",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|karar.com"
-        }
-      ],
-      "aciklama": "Diken, KARAR"
-    },
-    "mustafa karaalioğlu": {
-      "zaman": "2026-12-18T23:20:39+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://www.diken.com.tr/yazarlar/mustafa-karaalioglu",
-          "etiket": "Diken",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "diken.com.tr sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "İlk anayasamız Kanun-ı Esasi'nin 150'nci yılında, bize hâlâ 'enstitüsyon' lazım…",
-                "url": "https://www.diken.com.tr/ilk-anayasamiz-kanun-i-esasinin-150nci-yilinda-bize-hala-enstitusyon-lazim/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Hrant Dink cinayeti ve medya: Hedef göstermeden hesap sormaya",
-                "url": "https://www.diken.com.tr/hrant-dink-cinayeti-ve-medya-hedef-gostermeden-hesap-sormaya/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "İnsan bunu nasıl yapar?",
-                "url": "https://www.diken.com.tr/insan-bunu-nasil-yapar/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|diken.com.tr"
-        },
-        {
-          "tur": "sayfa",
-          "url": "https://www.karar.com/yazarlar/mustafa-karaalioglu",
-          "etiket": "KARAR",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "karar.com sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "Temel problemlerle uğraşmak niye gereksiz! Mustafa Karaalioğlu",
-                "url": "https://www.karar.com/yazarlar/mustafa-karaalioglu/temel-problemlerle-ugrasmak-niye-gereksiz-1610260",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Made in Türkiye, Made in Russia, Made in EU",
-                "url": "https://www.karar.com/yazarlar/mustafa-karaalioglu/made-in-turkiye-made-in-russia-made-in-eu-1610237",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Çözüm Süreci hangi kaygıya takılıyor?",
-                "url": "https://www.karar.com/yazarlar/mustafa-karaalioglu/cozum-sureci-hangi-kaygiya-takiliyor-1610202",
                 "tarih": null,
                 "kanal": null
               }
@@ -1195,6 +1137,9 @@
       "site|diken.com.tr"
     ],
     "elif çakır": [
+      "site|diken.com.tr"
+    ],
+    "mustafa karaalioğlu": [
       "site|diken.com.tr"
     ]
   },
