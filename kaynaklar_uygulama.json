@@ -138,6 +138,18 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "cansu çamlıbel",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/cansu-camlibel",
+          "etiket": "T24",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -490,9 +502,9 @@
       "aciklama": "Sabah"
     },
     "cansu çamlıbel": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:26:00+00:00",
-      "aciklama": "T24"
+      "durum": "bulundu",
+      "zaman": "2026-12-18T23:38:11.628Z",
+      "aciklama": "T24 (onaylandı)"
     },
     "soli özel": {
       "durum": "onay_bekliyor",
@@ -848,44 +860,6 @@
         }
       ],
       "aciklama": "Sabah"
-    },
-    "cansu çamlıbel": {
-      "zaman": "2026-12-18T23:26:00+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://t24.com.tr/yazarlar/cansu-camlibel",
-          "etiket": "T24",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "t24.com.tr sitesindeki yazar sayfası; 10 yazı",
-            "ornekler": [
-              {
-                "baslik": "Kürt Araştırmaları Merkezi Direktörü Reha Ruhavioğlu: Kürtler, Yeni Parti açısından çantada keklik değiller,…",
-                "url": "https://t24.com.tr/yazarlar/cansu-camlibel/kurt-arastirmalari-merkezi-direktoru-reha-ruhavioglu,60336",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Kürtlerin Erdoğan’la baş başa kalma ihtimali",
-                "url": "https://t24.com.tr/yazarlar/cansu-camlibel/kurtlerin-erdoganla-bas-basa-kalma-ihtimali,60239",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Yazar Ahmet Taşgetiren: İslami camia devreye girmiyor, 'Benim oylarımla iktidara geldin, değerlerime bedel…",
-                "url": "https://t24.com.tr/yazarlar/cansu-camlibel/yazar-ahmet-tasgetiren-islami-camia-devreye-girmiyor-benim-oylarimla-iktidara-geldin-degerlerime-bedel-odetiyorsun-demeleri-lazim-tutukluluk-istisnadir-diyen-adalet-bakani-turkiyeyi-aptal-mi-saniyor,60131",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 10
-          },
-          "kimlik": "site|t24.com.tr"
-        }
-      ],
-      "aciklama": "T24"
     },
     "soli özel": {
       "zaman": "2026-12-18T23:26:42+00:00",
