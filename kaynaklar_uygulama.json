@@ -220,6 +220,17 @@
           "etiket": "gazeteoksijen.com"
         }
       ]
+    },
+    {
+      "ad": "çağrı mert bakırcı",
+      "kaynaklar": [
+        {
+          "tur": "google_haber",
+          "site": "gazeteoksijen.com",
+          "etiket": "Gazete Oksijen",
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -497,9 +508,9 @@
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "çağrı mert bakırcı": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:52:21+00:00",
-      "aciklama": "Gazete Oksijen"
+      "durum": "bulundu",
+      "zaman": "2026-12-19T07:30:47.601Z",
+      "aciklama": "Gazete Oksijen (onaylandı)"
     },
     "gideon rachman": {
       "durum": "bulunamadi",
@@ -643,31 +654,6 @@
     }
   },
   "oneriler": {
-    "çağrı mert bakırcı": {
-      "zaman": "2026-12-18T23:52:21+00:00",
-      "kaynaklar": [
-        {
-          "tur": "google_haber",
-          "site": "gazeteoksijen.com",
-          "etiket": "Gazete Oksijen",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "gazeteoksijen.com sitesinde kendi imzalı yazıları (site doğrudan açılmıyor, Google Haberler üzerinden; adresi yazar klasöründe olanlar: 1), en yenisi bugün",
-            "ornekler": [
-              {
-                "baslik": "Artık herkes bir cüce gezegen keşfedebilir mi?",
-                "url": "https://gazeteoksijen.com/yazarlar/cagri-mert-bakirci/artik-herkes-bir-cuce-gezegen-kesfedebilir-mi-299962",
-                "tarih": "2026-12-18T01:30:00+00:00",
-                "kanal": null
-              }
-            ],
-            "sayi": 1
-          },
-          "kimlik": "site|gazeteoksijen.com"
-        }
-      ],
-      "aciklama": "Gazete Oksijen"
-    },
     "anne applebaum": {
       "zaman": "2026-12-18T23:53:33+00:00",
       "kaynaklar": [
