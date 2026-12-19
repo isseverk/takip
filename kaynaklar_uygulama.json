@@ -516,9 +516,9 @@
       "aciklama": "Adı haberlerde geçiyor (aa.com.tr, cumhuriyet.com.tr, hurriyet.com.tr) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: YouTube kanalında (Arda Mevlütoğlu) video yok"
     },
     "serdar kuzuloğlu": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:50:13+00:00",
-      "aciklama": "MediaCat"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T07:26:18.003Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "önder algedik": {
       "durum": "onay_bekliyor",
@@ -637,44 +637,6 @@
     }
   },
   "oneriler": {
-    "serdar kuzuloğlu": {
-      "zaman": "2026-12-18T23:50:13+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://mediacat.com/yazar/serdar-kuzuloglu",
-          "etiket": "MediaCat",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "mediacat.com sitesindeki yazar sayfası; 17 yazı",
-            "ornekler": [
-              {
-                "baslik": "Ortalığı yıkacak cesareti yitirdik",
-                "url": "https://mediacat.com/ortaligi-yikacak-cesareti-yitirdik/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Curious Felis sahiplerini buldu",
-                "url": "https://mediacat.com/curious-felis-sahiplerini-buldu/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Felis jüri başkanları sektöre dair ne söylüyor?",
-                "url": "https://mediacat.com/felis-juri-baskanlari-sektore-dair-ne-soyluyor/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 17
-          },
-          "kimlik": "site|mediacat.com"
-        }
-      ],
-      "aciklama": "MediaCat"
-    },
     "önder algedik": {
       "zaman": "2026-12-18T23:50:56+00:00",
       "kaynaklar": [
@@ -1661,6 +1623,9 @@
     ],
     "burak arzova": [
       "site|aposto.com"
+    ],
+    "serdar kuzuloğlu": [
+      "site|mediacat.com"
     ]
   },
   "ad_esleme": {
