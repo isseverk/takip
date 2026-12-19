@@ -821,9 +821,9 @@
       "aciklama": "Adı haberlerde geçiyor (dogubayazitgazetesi.com, edebiyathaber.net, ankahaber.net) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: YouTube kanalı (Selçuk Şirin) 2026'den beri video yüklemiyor"
     },
     "abdülkadir selvi": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T06:53:40+00:00",
-      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: sokgazetesi.com.tr (adı geçiyor ama orada yazmıyor); birgun.net sayfası var ama son yazısı 9848 gün önce; gazetepencere.com (adı geçiyor ama orada yazmıyor)"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:28:43.288Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "gökçer tahincioğlu": {
       "durum": "bulundu",
@@ -985,43 +985,6 @@
         }
       ],
       "aciklama": "Gazete Oksijen · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce"
-    },
-    "abdülkadir selvi": {
-      "zaman": "2026-12-19T06:53:40+00:00",
-      "kaynaklar": [
-        {
-          "tur": "youtube_ara",
-          "arama": "abdülkadir selvi",
-          "etiket": "YouTube'da adı geçen",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 3 video",
-            "ornekler": [
-              {
-                "baslik": "Abdülkadir Selvi'den Kulisleri Sarsan Analiz: CHP'de İttifakın Mimarı Kılıçdaroğlu mu?",
-                "url": "https://www.youtube.com/watch?v=FF7n7abA3io",
-                "tarih": "2026-12-16T06:53:40+00:00",
-                "kanal": "Haberman Geldi"
-              },
-              {
-                "baslik": "İmamoğlu ve CHP'de Neler Oluyor? Abdülkadir Selvi'den Kulisleri Sarsan Analiz!",
-                "url": "https://www.youtube.com/watch?v=VUeMp0KKsmo",
-                "tarih": "2026-12-15T06:53:40+00:00",
-                "kanal": "Haberman Geldi"
-              },
-              {
-                "baslik": "Abdülkadir Selvi'den Özgür Özel'in Diploma Stratejisi: Siyasette Yeni Bir Cephe mi?",
-                "url": "https://www.youtube.com/watch?v=fhP60soYDaY",
-                "tarih": null,
-                "kanal": "AN Haber"
-              }
-            ],
-            "sayi": 3
-          },
-          "kimlik": "youtube_ara|abdulkadir selvi"
-        }
-      ],
-      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: sokgazetesi.com.tr (adı geçiyor ama orada yazmıyor); birgun.net sayfası var ama son yazısı 9848 gün önce; gazetepencere.com (adı geçiyor ama orada yazmıyor)"
     },
     "vahap coşkun": {
       "zaman": "2026-12-19T07:31:38+00:00",
@@ -1315,6 +1278,9 @@
     "ben thompson": [
       "youtube|ucy4p6f8vfxfzf6oozezmpaq",
       "youtube_ara|ben thompson"
+    ],
+    "abdülkadir selvi": [
+      "youtube_ara|abdulkadir selvi"
     ]
   },
   "ad_esleme": {
