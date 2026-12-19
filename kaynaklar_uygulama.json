@@ -242,6 +242,17 @@
           "etiket": "birgun.net"
         }
       ]
+    },
+    {
+      "ad": "selçuk şirin",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://gazeteoksijen.com/yazarlar/selcuk-sirin",
+          "dogrula": true,
+          "etiket": "gazeteoksijen.com"
+        }
+      ]
     }
   ],
   "kapali": [
