@@ -908,9 +908,9 @@
       "aciklama": "Gazete Oksijen (onaylandı)"
     },
     "thomas friedman": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:34:40+00:00",
-      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Thomas Friedman) 2024'den beri video yüklemiyor"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:34:35.751Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     }
   },
   "oneriler": {
@@ -976,37 +976,6 @@
         }
       ],
       "aciklama": "Serbestiyet"
-    },
-    "thomas friedman": {
-      "zaman": "2026-12-19T07:34:40+00:00",
-      "kaynaklar": [
-        {
-          "tur": "youtube_ara",
-          "arama": "thomas friedman",
-          "etiket": "YouTube'da adı geçen",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 2 video",
-            "ornekler": [
-              {
-                "baslik": "Uma NOVA ESPÉCIE será CRIADA com IA na Terra em POUCOS ANOS, diz Thomas Friedman",
-                "url": "https://www.youtube.com/watch?v=QyrQraOc_Lw",
-                "tarih": "2026-12-17T07:34:40+00:00",
-                "kanal": "Rômulo Maraschin"
-              },
-              {
-                "baslik": "Thomas Friedman on China's small-A.I. bet and the U.S. race",
-                "url": "https://www.youtube.com/watch?v=Rql_WxxCRXY",
-                "tarih": "2026-12-13T07:34:40+00:00",
-                "kanal": "Long Reads, Explained"
-              }
-            ],
-            "sayi": 2
-          },
-          "kimlik": "youtube_ara|thomas friedman"
-        }
-      ],
-      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Thomas Friedman) 2024'den beri video yüklemiyor"
     }
   },
   "reddedilen": {
@@ -1177,6 +1146,9 @@
     ],
     "irfan donat": [
       "site|gazeteoksijen.com"
+    ],
+    "thomas friedman": [
+      "youtube_ara|thomas friedman"
     ]
   },
   "ad_esleme": {
