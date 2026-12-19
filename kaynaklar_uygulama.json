@@ -383,7 +383,12 @@
     "BARIŞ TERKOĞLU",
     "UĞUR GÜRSES"
   ],
-  "aranacaklar": [],
+  "aranacaklar": [
+    {
+      "ad": "Barış pehlivan",
+      "zaman": "2026-12-19T23:01:00.379Z"
+    }
+  ],
   "kesif": {
     "mustafa demirtaş": {
       "durum": "bulundu",
