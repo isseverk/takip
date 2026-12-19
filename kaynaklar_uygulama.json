@@ -234,36 +234,7 @@
     "BARIŞ TERKOĞLU",
     "UĞUR GÜRSES"
   ],
-  "aranacaklar": [
-    {
-      "ad": "vahap coşkun",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "aziz çelik",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "özgür gürbüz",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "irfan donat",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "füsun sarp nebil",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "bağış erten",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "thomas friedman",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    }
-  ],
+  "aranacaklar": [],
   "kesif": {
     "mustafa demirtaş": {
       "durum": "bulundu",
@@ -634,6 +605,41 @@
       "durum": "bulunamadi",
       "zaman": "2026-12-19T06:55:38+00:00",
       "aciklama": "Adı haberlerde geçiyor (turkrus.com) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: YouTube kanalı (Hakan Aksay) 2019'den beri video yüklemiyor"
+    },
+    "vahap coşkun": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T07:25:32+00:00",
+      "aciklama": "Serbestiyet"
+    },
+    "aziz çelik": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T07:26:15+00:00",
+      "aciklama": "Sendika.Org, Yurtsever · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce; yenicaggazetesi.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "özgür gürbüz": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T07:26:30+00:00",
+      "aciklama": "YouTube · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce; birgun.net sayfası var ama son yazısı 9848 gün önce"
+    },
+    "irfan donat": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T07:27:03+00:00",
+      "aciklama": "Gazete Oksijen"
+    },
+    "füsun sarp nebil": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T07:27:07+00:00",
+      "aciklama": "T24"
+    },
+    "bağış erten": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T07:28:11+00:00",
+      "aciklama": "Gazete Oksijen"
+    },
+    "thomas friedman": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T07:28:41+00:00",
+      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Thomas Friedman) 2024'den beri video yüklemiyor"
     }
   },
   "oneriler": {
@@ -1447,6 +1453,277 @@
         }
       ],
       "aciklama": "Cumhuriyet, Sendika.Org"
+    },
+    "vahap coşkun": {
+      "zaman": "2026-12-19T07:25:32+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://serbestiyet.com/author/vahapcoskungmail-com/",
+          "etiket": "Serbestiyet",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "serbestiyet.com sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "Adı, Yeni ama tas da eski hamam da",
+                "url": "https://serbestiyet.com/gunun-yazilari/adi-yeni-ama-tas-da-eski-hamam-da-254180/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Zaman yönetimi",
+                "url": "https://serbestiyet.com/gunun-yazilari/zaman-yonetimi-252844/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Elimiz yakanızda!",
+                "url": "https://serbestiyet.com/gunun-yazilari/elimiz-yakanizda-252367/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|serbestiyet.com"
+        }
+      ],
+      "aciklama": "Serbestiyet"
+    },
+    "aziz çelik": {
+      "zaman": "2026-12-19T07:26:15+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://sendika.org/yazar/aziz-celik",
+          "etiket": "Sendika.Org",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "sendika.org sitesindeki yazar sayfası; 3 yazı",
+            "ornekler": [
+              {
+                "baslik": "7 İklim 4 Kıta",
+                "url": "https://sendika.org/category/7-iklim-4-kita",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "DİSK’in Ankara’ya taşınması üstüne",
+                "url": "https://sendika.org/2026/05/diskin-ankaraya-tasinmasi-ustune-747338",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Faruk Pekin’in anı kitabı: “Dede koruk yer, torunun dişleri kamaşır”",
+                "url": "https://sendika.org/2025/01/faruk-pekinin-ani-kitabi-dede-koruk-yer-torunun-disleri-kamasir-718307",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 3
+          },
+          "kimlik": "site|sendika.org"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://yurtsever.org.tr/konu/aziz-celik",
+          "etiket": "Yurtsever",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "yurtsever.org.tr sitesindeki yazar sayfası; 17 yazı",
+            "ornekler": [
+              {
+                "baslik": "Prof. Dr. Aziz Çelik, Erdoğan'ın emeklilere yönelik yeni planını açıkladı: Enflasyon artı 2000 lira zam",
+                "url": "https://yurtsever.org.tr/2026/prof-dr-aziz-celik-erdoganin-emeklilere-yonelik-yeni-planini-acikladi-enflasyon-arti-2000-lira-zam-566637/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "\"Paşabahçe 1966, Gelenek Yaratan Grev\" kitabının tanıtımı yapıldı",
+                "url": "https://yurtsever.org.tr/2026/pasabahce1966-gelenek-yaratan-grev-557212/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "TÜİK, \"enflasyon eleştirileri nedeniyle\" Mustafa Sönmez'e dava açtı",
+                "url": "https://yurtsever.org.tr/2025/tuik-enflasyon-elestirileri-nedeniyle-mustafa-sonmeze-dava-acti-555095/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 17
+          },
+          "kimlik": "site|yurtsever.org.tr"
+        }
+      ],
+      "aciklama": "Sendika.Org, Yurtsever · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce; yenicaggazetesi.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "özgür gürbüz": {
+      "zaman": "2026-12-19T07:26:30+00:00",
+      "kaynaklar": [
+        {
+          "tur": "youtube",
+          "kanal": "https://www.youtube.com/channel/UC7qY2wrMkQdc5WNfAyd-43A",
+          "kanal_id": "UC7qY2wrMkQdc5WNfAyd-43A",
+          "etiket": "YouTube",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "adı birebir tutan YouTube kanalı; 10 video, en yenisi 47 gün önce — kanalın gerçekten o kişiye ait olduğunu örneklerden kontrol et",
+            "ornekler": [
+              {
+                "baslik": "ıssız Özgür GÜRBÜZ",
+                "url": "https://www.youtube.com/watch?v=9pRC9yFqGN8",
+                "tarih": "2026-11-01T09:11:47+00:00",
+                "kanal": null
+              },
+              {
+                "baslik": "🎸 bi gün anlarız — özgür gürbüz",
+                "url": "https://www.youtube.com/watch?v=9oErw1milT8",
+                "tarih": "2026-08-08T19:27:41+00:00",
+                "kanal": null
+              },
+              {
+                "baslik": "KIYAMET ( by Ekran f.t Özgür GÜRBÜZ)",
+                "url": "https://www.youtube.com/watch?v=GVNELXSkqi4",
+                "tarih": "2026-07-18T10:04:00+00:00",
+                "kanal": null
+              }
+            ],
+            "sayi": 10
+          },
+          "kimlik": "youtube|uc7qy2wrmkqdc5wnfayd-43a"
+        }
+      ],
+      "aciklama": "YouTube · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce; birgun.net sayfası var ama son yazısı 9848 gün önce"
+    },
+    "irfan donat": {
+      "zaman": "2026-12-19T07:27:03+00:00",
+      "kaynaklar": [
+        {
+          "tur": "google_haber",
+          "site": "gazeteoksijen.com",
+          "etiket": "Gazete Oksijen",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "gazeteoksijen.com sitesinde kendi imzalı yazıları (site doğrudan açılmıyor, Google Haberler üzerinden; adresi yazar klasöründe olanlar: 2), en yenisi 21 gün önce",
+            "ornekler": [
+              {
+                "baslik": "Piyasanın tadını tuzdan anlıyor",
+                "url": "https://gazeteoksijen.com/yazarlar/irfan-donat/piyasanin-tadini-tuzdan-anliyor-297421",
+                "tarih": "2026-11-27T08:00:00+00:00",
+                "kanal": null
+              },
+              {
+                "baslik": "Siber tehdit sofraya uzandı",
+                "url": "https://gazeteoksijen.com/yazarlar/irfan-donat/siber-tehdit-sofraya-uzandi-296634",
+                "tarih": "2026-11-22T08:00:00+00:00",
+                "kanal": null
+              }
+            ],
+            "sayi": 2
+          },
+          "kimlik": "site|gazeteoksijen.com"
+        }
+      ],
+      "aciklama": "Gazete Oksijen"
+    },
+    "füsun sarp nebil": {
+      "zaman": "2026-12-19T07:27:07+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/fusun-sarp-nebil",
+          "etiket": "T24",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "t24.com.tr sitesindeki yazar sayfası; 10 yazı",
+            "ornekler": [
+              {
+                "baslik": "Anayasa Mahkemesi, SPK'nın internet sitelerini engelleme yetkilerini iptal etti; ya diğer kurumlar?",
+                "url": "https://t24.com.tr/yazarlar/fusun-sarp-nebil/anayasa-mahkemesi-spknin-internet-sitelerini-engelleme-yetkilerini-iptal-etti-ya-diger-kurumlar,60382",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Avukat Hüseyin Ersöz anlattı: Onlar TV, “kamu düzeninin bozulması ihtimali” denilerek engellenmiş ama hangi içerik için?",
+                "url": "https://t24.com.tr/yazarlar/fusun-sarp-nebil/avukat-huseyin-ersoz-anlatti-onlar-tv-kamu-duzeninin-bozulmasi-ihtimali-denilerek-engellenmis-ama-hangi-icerik-icin,60323",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Teknolojik üstünlük, siber güvenlik, ekonomik bağımlılık ve küresel kontrol mücadelesi",
+                "url": "https://t24.com.tr/yazarlar/fusun-sarp-nebil/teknolojik-ustunluk-siber-guvenlik-ekonomik-bagimlilik-ve-kuresel-kontrol-mucadelesi,60275",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 10
+          },
+          "kimlik": "site|t24.com.tr"
+        }
+      ],
+      "aciklama": "T24"
+    },
+    "bağış erten": {
+      "zaman": "2026-12-19T07:28:11+00:00",
+      "kaynaklar": [
+        {
+          "tur": "google_haber",
+          "site": "gazeteoksijen.com",
+          "etiket": "Gazete Oksijen",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "gazeteoksijen.com sitesinde kendi imzalı yazıları (site doğrudan açılmıyor, Google Haberler üzerinden; adresi yazar klasöründe olanlar: 1), en yenisi dün",
+            "ornekler": [
+              {
+                "baslik": "Orta sahanın akıllı bıdıkları",
+                "url": "https://gazeteoksijen.com/yazarlar/bagis-erten/orta-sahanin-akilli-bidiklari-299800",
+                "tarih": "2026-12-18T01:30:00+00:00",
+                "kanal": null
+              }
+            ],
+            "sayi": 1
+          },
+          "kimlik": "site|gazeteoksijen.com"
+        }
+      ],
+      "aciklama": "Gazete Oksijen"
+    },
+    "thomas friedman": {
+      "zaman": "2026-12-19T07:28:41+00:00",
+      "kaynaklar": [
+        {
+          "tur": "youtube_ara",
+          "arama": "thomas friedman",
+          "etiket": "YouTube'da adı geçen",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 2 video",
+            "ornekler": [
+              {
+                "baslik": "Uma NOVA ESPÉCIE será CRIADA com IA na Terra em POUCOS ANOS, diz Thomas Friedman",
+                "url": "https://www.youtube.com/watch?v=QyrQraOc_Lw",
+                "tarih": "2026-12-17T07:28:41+00:00",
+                "kanal": "Rômulo Maraschin"
+              },
+              {
+                "baslik": "Thomas Friedman on China's small-A.I. bet and the U.S. race",
+                "url": "https://www.youtube.com/watch?v=Rql_WxxCRXY",
+                "tarih": "2026-12-13T07:28:41+00:00",
+                "kanal": "Long Reads, Explained"
+              }
+            ],
+            "sayi": 2
+          },
+          "kimlik": "youtube_ara|thomas friedman"
+        }
+      ],
+      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Thomas Friedman) 2024'den beri video yüklemiyor"
     }
   },
   "reddedilen": {
