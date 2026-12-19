@@ -231,6 +231,17 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "hayri kozanoğlu",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.birgun.net/profil/hayri-kozanoglu-242",
+          "dogrula": true,
+          "etiket": "birgun.net"
+        }
+      ]
     }
   ],
   "kapali": [
