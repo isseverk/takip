@@ -253,6 +253,17 @@
           "etiket": "gazeteoksijen.com"
         }
       ]
+    },
+    {
+      "ad": "akif beki",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.karar.com/yazarlar/akif-beki",
+          "dogrula": true,
+          "etiket": "karar.com"
+        }
+      ]
     }
   ],
   "kapali": [
