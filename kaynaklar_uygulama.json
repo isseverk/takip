@@ -893,9 +893,9 @@
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "irfan donat": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:32:56+00:00",
-      "aciklama": "Gazete Oksijen"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:34:31.108Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "füsun sarp nebil": {
       "durum": "bulundu",
@@ -976,37 +976,6 @@
         }
       ],
       "aciklama": "Serbestiyet"
-    },
-    "irfan donat": {
-      "zaman": "2026-12-19T07:32:56+00:00",
-      "kaynaklar": [
-        {
-          "tur": "google_haber",
-          "site": "gazeteoksijen.com",
-          "etiket": "Gazete Oksijen",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "gazeteoksijen.com sitesinde kendi imzalı yazıları (site doğrudan açılmıyor, Google Haberler üzerinden; adresi yazar klasöründe olanlar: 2), en yenisi 21 gün önce",
-            "ornekler": [
-              {
-                "baslik": "Piyasanın tadını tuzdan anlıyor",
-                "url": "https://gazeteoksijen.com/yazarlar/irfan-donat/piyasanin-tadini-tuzdan-anliyor-297421",
-                "tarih": "2026-11-27T08:00:00+00:00",
-                "kanal": null
-              },
-              {
-                "baslik": "Siber tehdit sofraya uzandı",
-                "url": "https://gazeteoksijen.com/yazarlar/irfan-donat/siber-tehdit-sofraya-uzandi-296634",
-                "tarih": "2026-11-22T08:00:00+00:00",
-                "kanal": null
-              }
-            ],
-            "sayi": 2
-          },
-          "kimlik": "site|gazeteoksijen.com"
-        }
-      ],
-      "aciklama": "Gazete Oksijen"
     },
     "thomas friedman": {
       "zaman": "2026-12-19T07:34:40+00:00",
@@ -1205,6 +1174,9 @@
     ],
     "özgür gürbüz": [
       "youtube|uc7qy2wrmkqdc5wnfayd-43a"
+    ],
+    "irfan donat": [
+      "site|gazeteoksijen.com"
     ]
   },
   "ad_esleme": {
