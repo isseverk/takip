@@ -352,6 +352,18 @@
           "etiket": "ft.com"
         }
       ]
+    },
+    {
+      "ad": "füsun sarp nebil",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/fusun-sarp-nebil",
+          "etiket": "T24",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -749,9 +761,9 @@
       "aciklama": "Gazete Oksijen"
     },
     "füsun sarp nebil": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:33:00+00:00",
-      "aciklama": "T24"
+      "durum": "bulundu",
+      "zaman": "2026-12-19T07:58:29.900Z",
+      "aciklama": "T24 (onaylandı)"
     },
     "bağış erten": {
       "durum": "onay_bekliyor",
@@ -1633,44 +1645,6 @@
         }
       ],
       "aciklama": "Gazete Oksijen"
-    },
-    "füsun sarp nebil": {
-      "zaman": "2026-12-19T07:33:00+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://t24.com.tr/yazarlar/fusun-sarp-nebil",
-          "etiket": "T24",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "t24.com.tr sitesindeki yazar sayfası; 10 yazı",
-            "ornekler": [
-              {
-                "baslik": "Anayasa Mahkemesi, SPK'nın internet sitelerini engelleme yetkilerini iptal etti; ya diğer kurumlar?",
-                "url": "https://t24.com.tr/yazarlar/fusun-sarp-nebil/anayasa-mahkemesi-spknin-internet-sitelerini-engelleme-yetkilerini-iptal-etti-ya-diger-kurumlar,60382",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Avukat Hüseyin Ersöz anlattı: Onlar TV, “kamu düzeninin bozulması ihtimali” denilerek engellenmiş ama hangi içerik için?",
-                "url": "https://t24.com.tr/yazarlar/fusun-sarp-nebil/avukat-huseyin-ersoz-anlatti-onlar-tv-kamu-duzeninin-bozulmasi-ihtimali-denilerek-engellenmis-ama-hangi-icerik-icin,60323",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Teknolojik üstünlük, siber güvenlik, ekonomik bağımlılık ve küresel kontrol mücadelesi",
-                "url": "https://t24.com.tr/yazarlar/fusun-sarp-nebil/teknolojik-ustunluk-siber-guvenlik-ekonomik-bagimlilik-ve-kuresel-kontrol-mucadelesi,60275",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 10
-          },
-          "kimlik": "site|t24.com.tr"
-        }
-      ],
-      "aciklama": "T24"
     },
     "bağış erten": {
       "zaman": "2026-12-19T07:34:05+00:00",
