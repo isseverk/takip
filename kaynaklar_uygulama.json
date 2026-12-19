@@ -367,6 +367,18 @@
           "etiket": "birgun.net"
         }
       ]
+    },
+    {
+      "ad": "Barış pehlivan",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-pehlivan",
+          "etiket": "Cumhuriyet",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -701,51 +713,12 @@
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "Barış pehlivan": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T23:02:46+00:00",
-      "aciklama": "Cumhuriyet"
+      "durum": "bulundu",
+      "zaman": "2026-12-19T23:13:38.583Z",
+      "aciklama": "Cumhuriyet (onaylandı)"
     }
   },
-  "oneriler": {
-    "Barış pehlivan": {
-      "zaman": "2026-12-19T23:02:46+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-pehlivan",
-          "etiket": "Cumhuriyet",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "cumhuriyet.com.tr sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "Feti Yıldız haklı ama... Görmüşsünüzdür; MHP Genel Başkan Yardımcısı Feti Yıldız, Adalet Bakanlığı’nın 2027 yılı…",
-                "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-pehlivan/feti-yildiz-hakli-ama-2565871",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Meğer neler dönüyormuş! Yöneticilik yapan bankacı bir arkadaşımla sohbet ederken bizim gazetecilik dertlerine geldi…",
-                "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-pehlivan/meger-neler-donuyormus-2565261",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Onlar’ın sırrı Edip Cansever’in o dizelerini mırıldanıyorum şu aralar.",
-                "url": "https://www.cumhuriyet.com.tr/yazarlar/baris-pehlivan/onlar-in-sirri-2563863",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|cumhuriyet.com.tr"
-        }
-      ],
-      "aciklama": "Cumhuriyet"
-    }
-  },
+  "oneriler": {},
   "reddedilen": {
     "BARIŞ PEHLİVAN": [
       "site|sondakika.com"
