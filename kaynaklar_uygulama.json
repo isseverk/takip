@@ -658,37 +658,37 @@
     },
     "vahap coşkun": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:25:32+00:00",
+      "zaman": "2026-12-19T07:31:38+00:00",
       "aciklama": "Serbestiyet"
     },
     "aziz çelik": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:26:15+00:00",
+      "zaman": "2026-12-19T07:32:09+00:00",
       "aciklama": "Sendika.Org, Yurtsever · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce; yenicaggazetesi.com (adı geçiyor ama orada yazmıyor)"
     },
     "özgür gürbüz": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:26:30+00:00",
+      "zaman": "2026-12-19T07:32:24+00:00",
       "aciklama": "YouTube · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce; birgun.net sayfası var ama son yazısı 9848 gün önce"
     },
     "irfan donat": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:27:03+00:00",
+      "zaman": "2026-12-19T07:32:56+00:00",
       "aciklama": "Gazete Oksijen"
     },
     "füsun sarp nebil": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:27:07+00:00",
+      "zaman": "2026-12-19T07:33:00+00:00",
       "aciklama": "T24"
     },
     "bağış erten": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:28:11+00:00",
+      "zaman": "2026-12-19T07:34:05+00:00",
       "aciklama": "Gazete Oksijen"
     },
     "thomas friedman": {
       "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:28:41+00:00",
+      "zaman": "2026-12-19T07:34:40+00:00",
       "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Thomas Friedman) 2024'den beri video yüklemiyor"
     }
   },
@@ -1455,7 +1455,7 @@
       "aciklama": "Cumhuriyet, Sendika.Org"
     },
     "vahap coşkun": {
-      "zaman": "2026-12-19T07:25:32+00:00",
+      "zaman": "2026-12-19T07:31:38+00:00",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -1493,7 +1493,7 @@
       "aciklama": "Serbestiyet"
     },
     "aziz çelik": {
-      "zaman": "2026-12-19T07:26:15+00:00",
+      "zaman": "2026-12-19T07:32:09+00:00",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -1563,7 +1563,7 @@
       "aciklama": "Sendika.Org, Yurtsever · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce; yenicaggazetesi.com (adı geçiyor ama orada yazmıyor)"
     },
     "özgür gürbüz": {
-      "zaman": "2026-12-19T07:26:30+00:00",
+      "zaman": "2026-12-19T07:32:24+00:00",
       "kaynaklar": [
         {
           "tur": "youtube",
@@ -1601,7 +1601,7 @@
       "aciklama": "YouTube · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce; birgun.net sayfası var ama son yazısı 9848 gün önce"
     },
     "irfan donat": {
-      "zaman": "2026-12-19T07:27:03+00:00",
+      "zaman": "2026-12-19T07:32:56+00:00",
       "kaynaklar": [
         {
           "tur": "google_haber",
@@ -1632,7 +1632,7 @@
       "aciklama": "Gazete Oksijen"
     },
     "füsun sarp nebil": {
-      "zaman": "2026-12-19T07:27:07+00:00",
+      "zaman": "2026-12-19T07:33:00+00:00",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -1670,7 +1670,7 @@
       "aciklama": "T24"
     },
     "bağış erten": {
-      "zaman": "2026-12-19T07:28:11+00:00",
+      "zaman": "2026-12-19T07:34:05+00:00",
       "kaynaklar": [
         {
           "tur": "google_haber",
@@ -1695,7 +1695,7 @@
       "aciklama": "Gazete Oksijen"
     },
     "thomas friedman": {
-      "zaman": "2026-12-19T07:28:41+00:00",
+      "zaman": "2026-12-19T07:34:40+00:00",
       "kaynaklar": [
         {
           "tur": "youtube_ara",
@@ -1708,13 +1708,13 @@
               {
                 "baslik": "Uma NOVA ESPÉCIE será CRIADA com IA na Terra em POUCOS ANOS, diz Thomas Friedman",
                 "url": "https://www.youtube.com/watch?v=QyrQraOc_Lw",
-                "tarih": "2026-12-17T07:28:41+00:00",
+                "tarih": "2026-12-17T07:34:40+00:00",
                 "kanal": "Rômulo Maraschin"
               },
               {
                 "baslik": "Thomas Friedman on China's small-A.I. bet and the U.S. race",
                 "url": "https://www.youtube.com/watch?v=Rql_WxxCRXY",
-                "tarih": "2026-12-13T07:28:41+00:00",
+                "tarih": "2026-12-13T07:34:40+00:00",
                 "kanal": "Long Reads, Explained"
               }
             ],
