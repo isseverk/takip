@@ -781,9 +781,9 @@
       "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Javier Blas) 2023'den beri video yüklemiyor"
     },
     "paul krugman": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T01:08:54+00:00",
-      "aciklama": "Diken"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:28:08.356Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "matt levine": {
       "durum": "bulunamadi",
@@ -922,44 +922,6 @@
         }
       ],
       "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Javier Blas) 2023'den beri video yüklemiyor"
-    },
-    "paul krugman": {
-      "zaman": "2026-12-19T01:08:54+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://www.diken.com.tr/yazarlar/paul-krugman",
-          "etiket": "Diken",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "diken.com.tr sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "İlk anayasamız Kanun-ı Esasi'nin 150'nci yılında, bize hâlâ 'enstitüsyon' lazım…",
-                "url": "https://www.diken.com.tr/ilk-anayasamiz-kanun-i-esasinin-150nci-yilinda-bize-hala-enstitusyon-lazim/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Hrant Dink cinayeti ve medya: Hedef göstermeden hesap sormaya",
-                "url": "https://www.diken.com.tr/hrant-dink-cinayeti-ve-medya-hedef-gostermeden-hesap-sormaya/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "İnsan bunu nasıl yapar?",
-                "url": "https://www.diken.com.tr/insan-bunu-nasil-yapar/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|diken.com.tr"
-        }
-      ],
-      "aciklama": "Diken"
     },
     "ben thompson": {
       "zaman": "2026-12-19T01:10:09+00:00",
@@ -1415,6 +1377,9 @@
     "ethan mollick": [
       "youtube|ucuevinol2tlekzeeck50yug",
       "youtube_ara|ethan mollick"
+    ],
+    "paul krugman": [
+      "site|diken.com.tr"
     ]
   },
   "ad_esleme": {
