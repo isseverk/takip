@@ -297,6 +297,17 @@
           "etiket": "t24.com.tr"
         }
       ]
+    },
+    {
+      "ad": "anne applebaum",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.theatlantic.com/author/anne-applebaum/",
+          "dogrula": true,
+          "etiket": "theatlantic.com"
+        }
+      ]
     }
   ],
   "kapali": [
