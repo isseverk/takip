@@ -369,7 +369,7 @@
       ]
     },
     {
-      "ad": "özgür gürbüz",
+      "ad": "ÖZGÜR GÜRBÜZ",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -696,11 +696,6 @@
       "zaman": "2026-12-19T08:00:00.591Z",
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
-    "özgür gürbüz": {
-      "durum": "bulunamadi",
-      "zaman": "2026-12-19T15:33:51.242Z",
-      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
-    },
     "füsun sarp nebil": {
       "durum": "bulundu",
       "zaman": "2026-12-19T07:58:29.900Z",
@@ -714,6 +709,11 @@
     "thomas friedman": {
       "durum": "bulunamadi",
       "zaman": "2026-12-19T15:34:35.751Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
+    },
+    "ÖZGÜR GÜRBÜZ": {
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:33:51.242Z",
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     }
   },
@@ -881,14 +881,14 @@
     "alaattin aktaş": [
       "site|diken.com.tr"
     ],
-    "özgür gürbüz": [
-      "youtube|uc7qy2wrmkqdc5wnfayd-43a"
-    ],
     "irfan donat": [
       "site|gazeteoksijen.com"
     ],
     "thomas friedman": [
       "youtube_ara|thomas friedman"
+    ],
+    "ÖZGÜR GÜRBÜZ": [
+      "youtube|uc7qy2wrmkqdc5wnfayd-43a"
     ]
   },
   "ad_esleme": {
@@ -928,14 +928,6 @@
     "SONER YALÇIN",
     "TAHA AKYOL",
     "TİMUR SOYKAN",
-    "NEVŞİN MENGÜ",
-    "özgür gürbüz"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "özgür gürbüz",
-      "yeni": "ÖZGÜR GÜRBÜZ",
-      "zaman": "2026-12-19T18:23:58.383Z"
-    }
+    "NEVŞİN MENGÜ"
   ]
 }
