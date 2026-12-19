@@ -319,6 +319,17 @@
           "etiket": "ft.com"
         }
       ]
+    },
+    {
+      "ad": "soli özel",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/soli-ozel-t-24",
+          "dogrula": true,
+          "etiket": "t24.com.tr"
+        }
+      ]
     }
   ],
   "kapali": [
