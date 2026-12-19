@@ -240,9 +240,11 @@ dialog.levha h2{font:600 20px var(--serif);margin:2px 0 4px}
 .g-liste b{display:block;font-size:12.5px;color:var(--soluk);font-weight:600}
 .tur.k-dunya{background:#e3ecf8;color:#24569c}.tur.k-ekonomi{background:#e3f4d8;color:#3c6b1d}
 .tur.k-yapayzeka{background:#d9f3ee;color:#0d6b5c}.tur.k-gelisme{background:#fdeccb;color:#8a5200}
+.tur.k-kultur{background:#fbe1ee;color:#9c2763}.tur.k-konusulan{background:#e9e6df;color:#5a5246}
 .tur.k-bilimtek{background:#efe4fb;color:#6b3fa0}.tur.k-spor{background:#dff0fb;color:#0b6aa8}
 @media (prefers-color-scheme: dark){.tur.k-dunya{background:#1f2a3b;color:#93b8ee}.tur.k-ekonomi{background:#253322;color:#9fd27a}
   .tur.k-yapayzeka{background:#123a34;color:#7fdcc8}.tur.k-gelisme{background:#3d2c0d;color:#f0bd68}
+  .tur.k-kultur{background:#3d1a2c;color:#f29ac4}.tur.k-konusulan{background:#33322e;color:#cfc8ba}
   .tur.k-bilimtek{background:#2c2240;color:#c9a8f2}.tur.k-spor{background:#18303f;color:#86c8f0}}
 details.g-eski{border-top:1px solid var(--cizgi)}
 details.g-eski summary{cursor:pointer;padding:11px 14px;font-size:14.5px;display:flex;gap:8px}
@@ -984,10 +986,10 @@ footer a{color:var(--soluk)}
   }
 
   // ───────── GÜNDEM: haber yayınlarından en önemli olaylar (gundem.py hazırlar; günde iki özet)
-  const G_KONU = [["hepsi","Tümü"], ["gundem","Türkiye"], ["dunya","Dünya"], ["ekonomi","Ekonomi"], ["yapayzeka","Yapay zekâ"], ["bilimtek","Bilim-teknoloji"], ["spor","Spor"], ["en","Dünya basını (İngilizce)"]];
-  const G_AD = {gundem:"Türkiye", dunya:"Dünya", ekonomi:"Ekonomi", yapayzeka:"Yapay zekâ", bilimtek:"Bilim-teknoloji", spor:"Spor", en:"Dünya basını (İngilizce)"};
+  const G_KONU = [["hepsi","Tümü"], ["gundem","Türkiye"], ["dunya","Dünya"], ["ekonomi","Ekonomi"], ["yapayzeka","Yapay zekâ"], ["kultur","Kültür ve eğlence"], ["konusulan","Çok konuşulanlar"], ["bilimtek","Bilim-teknoloji"], ["spor","Spor"], ["en","Dünya basını (İngilizce)"]];
+  const G_AD = {gundem:"Türkiye", dunya:"Dünya", ekonomi:"Ekonomi", yapayzeka:"Yapay zekâ", kultur:"Kültür ve eğlence", konusulan:"Çok konuşulanlar", bilimtek:"Bilim-teknoloji", spor:"Spor", en:"Dünya basını (İngilizce)"};
   const G_ILK = 3;            // "Tümü" görünümünde her konudan önce kaç haber açık dursun (gerisi "… haber daha")
-  const gTur = o => o.dil === "en" && o.konu !== "yapayzeka" ? "en" : o.konu;
+  const gTur = o => o.dil === "en" && o.konu !== "yapayzeka" && o.konu !== "kultur" ? "en" : o.konu;
   const gOkunan = () => new Set(depo.al("gundem_okunan", []));
   // son bakıştan bu yana kaç özet çıktı?
   function gYeniOzet(){
@@ -999,11 +1001,20 @@ footer a{color:var(--soluk)}
     a.addEventListener("click", () => { depo.yaz("gundem_okunan", [...gOkunan(), o.id].slice(-600)); kap.classList.add("okundu"); });
     return a;
   }
+  // Çok konuşulanlar: aranan konu ya da Ekşi başlığı; varsa onu doğuran haberle birlikte
+  function gKonusulan(o, okunan){
+    const kap = el("div",{class:"g-oge" + (okunan.has(o.id) ? " okundu" : "")});
+    kap.append(el("div",{class:"meta"}, el("span",{class:"tur k-konusulan", text: o.tur === "google" ? "Google’da aranan" : "Ekşi Sözlük"}), o.n ? el("span",{text:o.n}) : null), gBaslik(o, kap));
+    if (o.haber && o.haber.b) kap.append(el("p",{class:"g-onceki", text: o.haber.b + (o.haber.y ? " · " + o.haber.y : "")}));
+    return kap;
+  }
   function gOge(o, okunan, konuGoster){
+    if (o.konu === "konusulan") return gKonusulan(o, okunan);
     const kap = el("div",{class:"g-oge" + (okunan.has(o.id) ? " okundu" : "")}), t = gTur(o), meta = el("div",{class:"meta"});
     if (konuGoster) meta.append(el("span",{class:"tur k-" + (t === "en" ? "dunya" : t), text: G_AD[t] || t}));
     if (o.tur === "gelisme") meta.append(el("span",{class:"tur k-gelisme", title:"Bu konu daha önce özete girmişti; yeni bir bilgi çıktığı için yeniden burada", text:"yeni gelişme"}));
     if (o.son) meta.append(el("span",{title:"Son haber", text: gZaman(new Date(o.son))}));
+    if (o.aranan) meta.append(el("span",{title:"Google’da çok aranan ya da Ekşi Sözlük gündemindeki bir konu", text:"🔎 çok konuşuluyor"}));
     kap.append(meta, gBaslik(o, kap));
     if (o.onceki) kap.append(el("p",{class:"g-onceki", text:"Daha önce: " + o.onceki}));
     if (o.kaynaklar && o.kaynaklar.length){
@@ -1040,7 +1051,7 @@ footer a{color:var(--soluk)}
       b.slice(0, G_ILK).forEach(o => kart.append(gOge(o, okunan, false)));
       const g = b.slice(G_ILK);
       if (g.length){
-        const d = el("button",{class:"g-daha", type:"button", text:`${ad}: ${g.length} haber daha ▾`, onclick: () => { d.replaceWith(...g.map(o => gOge(o, gOkunan(), false))); }});
+        const d = el("button",{class:"g-daha", type:"button", text:`${ad}: ${g.length} ${k === "konusulan" ? "başlık" : "haber"} daha ▾`, onclick: () => { d.replaceWith(...g.map(o => gOge(o, gOkunan(), false))); }});
         kart.append(d);
       }
     }
@@ -1057,12 +1068,13 @@ footer a{color:var(--soluk)}
     for (const [k, ad] of G_KONU)
       kb.append(el("button",{class:"cip", type:"button", "aria-pressed": String(k === sec), text:ad, onclick: () => { depo.yaz("gundem_konu", k); gundemCiz(); }}));
     if (ilk){
-      const l = gSuz(ilk.olaylar, sec);
+      const l = gSuz(ilk.olaylar, sec), konusulan = l.filter(o => o.konu === "konusulan").length, haber = l.length - konusulan;
+      const sayi = [haber || !konusulan ? `${haber} haber` : "", konusulan ? `${konusulan} çok konuşulan başlık` : ""].filter(Boolean).join(", ");
       ic.append(el("h2",{class:"gun", text: gOzetAdi(ilk)}));
-      ic.append(el("p",{class:"g-ust", text:`${gZaman(new Date(ilk.bas || ilk.saat))}’den bu yana ${l.length} haber. Sıradaki özet ${gSiradaki(g)}.`}));
+      ic.append(el("p",{class:"g-ust", text:`${gZaman(new Date(ilk.bas || ilk.saat))}’den bu yana ${sayi}. Sıradaki özet ${gSiradaki(g)}.`}));
       const kart = el("div",{class:"kart"});
       if (l.length) gDok(kart, l, sec, okunan);
-      else kart.append(el("div",{class:"g-bos", text: sec === "hepsi" ? "Bu aralıkta öne çıkan yeni bir gelişme olmadı." : `Bu özette öne çıkan ${sec === "en" ? "İngilizce" : G_AD[sec].toLocaleLowerCase("tr")} haberi yok.`}));
+      else kart.append(el("div",{class:"g-bos", text: sec === "hepsi" ? "Bu aralıkta öne çıkan yeni bir gelişme olmadı." : sec === "konusulan" ? "Bu özette çok konuşulan yeni bir başlık yok." : `Bu özette öne çıkan ${sec === "en" ? "İngilizce" : G_AD[sec].toLocaleLowerCase("tr")} haberi yok.`}));
       ic.append(kart);
     }
     // özete henüz girmemiş haberler kapalı durur: burada görülen, sonraki özette "tekrar" gibi görünmesin

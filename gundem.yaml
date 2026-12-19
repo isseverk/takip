@@ -7,11 +7,11 @@
 #  Kaynak eklemek için bir satır kopyalayıp değiştir:
 #    ad    : yayının adı (aynı yayının birkaç akışı varsa aynı adı yaz, bir kez sayılır)
 #    url   : RSS adresi
-#    konu  : gundem / dunya / ekonomi / yapayzeka / bilimtek / spor  (adresten anlaşılamazsa bu kullanılır)
+#    konu  : gundem / dunya / ekonomi / yapayzeka / kultur / bilimtek / spor  (adresten anlaşılamazsa bu kullanılır)
 #            yapayzeka yalnızca tümüyle yapay zekâ haberi veren akışlar içindir; öteki akışlardaki
 #            yapay zekâ haberleri başlığından tanınır ve kendiliğinden bu konuya girer.
 #    grup  : aynı sahibin yayınları (ikinci ve sonrası daha az sayılır)
-#    dil   : en → "Dünya basını" bölümüne girer
+#    dil   : en → "Dünya basını" bölümüne girer (yapayzeka ve kultur haberleri kendi konusunda kalır)
 #    yedek : site programı engellerse başlıklar Google Haberler'den alınır (yalnızca alan adını yaz)
 #  Geçici kapatmak için satıra  aktif: false  ekle.
 # ─────────────────────────────────────────────────────────────
@@ -29,9 +29,15 @@ ayarlar:
     dunya: 5
     ekonomi: 6
     yapayzeka: 2          # bu konuyu az yayın izler, eşik bu yüzden düşük
+    kultur: 3             # Kültür ve eğlence
     bilimtek: 3
     spor: 7
     en: 4                 # Dünya basını (İngilizce)
+  # Çok konuşulanlar: haber sayfalarında pek yer almayan ama insanların konuştuğu başlıklar
+  cok_konusulanlar:
+    google: true          # Google'da o gün en çok aranan konular (Türkiye)
+    eksi: true            # Ekşi Sözlük gündemi
+    en_fazla: 10          # özette her birinden en çok kaç başlık olsun
 
 kaynaklar:
   # ── Türkiye, genel
@@ -87,6 +93,21 @@ kaynaklar:
   - {ad: MIT Technology Review, dil: en, konu: yapayzeka, url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"}
   - {ad: Wired, dil: en, konu: yapayzeka, url: "https://www.wired.com/feed/tag/ai/latest/rss"}
   - {ad: The Guardian, dil: en, konu: yapayzeka, url: "https://www.theguardian.com/technology/artificialintelligenceai/rss"}
+
+  # ── Kültür ve eğlence (dizi, film, müzik, ünlüler, kitap)
+  - {ad: Anadolu Ajansı, grup: kamu, konu: kultur, url: "https://www.aa.com.tr/tr/rss/default?cat=kultur"}
+  - {ad: TRT Haber, grup: kamu, konu: kultur, url: "https://www.trthaber.com/kultur_sanat_articles.rss"}
+  - {ad: Habertürk, grup: haberturk, konu: kultur, url: "https://www.haberturk.com/rss/magazin.xml"}
+  - {ad: CNN Türk, grup: demiroren, konu: kultur, url: "https://www.cnnturk.com/feed/rss/magazin/news"}
+  - {ad: CNN Türk, grup: demiroren, konu: kultur, url: "https://www.cnnturk.com/feed/rss/kultur-sanat/news"}
+  - {ad: Hürriyet, grup: demiroren, konu: kultur, url: "https://www.hurriyet.com.tr/rss/magazin"}
+  - {ad: Milliyet, grup: demiroren, konu: kultur, url: "https://www.milliyet.com.tr/rss/rssnew/magazinrss.xml"}
+  - {ad: Sözcü, konu: kultur, url: "https://www.sozcu.com.tr/feeds-rss-category-magazin"}
+  - {ad: Sözcü, konu: kultur, url: "https://www.sozcu.com.tr/feeds-rss-category-kultur-sanat"}
+  - {ad: BBC, dil: en, konu: kultur, url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"}
+  - {ad: The Guardian, dil: en, konu: kultur, url: "https://www.theguardian.com/culture/rss"}
+  - {ad: Variety, dil: en, konu: kultur, url: "https://variety.com/feed/"}
+  - {ad: Hollywood Reporter, dil: en, konu: kultur, url: "https://www.hollywoodreporter.com/feed/"}
 
   # ── Bilim ve teknoloji (yapay zekâ haberleri buradan da gelir)
   - {ad: DonanımHaber, konu: bilimtek, url: "https://www.donanimhaber.com/rss/tum/"}
