@@ -398,6 +398,18 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "binhan elif yılmaz",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/binhan-elif-yilmaz",
+          "etiket": "T24",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -750,9 +762,9 @@
       "aciklama": "T24, Aposto"
     },
     "binhan elif yılmaz": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T06:54:41+00:00",
-      "aciklama": "T24 · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); gaziantepinhabercisi.com (adı geçiyor ama orada yazmıyor)"
+      "durum": "bulundu",
+      "zaman": "2026-12-19T08:01:10.282Z",
+      "aciklama": "T24 (onaylandı)"
     },
     "murat batı": {
       "durum": "bulundu",
@@ -1356,44 +1368,6 @@
         }
       ],
       "aciklama": "T24, Aposto"
-    },
-    "binhan elif yılmaz": {
-      "zaman": "2026-12-19T06:54:41+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://t24.com.tr/yazarlar/binhan-elif-yilmaz",
-          "etiket": "T24",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "t24.com.tr sitesindeki yazar sayfası; 10 yazı",
-            "ornekler": [
-              {
-                "baslik": "Asgari ücret toplantıları ve geçim matematiği",
-                "url": "https://t24.com.tr/yazarlar/binhan-elif-yilmaz/asgari-ucret-toplantilari-ve-gecim-matematigi,60354",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Üretimsiz ve istihdamsız büyüme",
-                "url": "https://t24.com.tr/yazarlar/binhan-elif-yilmaz/uretimsiz-ve-istihdamsiz-buyume,60154",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Enflasyonun ana eğilimi ve güncellenen ara hedefler",
-                "url": "https://t24.com.tr/yazarlar/binhan-elif-yilmaz/enflasyonun-ana-egilimi-ve-guncellenen-ara-hedefler,59888",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 10
-          },
-          "kimlik": "site|t24.com.tr"
-        }
-      ],
-      "aciklama": "T24 · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); gaziantepinhabercisi.com (adı geçiyor ama orada yazmıyor)"
     },
     "ergin yıldızoğlu": {
       "zaman": "2026-12-19T06:55:17+00:00",
