@@ -479,6 +479,17 @@
           "etiket": "bloomberg.com"
         }
       ]
+    },
+    {
+      "ad": "nurcan baysal",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/nurcan-baysal",
+          "dogrula": true,
+          "etiket": "t24.com.tr"
+        }
+      ]
     }
   ],
   "kapali": [
