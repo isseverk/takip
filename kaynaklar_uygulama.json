@@ -350,6 +350,12 @@
           "url": "https://www.ft.com/gideon-rachman",
           "dogrula": true,
           "etiket": "ft.com"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://gazeteoksijen.com/yazarlar/gideon-rachman",
+          "dogrula": true,
+          "etiket": "gazeteoksijen.com"
         }
       ]
     },
