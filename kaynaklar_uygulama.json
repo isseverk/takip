@@ -754,9 +754,9 @@
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "adam tooze": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:54:16+00:00",
-      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Adam Tooze) 2018'den beri video yüklemiyor"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:24:20.631Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "javier blas": {
       "durum": "onay_bekliyor",
@@ -875,43 +875,6 @@
     }
   },
   "oneriler": {
-    "adam tooze": {
-      "zaman": "2026-12-18T23:54:16+00:00",
-      "kaynaklar": [
-        {
-          "tur": "youtube_ara",
-          "arama": "adam tooze",
-          "etiket": "YouTube'da adı geçen",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 6 video",
-            "ornekler": [
-              {
-                "baslik": "\"Even more monopolistic\" - Adam Tooze on China's green tech, checked",
-                "url": "https://www.youtube.com/watch?v=rbS9-TDMcQg",
-                "tarih": "2026-12-13T23:54:16+00:00",
-                "kanal": "PowerNPolitic"
-              },
-              {
-                "baslik": "The Deluge Audiobook by Adam Tooze",
-                "url": "https://www.youtube.com/watch?v=bUk9faJjdTQ",
-                "tarih": "2026-12-13T23:54:16+00:00",
-                "kanal": "Free Audiobook"
-              },
-              {
-                "baslik": "Adam Tooze: The Controversy Over Campus Activism and Statements Explained",
-                "url": "https://www.youtube.com/watch?v=GxLy9g0i-3c",
-                "tarih": "2026-12-12T23:54:16+00:00",
-                "kanal": "Activist Tracker"
-              }
-            ],
-            "sayi": 6
-          },
-          "kimlik": "youtube_ara|adam tooze"
-        }
-      ],
-      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Adam Tooze) 2018'den beri video yüklemiyor"
-    },
     "javier blas": {
       "zaman": "2026-12-19T01:08:17+00:00",
       "kaynaklar": [
@@ -1497,6 +1460,9 @@
     "martin wolf": [
       "youtube|uciiw6nxlvcyi9ft4kv52hcq",
       "youtube_ara|martin wolf"
+    ],
+    "adam tooze": [
+      "youtube_ara|adam tooze"
     ]
   },
   "ad_esleme": {
