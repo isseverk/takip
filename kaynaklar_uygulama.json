@@ -787,9 +787,9 @@
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "javier blas": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T01:08:17+00:00",
-      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Javier Blas) 2023'den beri video yüklemiyor"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:33:05.100Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "paul krugman": {
       "durum": "bulunamadi",
@@ -903,37 +903,6 @@
     }
   },
   "oneriler": {
-    "javier blas": {
-      "zaman": "2026-12-19T01:08:17+00:00",
-      "kaynaklar": [
-        {
-          "tur": "youtube_ara",
-          "arama": "javier blas",
-          "etiket": "YouTube'da adı geçen",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 2 video",
-            "ornekler": [
-              {
-                "baslik": "Un Monde à vendre de Javier Blas · Extrait du livre audio",
-                "url": "https://www.youtube.com/watch?v=Usp5s-1uyBg",
-                "tarih": "2026-12-17T01:08:17+00:00",
-                "kanal": "Google Play Livres"
-              },
-              {
-                "baslik": "Javier Blas",
-                "url": "https://www.youtube.com/watch?v=sUUnYCMz4ys",
-                "tarih": "2026-12-13T01:08:17+00:00",
-                "kanal": "Angelo  Blas"
-              }
-            ],
-            "sayi": 2
-          },
-          "kimlik": "youtube_ara|javier blas"
-        }
-      ],
-      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Javier Blas) 2023'den beri video yüklemiyor"
-    },
     "alaattin aktaş": {
       "zaman": "2026-12-19T01:11:55+00:00",
       "kaynaklar": [
@@ -1292,6 +1261,9 @@
     ],
     "abdülkadir selvi": [
       "youtube_ara|abdulkadir selvi"
+    ],
+    "javier blas": [
+      "youtube_ara|javier blas"
     ]
   },
   "ad_esleme": {
