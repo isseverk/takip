@@ -275,6 +275,17 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "alaattin aktaş",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.ekonomim.com/yazar/alaattin-aktas/30",
+          "dogrula": true,
+          "etiket": "ekonomim.com"
+        }
+      ]
     }
   ],
   "kapali": [
