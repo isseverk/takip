@@ -501,6 +501,17 @@
           "etiket": "birgun.net"
         }
       ]
+    },
+    {
+      "ad": "vahap coşkun",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://serbestiyet.com/author/vahapcoskungmail-com/",
+          "dogrula": true,
+          "etiket": "serbestiyet.com"
+        }
+      ]
     }
   ],
   "kapali": [
