@@ -733,9 +733,9 @@
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "timothy snyder": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:53:54+00:00",
-      "aciklama": "YouTube, YouTube'da adı geçen"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:20:19.855Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "martin wolf": {
       "durum": "onay_bekliyor",
@@ -864,69 +864,6 @@
     }
   },
   "oneriler": {
-    "timothy snyder": {
-      "zaman": "2026-12-18T23:53:54+00:00",
-      "kaynaklar": [
-        {
-          "tur": "youtube",
-          "kanal": "https://www.youtube.com/channel/UCmY71FGkk5kMwde_TP3KbnQ",
-          "kanal_id": "UCmY71FGkk5kMwde_TP3KbnQ",
-          "etiket": "YouTube",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "adı birebir tutan YouTube kanalı; 15 video, en yenisi 26 gün önce — kanalın gerçekten o kişiye ait olduğunu örneklerden kontrol et",
-            "ornekler": [
-              {
-                "baslik": "Now We Act (with Sen. Elissa Slotkin)",
-                "url": "https://www.youtube.com/watch?v=2GdlkwH1OLw",
-                "tarih": "2026-11-22T19:00:02+00:00",
-                "kanal": null
-              },
-              {
-                "baslik": "Now We Act (with Rep. Jim Himes)",
-                "url": "https://www.youtube.com/watch?v=hiGIOWdYaSw",
-                "tarih": "2026-11-22T17:00:36+00:00",
-                "kanal": null
-              },
-              {
-                "baslik": "Now We Act (with Rep.-elect Brad Lander)",
-                "url": "https://www.youtube.com/watch?v=r-8kKj5K5TQ",
-                "tarih": "2026-11-19T00:41:50+00:00",
-                "kanal": null
-              }
-            ],
-            "sayi": 15
-          },
-          "kimlik": "youtube|ucmy71fgkk5kmwde_tp3kbnq"
-        },
-        {
-          "tur": "youtube_ara",
-          "arama": "timothy snyder",
-          "etiket": "YouTube'da adı geçen",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 2 video",
-            "ornekler": [
-              {
-                "baslik": "Laguna Woods Democratic Club Presents: Timothy Snyder interview with Sen. Tina Smith",
-                "url": "https://www.youtube.com/watch?v=ro_EOqalYyA",
-                "tarih": "2026-12-16T23:53:54+00:00",
-                "kanal": "Village Television"
-              },
-              {
-                "baslik": "Discussion of Timothy Snyder’s book \"The Red Prince\"",
-                "url": "https://www.youtube.com/watch?v=9Sjx7YVc4Yw",
-                "tarih": null,
-                "kanal": "Бібліотека ім. Д.І.Чижевського"
-              }
-            ],
-            "sayi": 2
-          },
-          "kimlik": "youtube_ara|timothy snyder"
-        }
-      ],
-      "aciklama": "YouTube, YouTube'da adı geçen"
-    },
     "martin wolf": {
       "zaman": "2026-12-18T23:54:04+00:00",
       "kaynaklar": [
@@ -1610,6 +1547,10 @@
     ],
     "ergin yıldızoğlu": [
       "site|sendika.org"
+    ],
+    "timothy snyder": [
+      "youtube|ucmy71fgkk5kmwde_tp3kbnq",
+      "youtube_ara|timothy snyder"
     ]
   },
   "ad_esleme": {
