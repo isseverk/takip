@@ -774,9 +774,9 @@
       "aciklama": "YouTube · İçerik gelmediği için önerilmeyenler: YouTube: denenemedi (akışta öğe yok; kanal sayfası da okunamadı)"
     },
     "ethan mollick": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T01:09:20+00:00",
-      "aciklama": "YouTube, YouTube'da adı geçen"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:25:37.975Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "ben thompson": {
       "durum": "onay_bekliyor",
@@ -943,75 +943,6 @@
         }
       ],
       "aciklama": "Diken"
-    },
-    "ethan mollick": {
-      "zaman": "2026-12-19T01:09:20+00:00",
-      "kaynaklar": [
-        {
-          "tur": "youtube",
-          "kanal": "https://www.youtube.com/channel/UCuEvINOL2TLekZeeCk50Yug",
-          "kanal_id": "UCuEvINOL2TLekZeeCk50Yug",
-          "etiket": "YouTube",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "adı birebir tutan YouTube kanalı; 3 video, en yenisi 8 gün önce — kanalın gerçekten o kişiye ait olduğunu örneklerden kontrol et",
-            "ornekler": [
-              {
-                "baslik": "The Two Singularities in Math",
-                "url": "https://www.youtube.com/watch?v=DWTtJAbGSIw",
-                "tarih": "2026-12-10T06:01:06+00:00",
-                "kanal": null
-              },
-              {
-                "baslik": "Against the Cold",
-                "url": "https://www.youtube.com/watch?v=cS8JowFCGBk",
-                "tarih": "2026-12-04T19:11:23+00:00",
-                "kanal": null
-              },
-              {
-                "baslik": "The Bitter Lesson",
-                "url": "https://www.youtube.com/watch?v=OAwat51S_Sk",
-                "tarih": "2026-10-02T19:54:42+00:00",
-                "kanal": null
-              }
-            ],
-            "sayi": 3
-          },
-          "kimlik": "youtube|ucuevinol2tlekzeeck50yug"
-        },
-        {
-          "tur": "youtube_ara",
-          "arama": "ethan mollick",
-          "etiket": "YouTube'da adı geçen",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 8 video",
-            "ornekler": [
-              {
-                "baslik": "Co-Existence: The Next Phase of AI by Ethan Mollick · Audiobook preview",
-                "url": "https://www.youtube.com/watch?v=qFed6gWWG80",
-                "tarih": "2026-12-17T01:09:20+00:00",
-                "kanal": "Google Play Books"
-              },
-              {
-                "baslik": "Four Rules for Co-Intelligence [ ETHAN MOLLICK ]",
-                "url": "https://www.youtube.com/watch?v=tLQDrSl9EAs",
-                "tarih": "2026-12-17T01:09:20+00:00",
-                "kanal": "Pienso y no sé nada"
-              },
-              {
-                "baslik": "Co-Intelligence by Ethan Mollick",
-                "url": "https://www.youtube.com/watch?v=iOxE93DaacA",
-                "tarih": "2026-12-16T01:09:20+00:00",
-                "kanal": "The Midnight Library"
-              }
-            ],
-            "sayi": 8
-          },
-          "kimlik": "youtube_ara|ethan mollick"
-        }
-      ],
-      "aciklama": "YouTube, YouTube'da adı geçen"
     },
     "ben thompson": {
       "zaman": "2026-12-19T01:10:09+00:00",
@@ -1463,6 +1394,10 @@
     ],
     "adam tooze": [
       "youtube_ara|adam tooze"
+    ],
+    "ethan mollick": [
+      "youtube|ucuevinol2tlekzeeck50yug",
+      "youtube_ara|ethan mollick"
     ]
   },
   "ad_esleme": {
