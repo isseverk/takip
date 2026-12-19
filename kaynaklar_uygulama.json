@@ -214,38 +214,6 @@
   ],
   "aranacaklar": [
     {
-      "ad": "javier blas",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "paul krugman",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "matt levine",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "ethan mollick",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "ben thompson",
-      "zaman": "2026-12-18T23:13:25.094Z"
-    },
-    {
-      "ad": "sedat ergin",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "alaattin aktaş",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "nurcan baysal",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
       "ad": "selçuk şirin",
       "zaman": "2026-12-18T23:25:33.843Z"
     },
@@ -596,6 +564,46 @@
       "durum": "onay_bekliyor",
       "zaman": "2026-12-18T23:54:16+00:00",
       "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Adam Tooze) 2018'den beri video yüklemiyor"
+    },
+    "javier blas": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T01:08:17+00:00",
+      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Javier Blas) 2023'den beri video yüklemiyor"
+    },
+    "paul krugman": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T01:08:54+00:00",
+      "aciklama": "Diken"
+    },
+    "matt levine": {
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T01:09:00+00:00",
+      "aciklama": "YouTube · İçerik gelmediği için önerilmeyenler: YouTube: denenemedi (akışta öğe yok; kanal sayfası da okunamadı)"
+    },
+    "ethan mollick": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T01:09:20+00:00",
+      "aciklama": "YouTube, YouTube'da adı geçen"
+    },
+    "ben thompson": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T01:10:09+00:00",
+      "aciklama": "YouTube, YouTube'da adı geçen"
+    },
+    "sedat ergin": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T01:11:21+00:00",
+      "aciklama": "Gazete Oksijen"
+    },
+    "alaattin aktaş": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T01:11:55+00:00",
+      "aciklama": "Diken · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); yenicaggazetesi.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "nurcan baysal": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T01:13:14+00:00",
+      "aciklama": "Gazete Oksijen · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce"
     }
   },
   "oneriler": {
@@ -995,6 +1003,301 @@
         }
       ],
       "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Adam Tooze) 2018'den beri video yüklemiyor"
+    },
+    "javier blas": {
+      "zaman": "2026-12-19T01:08:17+00:00",
+      "kaynaklar": [
+        {
+          "tur": "youtube_ara",
+          "arama": "javier blas",
+          "etiket": "YouTube'da adı geçen",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 2 video",
+            "ornekler": [
+              {
+                "baslik": "Un Monde à vendre de Javier Blas · Extrait du livre audio",
+                "url": "https://www.youtube.com/watch?v=Usp5s-1uyBg",
+                "tarih": "2026-12-17T01:08:17+00:00",
+                "kanal": "Google Play Livres"
+              },
+              {
+                "baslik": "Javier Blas",
+                "url": "https://www.youtube.com/watch?v=sUUnYCMz4ys",
+                "tarih": "2026-12-13T01:08:17+00:00",
+                "kanal": "Angelo  Blas"
+              }
+            ],
+            "sayi": 2
+          },
+          "kimlik": "youtube_ara|javier blas"
+        }
+      ],
+      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: YouTube kanalı (Javier Blas) 2023'den beri video yüklemiyor"
+    },
+    "paul krugman": {
+      "zaman": "2026-12-19T01:08:54+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.diken.com.tr/yazarlar/paul-krugman",
+          "etiket": "Diken",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "diken.com.tr sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "İlk anayasamız Kanun-ı Esasi'nin 150'nci yılında, bize hâlâ 'enstitüsyon' lazım…",
+                "url": "https://www.diken.com.tr/ilk-anayasamiz-kanun-i-esasinin-150nci-yilinda-bize-hala-enstitusyon-lazim/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Hrant Dink cinayeti ve medya: Hedef göstermeden hesap sormaya",
+                "url": "https://www.diken.com.tr/hrant-dink-cinayeti-ve-medya-hedef-gostermeden-hesap-sormaya/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "İnsan bunu nasıl yapar?",
+                "url": "https://www.diken.com.tr/insan-bunu-nasil-yapar/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|diken.com.tr"
+        }
+      ],
+      "aciklama": "Diken"
+    },
+    "ethan mollick": {
+      "zaman": "2026-12-19T01:09:20+00:00",
+      "kaynaklar": [
+        {
+          "tur": "youtube",
+          "kanal": "https://www.youtube.com/channel/UCuEvINOL2TLekZeeCk50Yug",
+          "kanal_id": "UCuEvINOL2TLekZeeCk50Yug",
+          "etiket": "YouTube",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "adı birebir tutan YouTube kanalı; 3 video, en yenisi 8 gün önce — kanalın gerçekten o kişiye ait olduğunu örneklerden kontrol et",
+            "ornekler": [
+              {
+                "baslik": "The Two Singularities in Math",
+                "url": "https://www.youtube.com/watch?v=DWTtJAbGSIw",
+                "tarih": "2026-12-10T06:01:06+00:00",
+                "kanal": null
+              },
+              {
+                "baslik": "Against the Cold",
+                "url": "https://www.youtube.com/watch?v=cS8JowFCGBk",
+                "tarih": "2026-12-04T19:11:23+00:00",
+                "kanal": null
+              },
+              {
+                "baslik": "The Bitter Lesson",
+                "url": "https://www.youtube.com/watch?v=OAwat51S_Sk",
+                "tarih": "2026-10-02T19:54:42+00:00",
+                "kanal": null
+              }
+            ],
+            "sayi": 3
+          },
+          "kimlik": "youtube|ucuevinol2tlekzeeck50yug"
+        },
+        {
+          "tur": "youtube_ara",
+          "arama": "ethan mollick",
+          "etiket": "YouTube'da adı geçen",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 8 video",
+            "ornekler": [
+              {
+                "baslik": "Co-Existence: The Next Phase of AI by Ethan Mollick · Audiobook preview",
+                "url": "https://www.youtube.com/watch?v=qFed6gWWG80",
+                "tarih": "2026-12-17T01:09:20+00:00",
+                "kanal": "Google Play Books"
+              },
+              {
+                "baslik": "Four Rules for Co-Intelligence [ ETHAN MOLLICK ]",
+                "url": "https://www.youtube.com/watch?v=tLQDrSl9EAs",
+                "tarih": "2026-12-17T01:09:20+00:00",
+                "kanal": "Pienso y no sé nada"
+              },
+              {
+                "baslik": "Co-Intelligence by Ethan Mollick",
+                "url": "https://www.youtube.com/watch?v=iOxE93DaacA",
+                "tarih": "2026-12-16T01:09:20+00:00",
+                "kanal": "The Midnight Library"
+              }
+            ],
+            "sayi": 8
+          },
+          "kimlik": "youtube_ara|ethan mollick"
+        }
+      ],
+      "aciklama": "YouTube, YouTube'da adı geçen"
+    },
+    "ben thompson": {
+      "zaman": "2026-12-19T01:10:09+00:00",
+      "kaynaklar": [
+        {
+          "tur": "youtube",
+          "kanal": "https://www.youtube.com/channel/UCY4P6F8VfXFzf6ooZeZmpaQ",
+          "kanal_id": "UCY4P6F8VfXFzf6ooZeZmpaQ",
+          "etiket": "YouTube",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "adı birebir tutan YouTube kanalı; 7 video, en yenisi 12 gün önce — kanalın gerçekten o kişiye ait olduğunu örneklerden kontrol et",
+            "ornekler": [
+              {
+                "baslik": "When the Noir Detective Won't Stop Monologuing",
+                "url": "https://www.youtube.com/watch?v=SOpvbo4LWQA",
+                "tarih": "2026-12-06T17:00:29+00:00",
+                "kanal": null
+              },
+              {
+                "baslik": "Realistic Teachers vs. Teen Movie Nerd",
+                "url": "https://www.youtube.com/watch?v=IKAr8pz-xKM",
+                "tarih": "2026-11-22T16:00:19+00:00",
+                "kanal": null
+              },
+              {
+                "baslik": "Realistic Heist Movie: Recruiting the Crew",
+                "url": "https://www.youtube.com/watch?v=BrGgGPiu-FM",
+                "tarih": "2026-11-08T17:00:26+00:00",
+                "kanal": null
+              }
+            ],
+            "sayi": 7
+          },
+          "kimlik": "youtube|ucy4p6f8vfxfzf6oozezmpaq"
+        },
+        {
+          "tur": "youtube_ara",
+          "arama": "ben thompson",
+          "etiket": "YouTube'da adı geçen",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 4 video",
+            "ornekler": [
+              {
+                "baslik": "Ben Thompson - Elvis, The Ultimate Experience",
+                "url": "https://www.youtube.com/watch?v=HMS29BQfpsM",
+                "tarih": "2026-12-18T01:10:09+00:00",
+                "kanal": "Torch Theatre | Milford Haven"
+              },
+              {
+                "baslik": "Ben Thompson Elvis, The Ultimate Experience 3 Feb 2027",
+                "url": "https://www.youtube.com/watch?v=FjiK0WF1TFE",
+                "tarih": "2026-12-18T01:10:09+00:00",
+                "kanal": "Camberley Theatre"
+              },
+              {
+                "baslik": "87: Helping businesses switch to EVs, with Ben Thompson, Radius",
+                "url": "https://www.youtube.com/watch?v=gjgLChhgK44",
+                "tarih": "2026-12-17T01:10:09+00:00",
+                "kanal": "EV Powered"
+              }
+            ],
+            "sayi": 4
+          },
+          "kimlik": "youtube_ara|ben thompson"
+        }
+      ],
+      "aciklama": "YouTube, YouTube'da adı geçen"
+    },
+    "sedat ergin": {
+      "zaman": "2026-12-19T01:11:21+00:00",
+      "kaynaklar": [
+        {
+          "tur": "google_haber",
+          "site": "gazeteoksijen.com",
+          "etiket": "Gazete Oksijen",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "gazeteoksijen.com sitesinde kendi imzalı yazıları (site doğrudan açılmıyor, Google Haberler üzerinden; adresi yazar klasöründe olanlar: 1), en yenisi bugün",
+            "ornekler": [
+              {
+                "baslik": "İktidarda ikinci yılını geride bırakan Ahmed Şara nereye gidiyor?",
+                "url": "https://gazeteoksijen.com/yazarlar/sedat-ergin/iktidarda-ikinci-yilini-geride-birakan-ahmed-sara-nereye-gidiyor-299952",
+                "tarih": "2026-12-18T01:30:00+00:00",
+                "kanal": null
+              }
+            ],
+            "sayi": 1
+          },
+          "kimlik": "site|gazeteoksijen.com"
+        }
+      ],
+      "aciklama": "Gazete Oksijen"
+    },
+    "alaattin aktaş": {
+      "zaman": "2026-12-19T01:11:55+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.diken.com.tr/yazarlar/alaattin-aktas",
+          "etiket": "Diken",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "diken.com.tr sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "İlk anayasamız Kanun-ı Esasi'nin 150'nci yılında, bize hâlâ 'enstitüsyon' lazım…",
+                "url": "https://www.diken.com.tr/ilk-anayasamiz-kanun-i-esasinin-150nci-yilinda-bize-hala-enstitusyon-lazim/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Hrant Dink cinayeti ve medya: Hedef göstermeden hesap sormaya",
+                "url": "https://www.diken.com.tr/hrant-dink-cinayeti-ve-medya-hedef-gostermeden-hesap-sormaya/",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "İnsan bunu nasıl yapar?",
+                "url": "https://www.diken.com.tr/insan-bunu-nasil-yapar/",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|diken.com.tr"
+        }
+      ],
+      "aciklama": "Diken · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); yenicaggazetesi.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "nurcan baysal": {
+      "zaman": "2026-12-19T01:13:14+00:00",
+      "kaynaklar": [
+        {
+          "tur": "google_haber",
+          "site": "gazeteoksijen.com",
+          "etiket": "Gazete Oksijen",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "gazeteoksijen.com sitesinde kendi imzalı yazıları (site doğrudan açılmıyor, Google Haberler üzerinden; adresi yazar klasöründe olanlar: 1), en yenisi bugün",
+            "ornekler": [
+              {
+                "baslik": "Kasrı Kanco’dan eşitlik mücadelesine: Kürtlerin Apê Ehmed’i",
+                "url": "https://gazeteoksijen.com/yazarlar/nurcan-baysal/kasri-kancodan-esitlik-mucadelesine-kurtlerin-ape-ehmedi-299948",
+                "tarih": "2026-12-18T01:30:00+00:00",
+                "kanal": null
+              }
+            ],
+            "sayi": 1
+          },
+          "kimlik": "site|gazeteoksijen.com"
+        }
+      ],
+      "aciklama": "Gazete Oksijen · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce"
     }
   },
   "reddedilen": {
