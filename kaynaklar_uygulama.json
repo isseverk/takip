@@ -488,6 +488,12 @@
           "url": "https://t24.com.tr/yazarlar/nurcan-baysal",
           "dogrula": true,
           "etiket": "t24.com.tr"
+        },
+        {
+          "tur": "google_haber",
+          "site": "gazeteoksijen.com",
+          "etiket": "Gazete Oksijen",
+          "otomatik": true
         }
       ]
     },
@@ -851,9 +857,9 @@
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "nurcan baysal": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T01:13:14+00:00",
-      "aciklama": "Gazete Oksijen · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce"
+      "durum": "bulundu",
+      "zaman": "2026-12-19T15:40:17.961Z",
+      "aciklama": "Gazete Oksijen (onaylandı)"
     },
     "selçuk şirin": {
       "durum": "bulunamadi",
@@ -931,33 +937,7 @@
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     }
   },
-  "oneriler": {
-    "nurcan baysal": {
-      "zaman": "2026-12-19T01:13:14+00:00",
-      "kaynaklar": [
-        {
-          "tur": "google_haber",
-          "site": "gazeteoksijen.com",
-          "etiket": "Gazete Oksijen",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "gazeteoksijen.com sitesinde kendi imzalı yazıları (site doğrudan açılmıyor, Google Haberler üzerinden; adresi yazar klasöründe olanlar: 1), en yenisi bugün",
-            "ornekler": [
-              {
-                "baslik": "Kasrı Kanco’dan eşitlik mücadelesine: Kürtlerin Apê Ehmed’i",
-                "url": "https://gazeteoksijen.com/yazarlar/nurcan-baysal/kasri-kancodan-esitlik-mucadelesine-kurtlerin-ape-ehmedi-299948",
-                "tarih": "2026-12-18T01:30:00+00:00",
-                "kanal": null
-              }
-            ],
-            "sayi": 1
-          },
-          "kimlik": "site|gazeteoksijen.com"
-        }
-      ],
-      "aciklama": "Gazete Oksijen · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce"
-    }
-  },
+  "oneriler": {},
   "reddedilen": {
     "BARIŞ PEHLİVAN": [
       "site|sondakika.com"
