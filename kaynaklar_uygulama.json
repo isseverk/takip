@@ -768,9 +768,9 @@
       "aciklama": "Serbestiyet"
     },
     "aziz çelik": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:32:09+00:00",
-      "aciklama": "Sendika.Org, Yurtsever · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce; yenicaggazetesi.com (adı geçiyor ama orada yazmıyor)"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T08:00:00.591Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "özgür gürbüz": {
       "durum": "onay_bekliyor",
@@ -1529,76 +1529,6 @@
       ],
       "aciklama": "Serbestiyet"
     },
-    "aziz çelik": {
-      "zaman": "2026-12-19T07:32:09+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://sendika.org/yazar/aziz-celik",
-          "etiket": "Sendika.Org",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "sendika.org sitesindeki yazar sayfası; 3 yazı",
-            "ornekler": [
-              {
-                "baslik": "7 İklim 4 Kıta",
-                "url": "https://sendika.org/category/7-iklim-4-kita",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "DİSK’in Ankara’ya taşınması üstüne",
-                "url": "https://sendika.org/2026/05/diskin-ankaraya-tasinmasi-ustune-747338",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Faruk Pekin’in anı kitabı: “Dede koruk yer, torunun dişleri kamaşır”",
-                "url": "https://sendika.org/2025/01/faruk-pekinin-ani-kitabi-dede-koruk-yer-torunun-disleri-kamasir-718307",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 3
-          },
-          "kimlik": "site|sendika.org"
-        },
-        {
-          "tur": "sayfa",
-          "url": "https://yurtsever.org.tr/konu/aziz-celik",
-          "etiket": "Yurtsever",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "yurtsever.org.tr sitesindeki yazar sayfası; 17 yazı",
-            "ornekler": [
-              {
-                "baslik": "Prof. Dr. Aziz Çelik, Erdoğan'ın emeklilere yönelik yeni planını açıkladı: Enflasyon artı 2000 lira zam",
-                "url": "https://yurtsever.org.tr/2026/prof-dr-aziz-celik-erdoganin-emeklilere-yonelik-yeni-planini-acikladi-enflasyon-arti-2000-lira-zam-566637/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "\"Paşabahçe 1966, Gelenek Yaratan Grev\" kitabının tanıtımı yapıldı",
-                "url": "https://yurtsever.org.tr/2026/pasabahce1966-gelenek-yaratan-grev-557212/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "TÜİK, \"enflasyon eleştirileri nedeniyle\" Mustafa Sönmez'e dava açtı",
-                "url": "https://yurtsever.org.tr/2025/tuik-enflasyon-elestirileri-nedeniyle-mustafa-sonmeze-dava-acti-555095/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 17
-          },
-          "kimlik": "site|yurtsever.org.tr"
-        }
-      ],
-      "aciklama": "Sendika.Org, Yurtsever · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce; yenicaggazetesi.com (adı geçiyor ama orada yazmıyor)"
-    },
     "özgür gürbüz": {
       "zaman": "2026-12-19T07:32:24+00:00",
       "kaynaklar": [
@@ -1821,6 +1751,10 @@
     "anne applebaum": [
       "youtube|uco87bx_sst8xqlosqj6dqgq",
       "youtube_ara|anne applebaum"
+    ],
+    "aziz çelik": [
+      "site|sendika.org",
+      "site|yurtsever.org.tr"
     ]
   },
   "ad_esleme": {
