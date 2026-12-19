@@ -959,5 +959,12 @@
     "NEVŞİN MENGÜ",
     "ÖZGÜR GÜRBÜZ",
     "alaattin aktaş"
+  ],
+  "ad_degisiklikleri": [
+    {
+      "eski": "alaattin aktaş",
+      "yeni": "ALAATTİN AKTAŞ",
+      "zaman": "2026-12-19T23:12:35.629Z"
+    }
   ]
 }
