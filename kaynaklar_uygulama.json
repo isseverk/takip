@@ -495,9 +495,9 @@
       "aciklama": "KARAR (onaylandı)"
     },
     "burak arzova": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:29:30+00:00",
-      "aciklama": "Aposto · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor)"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T07:24:39.411Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "arda mevlütoğlu": {
       "durum": "bulunamadi",
@@ -626,38 +626,6 @@
     }
   },
   "oneriler": {
-    "burak arzova": {
-      "zaman": "2026-12-18T23:29:30+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://aposto.com/en/executive/yazar/prof-dr-burak-arzova",
-          "etiket": "Aposto",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "aposto.com sitesindeki yazar sayfası; 2 yazı",
-            "ornekler": [
-              {
-                "baslik": "Türkçe",
-                "url": "https://aposto.com/executive/yazar/prof-dr-burak-arzova",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Cyber threats put the financial system under strain",
-                "url": "https://aposto.com/en/executive/s/cyber-threats-put-the-financial-system-under-strain",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 2
-          },
-          "kimlik": "site|aposto.com"
-        }
-      ],
-      "aciklama": "Aposto · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor)"
-    },
     "serdar kuzuloğlu": {
       "zaman": "2026-12-18T23:50:13+00:00",
       "kaynaklar": [
@@ -1679,6 +1647,9 @@
     ],
     "soli özel": [
       "site|sondakika.com"
+    ],
+    "burak arzova": [
+      "site|aposto.com"
     ]
   },
   "ad_esleme": {
