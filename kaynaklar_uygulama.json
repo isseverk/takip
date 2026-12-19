@@ -490,6 +490,17 @@
           "etiket": "t24.com.tr"
         }
       ]
+    },
+    {
+      "ad": "özgür gürbüz",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.birgun.net/profil/ozgur-gurbuz-213",
+          "dogrula": true,
+          "etiket": "birgun.net"
+        }
+      ]
     }
   ],
   "kapali": [
