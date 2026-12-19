@@ -341,6 +341,17 @@
           "etiket": "gazeteoksijen.com"
         }
       ]
+    },
+    {
+      "ad": "gideon rachman",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.ft.com/gideon-rachman",
+          "dogrula": true,
+          "etiket": "ft.com"
+        }
+      ]
     }
   ],
   "kapali": [
