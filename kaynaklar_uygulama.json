@@ -469,23 +469,6 @@
       ]
     },
     {
-      "ad": "nurcan baysal",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://t24.com.tr/yazarlar/nurcan-baysal",
-          "dogrula": true,
-          "etiket": "t24.com.tr"
-        },
-        {
-          "tur": "google_haber",
-          "site": "gazeteoksijen.com",
-          "etiket": "Gazete Oksijen",
-          "otomatik": true
-        }
-      ]
-    },
-    {
       "ad": "özgür gürbüz",
       "kaynaklar": [
         {
