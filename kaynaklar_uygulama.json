@@ -510,6 +510,13 @@
           "url": "https://serbestiyet.com/author/vahapcoskungmail-com/",
           "dogrula": true,
           "etiket": "serbestiyet.com"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://serbestiyet.com/author/vahapcoskungmail-com/",
+          "etiket": "Serbestiyet",
+          "dogrula": true,
+          "otomatik": true
         }
       ]
     }
@@ -889,9 +896,9 @@
       "aciklama": "Adı haberlerde geçiyor (turkrus.com) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: YouTube kanalı (Hakan Aksay) 2019'den beri video yüklemiyor"
     },
     "vahap coşkun": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:31:38+00:00",
-      "aciklama": "Serbestiyet"
+      "durum": "bulundu",
+      "zaman": "2026-12-19T15:39:50.756Z",
+      "aciklama": "Serbestiyet (onaylandı)"
     },
     "aziz çelik": {
       "durum": "bulunamadi",
@@ -949,44 +956,6 @@
         }
       ],
       "aciklama": "Gazete Oksijen · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce"
-    },
-    "vahap coşkun": {
-      "zaman": "2026-12-19T07:31:38+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://serbestiyet.com/author/vahapcoskungmail-com/",
-          "etiket": "Serbestiyet",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "serbestiyet.com sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "Adı, Yeni ama tas da eski hamam da",
-                "url": "https://serbestiyet.com/gunun-yazilari/adi-yeni-ama-tas-da-eski-hamam-da-254180/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Zaman yönetimi",
-                "url": "https://serbestiyet.com/gunun-yazilari/zaman-yonetimi-252844/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Elimiz yakanızda!",
-                "url": "https://serbestiyet.com/gunun-yazilari/elimiz-yakanizda-252367/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|serbestiyet.com"
-        }
-      ],
-      "aciklama": "Serbestiyet"
     }
   },
   "reddedilen": {
