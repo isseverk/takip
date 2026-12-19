@@ -264,6 +264,17 @@
           "etiket": "karar.com"
         }
       ]
+    },
+    {
+      "ad": "sedat ergin",
+      "kaynaklar": [
+        {
+          "tur": "google_haber",
+          "site": "gazeteoksijen.com",
+          "etiket": "Gazete Oksijen",
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -591,9 +602,9 @@
       "aciklama": "YouTube, YouTube'da adı geçen"
     },
     "sedat ergin": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T01:11:21+00:00",
-      "aciklama": "Gazete Oksijen"
+      "durum": "bulundu",
+      "zaman": "2026-12-19T07:36:11.104Z",
+      "aciklama": "Gazete Oksijen (onaylandı)"
     },
     "alaattin aktaş": {
       "durum": "onay_bekliyor",
@@ -1126,31 +1137,6 @@
         }
       ],
       "aciklama": "YouTube, YouTube'da adı geçen"
-    },
-    "sedat ergin": {
-      "zaman": "2026-12-19T01:11:21+00:00",
-      "kaynaklar": [
-        {
-          "tur": "google_haber",
-          "site": "gazeteoksijen.com",
-          "etiket": "Gazete Oksijen",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "gazeteoksijen.com sitesinde kendi imzalı yazıları (site doğrudan açılmıyor, Google Haberler üzerinden; adresi yazar klasöründe olanlar: 1), en yenisi bugün",
-            "ornekler": [
-              {
-                "baslik": "İktidarda ikinci yılını geride bırakan Ahmed Şara nereye gidiyor?",
-                "url": "https://gazeteoksijen.com/yazarlar/sedat-ergin/iktidarda-ikinci-yilini-geride-birakan-ahmed-sara-nereye-gidiyor-299952",
-                "tarih": "2026-12-18T01:30:00+00:00",
-                "kanal": null
-              }
-            ],
-            "sayi": 1
-          },
-          "kimlik": "site|gazeteoksijen.com"
-        }
-      ],
-      "aciklama": "Gazete Oksijen"
     },
     "alaattin aktaş": {
       "zaman": "2026-12-19T01:11:55+00:00",
