@@ -422,6 +422,18 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "ergin yıldızoğlu",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.cumhuriyet.com.tr/yazarlar/ergin-yildizoglu",
+          "etiket": "Cumhuriyet",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -789,9 +801,9 @@
       "aciklama": "Adı haberlerde geçiyor (birgun.net, medyascope.tv, sendika.org) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
     },
     "ergin yıldızoğlu": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T06:55:17+00:00",
-      "aciklama": "Cumhuriyet, Sendika.Org"
+      "durum": "bulundu",
+      "zaman": "2026-12-19T08:01:41.781Z",
+      "aciklama": "Cumhuriyet (onaylandı)"
     },
     "hakan aksay": {
       "durum": "bulunamadi",
@@ -1311,76 +1323,6 @@
       ],
       "aciklama": "YouTube'da adı geçen · Önerilmeyenler: sokgazetesi.com.tr (adı geçiyor ama orada yazmıyor); birgun.net sayfası var ama son yazısı 9848 gün önce; gazetepencere.com (adı geçiyor ama orada yazmıyor)"
     },
-    "ergin yıldızoğlu": {
-      "zaman": "2026-12-19T06:55:17+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://www.cumhuriyet.com.tr/yazarlar/ergin-yildizoglu",
-          "etiket": "Cumhuriyet",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "cumhuriyet.com.tr sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "Rejimin ‘gerçeği’ olarak fon krizi “Fon krizi”, ona paralel ortaya saçılan yolsuzluk, hırsızlık olaylarına…",
-                "url": "https://www.cumhuriyet.com.tr/yazarlar/ergin-yildizoglu/rejimin-gercegi-olarak-fon-krizi-2565582",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Haritasız ve kaptansız... Kapitalist uygarlık, 2027 yılına girerken haritası çıkarılmamış denizlerde kaptansız bir…",
-                "url": "https://www.cumhuriyet.com.tr/yazarlar/ergin-yildizoglu/haritasiz-ve-kaptansiz-2564667",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Çok kritik bir yıl: 2027 2027 yılı tarihte çok kritik bir yıl olmaya aday. ABD ile Çin arasındaki hegemonya mücadelesi…",
-                "url": "https://www.cumhuriyet.com.tr/yazarlar/ergin-yildizoglu/cok-kritik-bir-yil-2027-2563570",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|cumhuriyet.com.tr"
-        },
-        {
-          "tur": "sayfa",
-          "url": "https://sendika.org/yazar/ergin-yildizoglu",
-          "etiket": "Sendika.Org",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "sendika.org sitesindeki yazar sayfası; 13 yazı",
-            "ornekler": [
-              {
-                "baslik": "7 İklim 4 Kıta",
-                "url": "https://sendika.org/category/7-iklim-4-kita",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Macaristan’da rejim içi devir teslim",
-                "url": "https://sendika.org/2026/04/macaristanda-rejim-ici-devir-teslim-746187",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "“Kızıl Goncalar” ve kültür savaşları",
-                "url": "https://sendika.org/2025/01/kizil-goncalar-ve-kultur-savaslari-717946",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 13
-          },
-          "kimlik": "site|sendika.org"
-        }
-      ],
-      "aciklama": "Cumhuriyet, Sendika.Org"
-    },
     "vahap coşkun": {
       "zaman": "2026-12-19T07:31:38+00:00",
       "kaynaklar": [
@@ -1648,6 +1590,9 @@
     ],
     "gökçer tahincioğlu": [
       "site|aposto.com"
+    ],
+    "ergin yıldızoğlu": [
+      "site|sendika.org"
     ]
   },
   "ad_esleme": {
