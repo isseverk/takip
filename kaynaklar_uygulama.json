@@ -521,9 +521,9 @@
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "önder algedik": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:50:56+00:00",
-      "aciklama": "dokuz8HABER, Sendika.Org"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T07:27:25.411Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "çağrı mert bakırcı": {
       "durum": "onay_bekliyor",
@@ -637,70 +637,6 @@
     }
   },
   "oneriler": {
-    "önder algedik": {
-      "zaman": "2026-12-18T23:50:56+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://dokuz8haber.net/kose-yazarlari/OnderAlgedik",
-          "etiket": "dokuz8HABER",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "dokuz8haber.net sitesindeki yazar sayfası; 7 yazı",
-            "ornekler": [
-              {
-                "baslik": "SPOR Amedspor'un iç saha göğüs sponsoru Paris'ten FACTORY oldu",
-                "url": "https://dokuz8haber.net/amedsporun-ic-saha-gogus-sponsoru-paristen-factory-oldu",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "SPOR Türkiye Kupası'nda son 16 turu kuralarının tarihi belli oldu",
-                "url": "https://dokuz8haber.net/turkiye-kupasinda-son-16-turu-kuralarinin-tarihi-belli-oldu",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Başarısız bir #COP31 Başarıdır!",
-                "url": "https://dokuz8haber.net/basarisiz-bir-cop31-basaridir",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 7
-          },
-          "kimlik": "site|dokuz8haber.net"
-        },
-        {
-          "tur": "sayfa",
-          "url": "https://www.sendika.org/yazar/onder-algedik",
-          "etiket": "Sendika.Org",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "sendika.org sitesindeki yazar sayfası; 2 yazı",
-            "ornekler": [
-              {
-                "baslik": "7 İklim 4 Kıta",
-                "url": "https://www.sendika.org/category/7-iklim-4-kita",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "ODTÜ Ormanı: Halkın hakları mı, onların “rant hakkı” mı?",
-                "url": "https://www.sendika.org/2026/08/odtu-ormani-halkin-haklari-mi-onlarin-rant-hakki-mi-752320",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 2
-          },
-          "kimlik": "site|sendika.org"
-        }
-      ],
-      "aciklama": "dokuz8HABER, Sendika.Org"
-    },
     "çağrı mert bakırcı": {
       "zaman": "2026-12-18T23:52:21+00:00",
       "kaynaklar": [
@@ -1626,6 +1562,10 @@
     ],
     "serdar kuzuloğlu": [
       "site|mediacat.com"
+    ],
+    "önder algedik": [
+      "site|dokuz8haber.net",
+      "site|sendika.org"
     ]
   },
   "ad_esleme": {
