@@ -410,6 +410,18 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "gökçer tahincioğlu",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/gokcer-tahincioglu-yuzlesme",
+          "etiket": "T24",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -757,9 +769,9 @@
       "aciklama": "YouTube'da adı geçen · Önerilmeyenler: sokgazetesi.com.tr (adı geçiyor ama orada yazmıyor); birgun.net sayfası var ama son yazısı 9848 gün önce; gazetepencere.com (adı geçiyor ama orada yazmıyor)"
     },
     "gökçer tahincioğlu": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T06:54:14+00:00",
-      "aciklama": "T24, Aposto"
+      "durum": "bulundu",
+      "zaman": "2026-12-19T08:01:25.815Z",
+      "aciklama": "T24 (onaylandı)"
     },
     "binhan elif yılmaz": {
       "durum": "bulundu",
@@ -1299,76 +1311,6 @@
       ],
       "aciklama": "YouTube'da adı geçen · Önerilmeyenler: sokgazetesi.com.tr (adı geçiyor ama orada yazmıyor); birgun.net sayfası var ama son yazısı 9848 gün önce; gazetepencere.com (adı geçiyor ama orada yazmıyor)"
     },
-    "gökçer tahincioğlu": {
-      "zaman": "2026-12-19T06:54:14+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://t24.com.tr/yazarlar/gokcer-tahincioglu-yuzlesme",
-          "etiket": "T24",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "t24.com.tr sitesindeki yazar sayfası; 10 yazı",
-            "ornekler": [
-              {
-                "baslik": "Yapılmayan eylem, bulunamayan mahkeme",
-                "url": "https://t24.com.tr/yazarlar/gokcer-tahincioglu-yuzlesme/yapilmayan-eylem-bulunamayan-mahkeme,60393",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Eksik adalet",
-                "url": "https://t24.com.tr/yazarlar/gokcer-tahincioglu-yuzlesme/eksik-adalet,60367",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "“Örgüt üyesi” olma kolaylığı ve “protesto” suçu",
-                "url": "https://t24.com.tr/yazarlar/gokcer-tahincioglu-yuzlesme/orgut-uyesi-olma-kolayligi-ve-protesto-sucu,60304",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 10
-          },
-          "kimlik": "site|t24.com.tr"
-        },
-        {
-          "tur": "sayfa",
-          "url": "https://aposto.com/a/gokcer-tahincioglu",
-          "etiket": "Aposto",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "aposto.com sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "2027’ye girerken süreç tartışmaları: Beklentiler ve ihtimaller neler?",
-                "url": "https://aposto.com/s/2027-ye-girerken-surec-tartismalari-beklentiler-ve-ihtimaller",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Çözüm sürecinde MGK eşiği: Geri dönüşlerin önü açılacak mı? Spektrum · 24 Kas 2026 →",
-                "url": "https://aposto.com/s/cozum-surecinde-mgk-esigi-geri-donuslerin-onu-acilacak-mi",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Medyasızlık tehlikesi altında seçime doğru Spektrum · 10 Kas 2026 →",
-                "url": "https://aposto.com/s/medyasizlik-tehlikesi-altinda-secime-dogru",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|aposto.com"
-        }
-      ],
-      "aciklama": "T24, Aposto"
-    },
     "ergin yıldızoğlu": {
       "zaman": "2026-12-19T06:55:17+00:00",
       "kaynaklar": [
@@ -1703,6 +1645,9 @@
     "aziz çelik": [
       "site|sendika.org",
       "site|yurtsever.org.tr"
+    ],
+    "gökçer tahincioğlu": [
+      "site|aposto.com"
     ]
   },
   "ad_esleme": {
