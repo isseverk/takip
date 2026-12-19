@@ -738,9 +738,9 @@
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "martin wolf": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:54:04+00:00",
-      "aciklama": "YouTube, YouTube'da adı geçen"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:21:41.237Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "adam tooze": {
       "durum": "onay_bekliyor",
@@ -864,75 +864,6 @@
     }
   },
   "oneriler": {
-    "martin wolf": {
-      "zaman": "2026-12-18T23:54:04+00:00",
-      "kaynaklar": [
-        {
-          "tur": "youtube",
-          "kanal": "https://www.youtube.com/channel/UCiiW6NXlVCyI9Ft4kv52HcQ",
-          "kanal_id": "UCiiW6NXlVCyI9Ft4kv52HcQ",
-          "etiket": "YouTube",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "adı birebir tutan YouTube kanalı; 13 video, en yenisi bugün — kanalın gerçekten o kişiye ait olduğunu örneklerden kontrol et",
-            "ornekler": [
-              {
-                "baslik": "Random Stuff i have made a while back.",
-                "url": "https://www.youtube.com/watch?v=KkvNBi_Tqok",
-                "tarih": "2026-12-18T21:22:51+00:00",
-                "kanal": null
-              },
-              {
-                "baslik": "Under My Spell... (Speed Draw)",
-                "url": "https://www.youtube.com/watch?v=a-bYZe00zgU",
-                "tarih": "2026-10-23T17:12:54+00:00",
-                "kanal": null
-              },
-              {
-                "baslik": "Hell's Comin With Me - Poor Mans Poisons (Sonic A.I Cover)",
-                "url": "https://www.youtube.com/watch?v=pl2eenaGCJ0",
-                "tarih": "2026-10-21T01:32:57+00:00",
-                "kanal": null
-              }
-            ],
-            "sayi": 13
-          },
-          "kimlik": "youtube|uciiw6nxlvcyi9ft4kv52hcq"
-        },
-        {
-          "tur": "youtube_ara",
-          "arama": "martin wolf",
-          "etiket": "YouTube'da adı geçen",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 3 video",
-            "ornekler": [
-              {
-                "baslik": "Martin Wolf auf sofasafari",
-                "url": "https://www.youtube.com/watch?v=k6xhjkmNzb0",
-                "tarih": "2026-12-12T23:54:04+00:00",
-                "kanal": "Marcel"
-              },
-              {
-                "baslik": "WHY TRUMP CAN’T BREAK AMERICA’S DEPENDENCE ON CHINA – w/ Martin Wolf",
-                "url": "https://www.youtube.com/watch?v=yT7Uj7uRHXA",
-                "tarih": null,
-                "kanal": "Mario Nawfal"
-              },
-              {
-                "baslik": "MARTIN WOLF: \"El enfoque de EEUU es tonto. Tenemos que aprender de China y competir con ellos\"",
-                "url": "https://www.youtube.com/watch?v=Bg75gM2oyRQ",
-                "tarih": null,
-                "kanal": "Negocios TV"
-              }
-            ],
-            "sayi": 3
-          },
-          "kimlik": "youtube_ara|martin wolf"
-        }
-      ],
-      "aciklama": "YouTube, YouTube'da adı geçen"
-    },
     "adam tooze": {
       "zaman": "2026-12-18T23:54:16+00:00",
       "kaynaklar": [
@@ -1551,6 +1482,10 @@
     "timothy snyder": [
       "youtube|ucmy71fgkk5kmwde_tp3kbnq",
       "youtube_ara|timothy snyder"
+    ],
+    "martin wolf": [
+      "youtube|uciiw6nxlvcyi9ft4kv52hcq",
+      "youtube_ara|martin wolf"
     ]
   },
   "ad_esleme": {
