@@ -4,7 +4,7 @@ Takip ettiğin yazarların yeni köşe yazılarını, YouTube videolarını, pod
 
 Uygulamanın üç ekranı var:
 - **Akış:** Yeni içerikler en üstte, gün gün ayrılmış halde. Bir yazarın adına dokununca o yazarın sayfası açılır. Yazar filtresi, arama ve okundu işareti var. Yazar satırında **‹ ›** oklarıyla kayabilir ya da **☰ Yazar seç**'e dokunup listeden (isimle süzerek) seçebilirsin. Okunmuş bir yazının kartındaki **↺ Okunmadı yap** onu yeniden okunmamış yapar. Aşağı çekince yenilenir (bilgisayarda **F5**), internet yokken de son akışı gösterir. Kontroller 2 saatten uzun süredir yapılmadıysa en üstte uyarı çıkar.
-- **Gündem:** Türkiye'deki ve dünyadaki en önemli haberler, saat başı özetiyle. Ayrıntısı aşağıda **Gündem sekmesi** bölümünde.
+- **Gündem:** Türkiye'deki ve dünyadaki en önemli haberler, her sabah 08.00 ve akşam 20.00 özetiyle. Ayrıntısı aşağıda **Gündem sekmesi** bölümünde.
 - **Günün özeti:** Son 24 saatte, 3 günde ya da 7 günde gelenler kişiye göre toplu halde. Ana ekrandaki Takip simgesine uzun basıp **Günün özeti**'ni seçerek açılır.
 - **Kaynaklar:** Yazar ya da kanal ekleyip çıkarırsın, bir kaynağın adresini değiştirirsin, bir kişinin adını düzeltirsin (⋯ → **Adını düzelt**). Telefonda YouTube'da ya da Chrome'da açtığın bir sayfayı **Paylaş → Takip** ile doğrudan ekleyebilirsin.
 - **Ayarlar:** GitHub bağlantısı, cihazlar arası eşitleme ve "şimdi kontrol et" düğmesi.
@@ -167,13 +167,25 @@ Bilgisayarında `python takip.py --kontrol` komutunu çalıştırırsan her kayn
 
 ## Gündem sekmesi
 
-Program 40'tan fazla haber yayınının kendi RSS akışını okur, aynı olayı anlatan başlıkları birleştirir ve olayları **kaç ayrı yayının haber yaptığına göre** sıralar. Yapay zekâ kullanmaz; başlıklar yayınların kendi başlıklarıdır.
+Program 50'den fazla haber yayınının kendi RSS akışını yarım saatte bir okur, aynı olayı anlatan başlıkları birleştirir ve olayları **kaç ayrı yayının haber yaptığına göre** sıralar. Yapay zekâ kullanmaz; başlıklar yayınların kendi başlıklarıdır.
 
-- **Saat başı özeti:** Her saatin ilk kontrolünde, önceki özetten bu yana en az 3 ayrı yayında çıkan yeni olaylardan en çok 8 tanesi seçilir. Öne çıkan bir şey yoksa özet boş kalır. Eski özetler altında durur. **gelişiyor**: daha önce özete girmiş, sonra hızla büyümüş olay.
+- **Sabah ve akşam özeti:** Her gün 08.00 ve 20.00'den sonraki ilk kontrolde, önceki özetten bu yana önem eşiğini geçen bütün haberler toplanır. Sayı sınırı yoktur. En üstte en çok yayının verdiği 5 haber (**Öne çıkanlar**), altında konular durur. Her konunun ilk 3 haberi açıktır; gerisi **"… haber daha"** düğmesindedir.
+- **Önem eşiği:** Türkiye ve ekonomi haberi için en az 6, dünya için 5, spor için 7, bilim-teknoloji için 3, yapay zekâ için 2, İngilizce basın için 4 ayrı yayın. `gundem.yaml` içindeki `en_az_kaynak` bölümünden değiştirilir: özet uzun geliyorsa sayıyı artır, kısa geliyorsa azalt.
+- **Aynı haber ikinci kez çıkmaz:** Özete giren her haber bir hafta hatırlanır. Onu yazan yayın sayısı artsa da, haber başka başlıkla ya da İngilizce olarak yeniden gelse de özete girmez.
+- **yeni gelişme:** Daha önce özete girmiş bir konu ancak yeni başlıkların en az yarısında, eskilerde hiç geçmeyen bir bilgi varsa döner. Yeni başlığıyla görünür, altında önceki başlık yazar. Hiç istemiyorsan `gundem.yaml`'da `gelismeler: false` yap.
+- **Sıradaki özete kadar birikenler:** İki özet arasında çıkan haberler burada kapalı durur. Beklemeden bakmak istersen dokun.
+- **Yapay zekâ:** Bu konudaki haberler hangi yayında çıkarsa çıksın başlığından tanınır ve bu konuya girer. Yalnızca yapay zekâ yazan İngilizce akışlar da okunur.
 - **Yayın sayısı:** "8 yayın"a dokununca aynı haberi kimin hangi başlıkla verdiği açılır. Aynı sahibin ikinci yayını sıralamada daha az sayılır.
-- **Dünya basını (İngilizce):** BBC, Guardian, Al Jazeera gibi yayınların en çok yazdığı olaylar.
-- **Süzülenler:** Burç, yayın akışı, "saat kaçta", çekiliş sonucu gibi sayfalar alınmaz.
-- **Kaynaklar:** Sekmenin en altındaki **Haber kaynaklarının durumu** hangi akışın okunduğunu gösterir. Kaynak eklemek, çıkarmak ya da özetin uzunluğunu değiştirmek için `gundem.yaml` dosyasını düzenle. Sekmeyi kapatmak için aynı dosyada `acik: false` yaz.
+- **Süzülenler:** Burç, yayın akışı, "saat kaçta", çekiliş ve sınav sonucu, "deprem mi oldu" gibi sayfalar alınmaz.
+- **Saatleri değiştirmek:** `gundem.yaml` içinde `ozet_saatleri: ["08:00", "20:00"]`. Tırnakları silme. Üçüncü bir saat de ekleyebilirsin.
+
+**Haber kaynaklarının kontrol listesi** sekmenin en altındadır:
+- **✗ Okunamayanlar** en üstte, nedeni ve art arda kaç kontroldür okunamadığıyla görünür.
+- **! Açılıyor ama haber vermiyor:** Sayfa açılıyor, son 24 saatte haber yok. Günlerce sürerse adres eskimiş olabilir.
+- **↻ Yedekten okunanlar:** Site programı engelliyor; başlıklar Google Haberler'den alınıyor. Bunun için kaynağın satırına `yedek: site.com.tr` yazılır.
+- **✓ Çalışanlar** konularına göre, son haberlerinin saatiyle durur.
+
+Kaynak eklemek ya da çıkarmak için `gundem.yaml` dosyasını düzenle. Sekmeyi kapatmak için aynı dosyada `acik: false` yaz.
 
 Çok yayının yazması haberin doğru olduğu anlamına gelmez; önemli bir haberde birkaç yayının başlığını karşılaştır.
 

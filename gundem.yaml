@@ -7,17 +7,31 @@
 #  Kaynak eklemek için bir satır kopyalayıp değiştir:
 #    ad    : yayının adı (aynı yayının birkaç akışı varsa aynı adı yaz, bir kez sayılır)
 #    url   : RSS adresi
-#    konu  : gundem / ekonomi / dunya / bilimtek / spor  (adresten anlaşılamazsa bu kullanılır)
+#    konu  : gundem / dunya / ekonomi / yapayzeka / bilimtek / spor  (adresten anlaşılamazsa bu kullanılır)
+#            yapayzeka yalnızca tümüyle yapay zekâ haberi veren akışlar içindir; öteki akışlardaki
+#            yapay zekâ haberleri başlığından tanınır ve kendiliğinden bu konuya girer.
 #    grup  : aynı sahibin yayınları (ikinci ve sonrası daha az sayılır)
 #    dil   : en → "Dünya basını" bölümüne girer
+#    yedek : site programı engellerse başlıklar Google Haberler'den alınır (yalnızca alan adını yaz)
 #  Geçici kapatmak için satıra  aktif: false  ekle.
 # ─────────────────────────────────────────────────────────────
 
 ayarlar:
   acik: true              # false: Gündem sekmesi tamamen kapanır
-  ozet_en_fazla: 8        # bir saat başı özetinde en çok kaç olay olsun
-  en_az_kaynak: 3         # özete girmek için en az kaç ayrı yayında çıkmış olmalı
+  ozet_saatleri: ["08:00", "20:00"]   # Türkiye saatiyle; tırnakları silme
+  ozet_en_fazla: 0        # 0: sınır yok, önem eşiğini geçen her haber girer
+  gelismeler: true        # false: özete girmiş bir konu, yeni bilgi çıksa bile bir hafta boyunca hiç dönmez
   saklama_saat: 36        # olaylar kaç saat tutulsun
+  # Önem eşiği: özete girmek için haberi en az kaç AYRI yayın vermiş olmalı?
+  # Özet uzun gelirse sayıyı artır, kısa gelirse azalt.
+  en_az_kaynak:
+    gundem: 6             # Türkiye
+    dunya: 5
+    ekonomi: 6
+    yapayzeka: 2          # bu konuyu az yayın izler, eşik bu yüzden düşük
+    bilimtek: 3
+    spor: 7
+    en: 4                 # Dünya basını (İngilizce)
 
 kaynaklar:
   # ── Türkiye, genel
@@ -36,12 +50,14 @@ kaynaklar:
   - {ad: Cumhuriyet, url: "https://www.cumhuriyet.com.tr/rss/son_dakika.xml"}
   - {ad: BirGün, url: "https://www.birgun.net/rss/home"}
   - {ad: Evrensel, url: "https://www.evrensel.net/rss/haber.xml"}
-  - {ad: T24, url: "https://t24.com.tr/rss"}
-  - {ad: Halk TV, url: "https://halktv.com.tr/service/rss.php"}
+  - {ad: Sözcü, yedek: sozcu.com.tr, url: "https://www.sozcu.com.tr/feeds-son-dakika"}
+  - {ad: Sözcü, url: "https://www.sozcu.com.tr/feeds-rss-category-gundem"}
+  - {ad: T24, yedek: t24.com.tr, url: "https://t24.com.tr/rss"}
+  - {ad: Halk TV, yedek: halktv.com.tr, url: "https://halktv.com.tr/service/rss.php"}
   - {ad: Diken, url: "https://www.diken.com.tr/feed/"}
   - {ad: Medyascope, url: "https://medyascope.tv/feed/"}
   - {ad: Gazete Oksijen, url: "https://gazeteoksijen.com/export/rss"}
-  - {ad: Artı Gerçek, url: "https://artigercek.com/service/rss.php"}
+  - {ad: Artı Gerçek, yedek: artigercek.com, url: "https://artigercek.com/service/rss.php"}
   - {ad: Odatv, url: "https://www.odatv.com/rss.xml"}
   - {ad: BBC Türkçe, url: "https://feeds.bbci.co.uk/turkce/rss.xml"}
   - {ad: DW Türkçe, url: "https://rss.dw.com/rdf/rss-tur-all"}
@@ -64,7 +80,19 @@ kaynaklar:
   - {ad: Dünya, konu: ekonomi, url: "https://www.dunya.com/rss"}
   - {ad: Ekonomim, konu: ekonomi, url: "https://www.ekonomim.com/export/rss"}
 
-  # ── Bilim ve teknoloji
+  # ── Yapay zekâ (yalnızca bu konuyu yazan akışlar)
+  - {ad: TechCrunch, dil: en, konu: yapayzeka, url: "https://techcrunch.com/category/artificial-intelligence/feed/"}
+  - {ad: The Decoder, dil: en, konu: yapayzeka, url: "https://the-decoder.com/feed/"}
+  - {ad: Ars Technica, dil: en, konu: yapayzeka, url: "https://arstechnica.com/ai/feed/"}
+  - {ad: MIT Technology Review, dil: en, konu: yapayzeka, url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"}
+  - {ad: Wired, dil: en, konu: yapayzeka, url: "https://www.wired.com/feed/tag/ai/latest/rss"}
+  - {ad: The Guardian, dil: en, konu: yapayzeka, url: "https://www.theguardian.com/technology/artificialintelligenceai/rss"}
+
+  # ── Bilim ve teknoloji (yapay zekâ haberleri buradan da gelir)
+  - {ad: DonanımHaber, konu: bilimtek, url: "https://www.donanimhaber.com/rss/tum/"}
+  - {ad: Webrazzi, konu: bilimtek, url: "https://webrazzi.com/feed"}
+  - {ad: Teknoblog, konu: bilimtek, url: "https://www.teknoblog.com/feed/"}
+  - {ad: BBC, dil: en, konu: bilimtek, url: "https://feeds.bbci.co.uk/news/technology/rss.xml"}
   - {ad: NTV, konu: bilimtek, url: "https://www.ntv.com.tr/teknoloji.rss"}
   - {ad: Anadolu Ajansı, grup: kamu, konu: bilimtek, url: "https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji"}
   - {ad: Webtekno, konu: bilimtek, url: "https://www.webtekno.com/rss.xml"}

@@ -239,12 +239,21 @@ dialog.levha h2{font:600 20px var(--serif);margin:2px 0 4px}
 .g-liste a{color:var(--metin);text-decoration:none;display:block}
 .g-liste b{display:block;font-size:12.5px;color:var(--soluk);font-weight:600}
 .tur.k-dunya{background:#e3ecf8;color:#24569c}.tur.k-ekonomi{background:#e3f4d8;color:#3c6b1d}
+.tur.k-yapayzeka{background:#d9f3ee;color:#0d6b5c}.tur.k-gelisme{background:#fdeccb;color:#8a5200}
 .tur.k-bilimtek{background:#efe4fb;color:#6b3fa0}.tur.k-spor{background:#dff0fb;color:#0b6aa8}
 @media (prefers-color-scheme: dark){.tur.k-dunya{background:#1f2a3b;color:#93b8ee}.tur.k-ekonomi{background:#253322;color:#9fd27a}
+  .tur.k-yapayzeka{background:#123a34;color:#7fdcc8}.tur.k-gelisme{background:#3d2c0d;color:#f0bd68}
   .tur.k-bilimtek{background:#2c2240;color:#c9a8f2}.tur.k-spor{background:#18303f;color:#86c8f0}}
 details.g-eski{border-top:1px solid var(--cizgi)}
 details.g-eski summary{cursor:pointer;padding:11px 14px;font-size:14.5px;display:flex;gap:8px}
 details.g-eski summary span{color:var(--soluk);margin-left:auto;font-size:13px}
+.g-ust{color:var(--soluk);font-size:14px;margin:-4px 2px 10px}
+.g-bolum{font:700 14px var(--sans);margin:0;padding:14px 14px 8px;border-top:6px solid var(--ince);display:flex;gap:8px;align-items:baseline}
+.g-bolum:first-child{border-top:0}
+.g-bolum span{font-weight:400;color:var(--soluk);font-size:13px}
+.g-bolum + .g-oge{border-top:0;padding-top:2px}
+.g-daha{display:block;width:100%;border:0;border-top:1px solid var(--cizgi);background:none;color:var(--vurgu,var(--metin));font:600 14px var(--sans);padding:12px 14px;text-align:left;cursor:pointer}
+.g-onceki{font-size:13px;color:var(--soluk);margin:0 0 6px}
 .g-bos{padding:14px;color:var(--soluk);font-size:14.5px}
 footer{color:var(--soluk);font-size:12.5px;margin-top:22px;text-align:center}
 footer a{color:var(--soluk)}
@@ -289,7 +298,7 @@ footer a{color:var(--soluk)}
     <div class="filtreler" id="gundemKonu" role="group" aria-label="Konu" style="margin-top:12px"></div>
     <div id="gundemIcerik"></div>
     <details class="saglik">
-      <summary id="gundemSaglikOzet">Haber kaynaklarının durumu</summary>
+      <summary id="gundemSaglikOzet">Haber kaynakları</summary>
       <table class="kaynak-tablo" id="gundemTablo"></table>
     </details>
   </section>
@@ -971,89 +980,116 @@ footer a{color:var(--soluk)}
     if ("setAppBadge" in navigator) { try { okunmamisYeni ? navigator.setAppBadge(okunmamisYeni) : navigator.clearAppBadge(); } catch(e){} }
     const sorun = (V.denetim||[]).filter(d => d.durum && d.durum !== "tamam" && !denetimGizli(d)).length + bekleyenOneriler().length;
     const k = $("kaynakRozet"); k.hidden = !sorun; k.textContent = sorun;
-    const gy = durum.sekme === "gundem" ? 0 : gYeniler().size, gr = $("gundemRozet"); gr.hidden = !gy; gr.textContent = gy > 99 ? "99+" : gy;
+    const gy = durum.sekme === "gundem" ? 0 : gYeniOzet(), gr = $("gundemRozet"); gr.hidden = !gy; gr.textContent = gy > 99 ? "99+" : gy;
   }
 
-  // ───────── GÜNDEM: haber yayınlarından en önemli olaylar (gundem.py hazırlar)
-  const G_KONU = [["hepsi","Tümü"], ["gundem","Türkiye"], ["dunya","Dünya"], ["ekonomi","Ekonomi"], ["bilimtek","Bilim-teknoloji"], ["spor","Spor"], ["en","Dünya basını (İngilizce)"]];
-  const G_AD = {gundem:"Türkiye", dunya:"Dünya", ekonomi:"Ekonomi", bilimtek:"Bilim-teknoloji", spor:"Spor", en:"İngilizce"};
-  const gTur = o => o.dil === "en" ? "en" : o.konu;
+  // ───────── GÜNDEM: haber yayınlarından en önemli olaylar (gundem.py hazırlar; günde iki özet)
+  const G_KONU = [["hepsi","Tümü"], ["gundem","Türkiye"], ["dunya","Dünya"], ["ekonomi","Ekonomi"], ["yapayzeka","Yapay zekâ"], ["bilimtek","Bilim-teknoloji"], ["spor","Spor"], ["en","Dünya basını (İngilizce)"]];
+  const G_AD = {gundem:"Türkiye", dunya:"Dünya", ekonomi:"Ekonomi", yapayzeka:"Yapay zekâ", bilimtek:"Bilim-teknoloji", spor:"Spor", en:"Dünya basını (İngilizce)"};
+  const G_ILK = 3;            // "Tümü" görünümünde her konudan önce kaç haber açık dursun (gerisi "… haber daha")
+  const gTur = o => o.dil === "en" && o.konu !== "yapayzeka" ? "en" : o.konu;
   const gOkunan = () => new Set(depo.al("gundem_okunan", []));
-  // son bakıştan bu yana çıkan saat başı özetlerindeki olaylar
-  function gYeniler(){
-    const bakis = depo.al("gundem_bakis", 0), o = new Set(), l = (V.gundem || {}).ozetler || [];
-    for (const z of (bakis ? l : l.slice(0, 1))) if (new Date(z.t || z.saat).getTime() > bakis) z.olaylar.forEach(x => o.add(x.id));
-    return o;
+  // son bakıştan bu yana kaç özet çıktı?
+  function gYeniOzet(){
+    const bakis = depo.al("gundem_bakis", 0), l = (V.gundem || {}).ozetler || [];
+    return (bakis ? l : l.slice(0, 1)).filter(z => z.olaylar.length && new Date(z.t || z.saat).getTime() > bakis).length;
   }
   function gBaslik(o, kap){
     const a = el("a",{class:"g-baslik", href:acilisAdresi(o.u), target: uygulamaylaMi(o.u) ? "_self" : "_blank", rel:"noopener noreferrer", lang: o.dil === "en" ? "en" : "tr", text:o.b});
-    a.addEventListener("click", () => { depo.yaz("gundem_okunan", [...gOkunan(), o.id].slice(-400)); kap.classList.add("okundu"); });
+    a.addEventListener("click", () => { depo.yaz("gundem_okunan", [...gOkunan(), o.id].slice(-600)); kap.classList.add("okundu"); });
     return a;
   }
-  // o: özet satırı ya da olay; canli: olayın güncel hali (yayın listesi için)
-  function gOge(o, canli, okunan){
-    const c = canli || o, say = Math.max(o.say, canli ? canli.say : 0), kap = el("div",{class:"g-oge" + (okunan.has(o.id) ? " okundu" : "")});
-    const t = gTur(o), meta = el("div",{class:"meta"}, el("span",{class:"tur k-" + (t === "en" ? "dunya" : t), text: G_AD[t] || t}));
-    if (o.tur === "gelisiyor") meta.append(el("span",{text:"gelişiyor"}));
-    if (c.son) meta.append(el("span",{title:"Son haber", text: onceki(new Date(c.son))}));
-    if (durum.gYeni && durum.gYeni.has(o.id)) meta.append(el("span",{class:"etiket-yeni", text:"YENİ"}));
+  function gOge(o, okunan, konuGoster){
+    const kap = el("div",{class:"g-oge" + (okunan.has(o.id) ? " okundu" : "")}), t = gTur(o), meta = el("div",{class:"meta"});
+    if (konuGoster) meta.append(el("span",{class:"tur k-" + (t === "en" ? "dunya" : t), text: G_AD[t] || t}));
+    if (o.tur === "gelisme") meta.append(el("span",{class:"tur k-gelisme", title:"Bu konu daha önce özete girmişti; yeni bir bilgi çıktığı için yeniden burada", text:"yeni gelişme"}));
+    if (o.son) meta.append(el("span",{title:"Son haber", text: gZaman(new Date(o.son))}));
     kap.append(meta, gBaslik(o, kap));
-    if (c.kaynaklar && c.kaynaklar.length){
+    if (o.onceki) kap.append(el("p",{class:"g-onceki", text:"Daha önce: " + o.onceki}));
+    if (o.kaynaklar && o.kaynaklar.length){
       const ul = el("ul",{class:"g-liste", hidden:""});
-      for (const k of c.kaynaklar) ul.append(el("li", null, el("a",{href:acilisAdresi(k.u), target: uygulamaylaMi(k.u) ? "_self" : "_blank", rel:"noopener noreferrer"},
+      for (const k of o.kaynaklar) ul.append(el("li", null, el("a",{href:acilisAdresi(k.u), target: uygulamaylaMi(k.u) ? "_self" : "_blank", rel:"noopener noreferrer"},
         el("b",{text: k.y + " · " + saat(new Date(k.t)) + (uygulamaylaMi(k.u) ? " 📱" : "")}), k.b)));
-      const d = el("button",{class:"g-yayin", type:"button", "aria-expanded":"false", text:`${say} yayın ▾`, onclick: () => {
-        ul.hidden = !ul.hidden; d.setAttribute("aria-expanded", String(!ul.hidden)); d.textContent = `${say} yayın ${ul.hidden ? "▾" : "▴"}`; }});
+      if (o.say > o.kaynaklar.length) ul.append(el("li",{text:`ve ${o.say - o.kaynaklar.length} yayın daha`}));
+      const d = el("button",{class:"g-yayin", type:"button", "aria-expanded":"false", text:`${o.say} yayın ▾`, onclick: () => {
+        ul.hidden = !ul.hidden; d.setAttribute("aria-expanded", String(!ul.hidden)); d.textContent = `${o.say} yayın ${ul.hidden ? "▾" : "▴"}`; }});
       kap.append(d, ul);
-    } else kap.append(el("small",{style:"color:var(--soluk)", text:`${say} yayın · ${o.y}`}));
+    } else kap.append(el("small",{style:"color:var(--soluk)", text:`${o.say} yayın · ${o.y}`}));
     return kap;
   }
+  const gSaat = t => saat(t).replace(":", ".");
+  const gZaman = t => { const g = gunEtiketi(t); return (g === "Bugün" ? "" : g + " ") + gSaat(t); };
   function gOzetAdi(z){
-    const s = new Date(z.saat), g = gunEtiketi(s);
-    return (g === "Bugün" ? "" : g + " ") + saat(s) + " özeti";
+    const s = new Date(z.saat), sa = +gSaat(s).slice(0, 2);
+    return `${gunEtiketi(s)} ${gSaat(s)} — ${sa >= 4 && sa < 12 ? "sabah" : sa >= 17 ? "akşam" : "gün içi"} özeti`;
+  }
+  // sıradaki özet saati ("20.00")
+  function gSiradaki(g){
+    const l = (g.saatler || ["08:00","20:00"]).map(x => x.padStart(5, "0")).sort(), n = new Date().toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul", hour:"2-digit", minute:"2-digit"});
+    const s = l.find(x => x > n); return (s ? "bugün " : "yarın ") + (s || l[0]).replace(":", ".");
+  }
+  function gSuz(l, sec){ return sec === "hepsi" ? l : l.filter(o => gTur(o) === sec); }
+  // bir özeti ya da biriken haberleri konulara ayırarak karta yazar
+  function gDok(kart, l, sec, okunan){
+    if (sec !== "hepsi"){ l.forEach(o => kart.append(gOge(o, okunan, false))); return; }
+    const one = l.filter(o => o.one), kalan = l.filter(o => !o.one);
+    if (one.length){ kart.append(el("h3",{class:"g-bolum", text:"Öne çıkanlar"})); one.forEach(o => kart.append(gOge(o, okunan, true))); }
+    for (const [k, ad] of G_KONU){
+      const b = kalan.filter(o => gTur(o) === k); if (!b.length) continue;
+      kart.append(el("h3",{class:"g-bolum"}, ad, el("span",{text:String(b.length)})));
+      b.slice(0, G_ILK).forEach(o => kart.append(gOge(o, okunan, false)));
+      const g = b.slice(G_ILK);
+      if (g.length){
+        const d = el("button",{class:"g-daha", type:"button", text:`${ad}: ${g.length} haber daha ▾`, onclick: () => { d.replaceWith(...g.map(o => gOge(o, gOkunan(), false))); }});
+        kart.append(d);
+      }
+    }
+  }
+  function gAcilir(baslik, sag, l, sec){
+    const d = el("details",{class:"g-eski"}, el("summary", null, el("b",{text: baslik}), el("span",{text: sag})));
+    d.addEventListener("toggle", () => { if (d.open && d.childElementCount === 1) gDok(d, l, sec, gOkunan()); });
+    return d;
   }
   function gundemCiz(){
     const g = V.gundem, ic = $("gundemIcerik"), kb = $("gundemKonu"); ic.replaceChildren(); kb.replaceChildren();
     if (!g || !g.olaylar){ ic.append(el("div",{class:"bos", text:"Gündem henüz hazırlanmadı. Sıradaki kontrolden sonra burada görünecek."})); gTabloCiz([]); return; }
-    const sec = depo.al("gundem_konu", "hepsi"), okunan = gOkunan(), canli = new Map(g.olaylar.map(o => [o.id, o]));
-    for (const [k, ad] of G_KONU){
-      if (k !== "hepsi" && !g.olaylar.some(o => gTur(o) === k)) continue;
+    const sec = depo.al("gundem_konu", "hepsi"), okunan = gOkunan(), [ilk, ...eski] = g.ozetler || [];
+    for (const [k, ad] of G_KONU)
       kb.append(el("button",{class:"cip", type:"button", "aria-pressed": String(k === sec), text:ad, onclick: () => { depo.yaz("gundem_konu", k); gundemCiz(); }}));
+    if (ilk){
+      const l = gSuz(ilk.olaylar, sec);
+      ic.append(el("h2",{class:"gun", text: gOzetAdi(ilk)}));
+      ic.append(el("p",{class:"g-ust", text:`${gZaman(new Date(ilk.bas || ilk.saat))}’den bu yana ${l.length} haber. Sıradaki özet ${gSiradaki(g)}.`}));
+      const kart = el("div",{class:"kart"});
+      if (l.length) gDok(kart, l, sec, okunan);
+      else kart.append(el("div",{class:"g-bos", text: sec === "hepsi" ? "Bu aralıkta öne çıkan yeni bir gelişme olmadı." : `Bu özette öne çıkan ${sec === "en" ? "İngilizce" : G_AD[sec].toLocaleLowerCase("tr")} haberi yok.`}));
+      ic.append(kart);
     }
-    if (sec === "hepsi"){
-      const [ilk, ...eski] = g.ozetler || [];
-      if (ilk){
-        ic.append(el("h2",{class:"gun", text: gOzetAdi(ilk)}));
-        const kart = el("div",{class:"kart"});
-        if (ilk.olaylar.length) ilk.olaylar.forEach(o => kart.append(gOge(o, canli.get(o.id), okunan)));
-        else kart.append(el("div",{class:"g-bos", text:"Bu saatte öne çıkan yeni bir gelişme olmadı."}));
-        for (const z of eski.filter(z => z.olaylar.length).slice(0, 23)){
-          const d = el("details",{class:"g-eski"}, el("summary", null, el("b",{text: gOzetAdi(z)}), el("span",{text:`${z.olaylar.length} olay`})));
-          d.addEventListener("toggle", () => { if (d.open && d.childElementCount === 1) z.olaylar.forEach(o => d.append(gOge(o, canli.get(o.id), gOkunan()))); });
-          kart.append(d);
-        }
-        ic.append(kart);
-      }
+    // özete henüz girmemiş haberler kapalı durur: burada görülen, sonraki özette "tekrar" gibi görünmesin
+    const bekleyen = gSuz(g.olaylar, sec), onceler = eski.map(z => [z, gSuz(z.olaylar, sec)]).filter(([, l]) => l.length);
+    if (bekleyen.length || onceler.length){
+      const kart = el("div",{class:"kart", style:"margin-top:14px"});
+      if (bekleyen.length) kart.append(gAcilir(`Sıradaki özete kadar birikenler`, `${bekleyen.length} haber`, bekleyen, sec));
+      for (const [z, l] of onceler) kart.append(gAcilir(gOzetAdi(z), `${l.length} haber`, l, sec));
+      ic.append(kart);
     }
-    const sinir = {spor:2, bilimtek:2, en:3, ekonomi:4}, say = {};
-    const ustte = new Set(sec === "hepsi" && g.ozetler && g.ozetler[0] ? g.ozetler[0].olaylar.map(o => o.id) : []);   // son özettekiler tekrarlanmasın
-    const liste = g.olaylar.filter(o => {
-      const t = gTur(o); if (sec !== "hepsi") return t === sec;
-      if (ustte.has(o.id)) return false;
-      say[t] = (say[t] || 0) + 1; return say[t] <= (sinir[t] || 7);
-    }).slice(0, sec === "hepsi" ? 15 : 20);
-    ic.append(el("h2",{class:"gun", text: ustte.size ? "Diğer önemli haberler" : "Şu an en çok haber yapılanlar"}));
-    if (!liste.length) ic.append(el("div",{class:"bos", text:"Bu konuda birden çok yayının verdiği bir haber yok."}));
-    else { const kart = el("div",{class:"kart"}); liste.forEach(o => kart.append(gOge(o, o, okunan))); ic.append(kart); }
     gTabloCiz(g.kaynaklar || []);
   }
+  // Haber kaynaklarının kontrol listesi: sorunlular üstte, sonra yedekten okunanlar, sonra konu konu çalışanlar
   function gTabloCiz(l){
-    const t = $("gundemTablo"), bozuk = l.filter(k => k.hata); t.replaceChildren();
-    $("gundemSaglikOzet").textContent = `Haber kaynaklarının durumu — ${l.length - bozuk.length}/${l.length} akış okunuyor`;
-    for (const k of [...bozuk, ...l.filter(k => !k.hata)]) t.append(el("tr", null,
-      el("td",{class: k.hata ? "ikon-hata" : "ikon-tamam", text: k.hata ? "✗" : "✓"}),
-      el("td", null, k.ad, el("div",{style:"font-size:12px;color:var(--soluk);word-break:break-all", text: kisaAdres(k.url)}), k.hata ? el("div",{class:"hata-metni", text:k.hata}) : null),
-      el("td",{style:"white-space:nowrap;color:var(--soluk)", text: k.hata ? "" : `${k.haber} haber`})));
+    const t = $("gundemTablo"); t.replaceChildren();
+    const gun = k => k.sessiz ? (Date.now() - new Date(k.sessiz)) / 864e5 : 0;
+    const bozuk = l.filter(k => k.hata), sessiz = l.filter(k => !k.hata && !k.haber), yedek = l.filter(k => !k.hata && k.haber && k.yedek), iyi = l.filter(k => !k.hata && k.haber && !k.yedek);
+    $("gundemSaglikOzet").textContent = `Haber kaynakları — ${iyi.length + yedek.length}/${l.length} çalışıyor` + (bozuk.length ? `, ${bozuk.length} sorunlu` : "");
+    const bolum = (ad, not) => t.append(el("tr", null, el("td",{colspan:"3", style:"padding-top:14px"}, el("b",{text:ad}), not ? el("div",{style:"font-size:12.5px;color:var(--soluk)", text:not}) : null)));
+    const satir = (k, isaret, sinif, not, kotu) => t.append(el("tr", null, el("td",{class:sinif, text:isaret}),
+      el("td", null, k.ad, el("div",{style:"font-size:12px;color:var(--soluk);word-break:break-all", text: kisaAdres(k.url)}), not ? el("div",{class: kotu ? "hata-metni" : "", style: kotu ? "" : "font-size:12.5px;color:var(--soluk)", text: not}) : null),
+      el("td",{style:"white-space:nowrap;color:var(--soluk);text-align:right"}, k.haber ? `${k.haber} haber` : "", k.yeni ? el("div",{style:"font-size:12px", title:"En yeni haber", text: gZaman(new Date(k.yeni))}) : null)));
+    if (bozuk.length){ bolum("Okunamayanlar", "Özete katkısı yok. Günlerce böyle kalırsa gundem.yaml’dan çıkar ya da adresini değiştir.");
+      bozuk.sort((a, b) => (b.hata_sayisi || 0) - (a.hata_sayisi || 0)).forEach(k => satir(k, "✗", "ikon-hata", k.hata + (k.hata_sayisi > 1 ? ` · art arda ${k.hata_sayisi} kontrol` : ""), true)); }
+    if (sessiz.length){ bolum("Açılıyor ama haber vermiyor"); sessiz.forEach(k => satir(k, "!", "ikon-hata", gun(k) >= 1 ? `${Math.floor(gun(k))} gündür yeni haber yok` : "Son 24 saatte haber yok", gun(k) >= 3)); }
+    if (yedek.length){ bolum("Yedekten okunanlar", "Site programı engelliyor; haber başlıkları Google Haberler’den alınıyor."); yedek.forEach(k => satir(k, "↻", "ikon-tamam", "")); }
+    for (const [kod, ad] of G_KONU){ const b = iyi.filter(k => (k.konu || "gundem") === kod); if (b.length){ bolum(ad); b.forEach(k => satir(k, "✓", "ikon-tamam", "")); } }
   }
 
   // ───────── GÜNÜN ÖZETİ
@@ -1796,7 +1832,7 @@ footer a{color:var(--soluk)}
     $("akisUst").hidden = ad !== "akis";
     document.querySelectorAll("nav.alt button").forEach(b => b.setAttribute("aria-current", b.dataset.sekme === ad ? "page" : "false"));
     $("baslik").textContent = ad === "akis" ? V.baslik : ad === "gundem" ? "Gündem" : ad === "bulten" ? "Günün özeti" : ad === "kaynaklar" ? "Kaynaklar" : "Ayarlar";
-    if (ad === "gundem"){ durum.gYeni = gYeniler(); depo.yaz("gundem_bakis", Date.now()); gundemCiz(); rozetler(); }
+    if (ad === "gundem"){ depo.yaz("gundem_bakis", Date.now()); gundemCiz(); rozetler(); }
     if (ad === "bulten") bultenCiz();
     if (ad === "kaynaklar") kaynaklarCiz();
     if (ad === "ayarlar") ayarlarCiz();
@@ -1856,7 +1892,7 @@ footer a{color:var(--soluk)}
       el("b",{text:`⏸ Son kontrol ${onceki(new Date(V.olusturma))} yapıldı`}),
       el("div",{style:"font-size:13.5px;margin-top:4px", text: metin}), dugmeler));
   }
-  function hepsiniCiz(){ gecikmeCiz(); akisCiz(); denetimCiz(); saglikCiz(); kurCiz(); if (durum.sekme === "kaynaklar") kaynaklarCiz(); if (durum.sekme === "ayarlar") ayarlarCiz(); if (durum.sekme === "bulten") bultenCiz(); if (durum.sekme === "gundem"){ gYeniler().forEach(i => (durum.gYeni = durum.gYeni || new Set()).add(i)); depo.yaz("gundem_bakis", Date.now()); gundemCiz(); } rozetler(); }
+  function hepsiniCiz(){ gecikmeCiz(); akisCiz(); denetimCiz(); saglikCiz(); kurCiz(); if (durum.sekme === "kaynaklar") kaynaklarCiz(); if (durum.sekme === "ayarlar") ayarlarCiz(); if (durum.sekme === "bulten") bultenCiz(); if (durum.sekme === "gundem"){ depo.yaz("gundem_bakis", Date.now()); gundemCiz(); } rozetler(); }
   hepsiniCiz();
   const p = new URLSearchParams(location.search);
   const paylasilan = [p.get("p_adres"), p.get("p_metin")].filter(Boolean).join(" ");
