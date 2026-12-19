@@ -434,6 +434,17 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "abdülkadir selvi",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.hurriyet.com.tr/yazarlar/abdulkadir-selvi/",
+          "dogrula": true,
+          "etiket": "hurriyet.com.tr"
+        }
+      ]
     }
   ],
   "kapali": [
