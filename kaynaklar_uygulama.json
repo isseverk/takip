@@ -214,38 +214,6 @@
   ],
   "aranacaklar": [
     {
-      "ad": "selçuk şirin",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "abdülkadir selvi",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "gökçer tahincioğlu",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "binhan elif yılmaz",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "murat batı",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "hayri kozanoğlu",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "ergin yıldızoğlu",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
-      "ad": "hakan aksay",
-      "zaman": "2026-12-18T23:25:33.843Z"
-    },
-    {
       "ad": "vahap coşkun",
       "zaman": "2026-12-18T23:25:33.843Z"
     },
@@ -604,6 +572,46 @@
       "durum": "onay_bekliyor",
       "zaman": "2026-12-19T01:13:14+00:00",
       "aciklama": "Gazete Oksijen · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce"
+    },
+    "selçuk şirin": {
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T06:52:42+00:00",
+      "aciklama": "Adı haberlerde geçiyor (dogubayazitgazetesi.com, edebiyathaber.net, ankahaber.net) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: YouTube kanalı (Selçuk Şirin) 2026'den beri video yüklemiyor"
+    },
+    "abdülkadir selvi": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T06:53:40+00:00",
+      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: sokgazetesi.com.tr (adı geçiyor ama orada yazmıyor); birgun.net sayfası var ama son yazısı 9848 gün önce; gazetepencere.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "gökçer tahincioğlu": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T06:54:14+00:00",
+      "aciklama": "T24, Aposto"
+    },
+    "binhan elif yılmaz": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T06:54:41+00:00",
+      "aciklama": "T24 · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); gaziantepinhabercisi.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "murat batı": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T06:54:49+00:00",
+      "aciklama": "T24"
+    },
+    "hayri kozanoğlu": {
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T06:55:10+00:00",
+      "aciklama": "Adı haberlerde geçiyor (birgun.net, medyascope.tv, sendika.org) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
+    },
+    "ergin yıldızoğlu": {
+      "durum": "onay_bekliyor",
+      "zaman": "2026-12-19T06:55:17+00:00",
+      "aciklama": "Cumhuriyet, Sendika.Org"
+    },
+    "hakan aksay": {
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T06:55:38+00:00",
+      "aciklama": "Adı haberlerde geçiyor (turkrus.com) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: YouTube kanalı (Hakan Aksay) 2019'den beri video yüklemiyor"
     }
   },
   "oneriler": {
@@ -1298,6 +1306,259 @@
         }
       ],
       "aciklama": "Gazete Oksijen · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce"
+    },
+    "abdülkadir selvi": {
+      "zaman": "2026-12-19T06:53:40+00:00",
+      "kaynaklar": [
+        {
+          "tur": "youtube_ara",
+          "arama": "abdülkadir selvi",
+          "etiket": "YouTube'da adı geçen",
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 3 video",
+            "ornekler": [
+              {
+                "baslik": "Abdülkadir Selvi'den Kulisleri Sarsan Analiz: CHP'de İttifakın Mimarı Kılıçdaroğlu mu?",
+                "url": "https://www.youtube.com/watch?v=FF7n7abA3io",
+                "tarih": "2026-12-16T06:53:40+00:00",
+                "kanal": "Haberman Geldi"
+              },
+              {
+                "baslik": "İmamoğlu ve CHP'de Neler Oluyor? Abdülkadir Selvi'den Kulisleri Sarsan Analiz!",
+                "url": "https://www.youtube.com/watch?v=VUeMp0KKsmo",
+                "tarih": "2026-12-15T06:53:40+00:00",
+                "kanal": "Haberman Geldi"
+              },
+              {
+                "baslik": "Abdülkadir Selvi'den Özgür Özel'in Diploma Stratejisi: Siyasette Yeni Bir Cephe mi?",
+                "url": "https://www.youtube.com/watch?v=fhP60soYDaY",
+                "tarih": null,
+                "kanal": "AN Haber"
+              }
+            ],
+            "sayi": 3
+          },
+          "kimlik": "youtube_ara|abdulkadir selvi"
+        }
+      ],
+      "aciklama": "YouTube'da adı geçen · Önerilmeyenler: sokgazetesi.com.tr (adı geçiyor ama orada yazmıyor); birgun.net sayfası var ama son yazısı 9848 gün önce; gazetepencere.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "gökçer tahincioğlu": {
+      "zaman": "2026-12-19T06:54:14+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/gokcer-tahincioglu-yuzlesme",
+          "etiket": "T24",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "t24.com.tr sitesindeki yazar sayfası; 10 yazı",
+            "ornekler": [
+              {
+                "baslik": "Yapılmayan eylem, bulunamayan mahkeme",
+                "url": "https://t24.com.tr/yazarlar/gokcer-tahincioglu-yuzlesme/yapilmayan-eylem-bulunamayan-mahkeme,60393",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Eksik adalet",
+                "url": "https://t24.com.tr/yazarlar/gokcer-tahincioglu-yuzlesme/eksik-adalet,60367",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "“Örgüt üyesi” olma kolaylığı ve “protesto” suçu",
+                "url": "https://t24.com.tr/yazarlar/gokcer-tahincioglu-yuzlesme/orgut-uyesi-olma-kolayligi-ve-protesto-sucu,60304",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 10
+          },
+          "kimlik": "site|t24.com.tr"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://aposto.com/a/gokcer-tahincioglu",
+          "etiket": "Aposto",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "aposto.com sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "2027’ye girerken süreç tartışmaları: Beklentiler ve ihtimaller neler?",
+                "url": "https://aposto.com/s/2027-ye-girerken-surec-tartismalari-beklentiler-ve-ihtimaller",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Çözüm sürecinde MGK eşiği: Geri dönüşlerin önü açılacak mı? Spektrum · 24 Kas 2026 →",
+                "url": "https://aposto.com/s/cozum-surecinde-mgk-esigi-geri-donuslerin-onu-acilacak-mi",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Medyasızlık tehlikesi altında seçime doğru Spektrum · 10 Kas 2026 →",
+                "url": "https://aposto.com/s/medyasizlik-tehlikesi-altinda-secime-dogru",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|aposto.com"
+        }
+      ],
+      "aciklama": "T24, Aposto"
+    },
+    "binhan elif yılmaz": {
+      "zaman": "2026-12-19T06:54:41+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/binhan-elif-yilmaz",
+          "etiket": "T24",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "t24.com.tr sitesindeki yazar sayfası; 10 yazı",
+            "ornekler": [
+              {
+                "baslik": "Asgari ücret toplantıları ve geçim matematiği",
+                "url": "https://t24.com.tr/yazarlar/binhan-elif-yilmaz/asgari-ucret-toplantilari-ve-gecim-matematigi,60354",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Üretimsiz ve istihdamsız büyüme",
+                "url": "https://t24.com.tr/yazarlar/binhan-elif-yilmaz/uretimsiz-ve-istihdamsiz-buyume,60154",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Enflasyonun ana eğilimi ve güncellenen ara hedefler",
+                "url": "https://t24.com.tr/yazarlar/binhan-elif-yilmaz/enflasyonun-ana-egilimi-ve-guncellenen-ara-hedefler,59888",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 10
+          },
+          "kimlik": "site|t24.com.tr"
+        }
+      ],
+      "aciklama": "T24 · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); gaziantepinhabercisi.com (adı geçiyor ama orada yazmıyor)"
+    },
+    "murat batı": {
+      "zaman": "2026-12-19T06:54:49+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/murat-bati",
+          "etiket": "T24",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "t24.com.tr sitesindeki yazar sayfası; 10 yazı",
+            "ornekler": [
+              {
+                "baslik": "Türkiye için de önemli tespitler var: OECD’nin yeni vergi reformu raporu",
+                "url": "https://t24.com.tr/yazarlar/murat-bati/turkiye-icin-de-onemli-tespitler-var-oecdnin-yeni-vergi-reformu-raporu,60362",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Bütçe verileri açıklandı: Vergi yükü yine KDV, ÖTV ve stopajın sırtında",
+                "url": "https://t24.com.tr/yazarlar/murat-bati/butce-verileri-aciklandi-vergi-yuku-yine-kdv-otv-ve-stopajin-sirtinda,60352",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Dolaylı vergilerde OECD ve AB ülkelerinin hâlâ çok önündeyiz…",
+                "url": "https://t24.com.tr/yazarlar/murat-bati/dolayli-vergilerde-oecd-ve-ab-ulkelerinin-hl-cok-onundeyiz,60347",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 10
+          },
+          "kimlik": "site|t24.com.tr"
+        }
+      ],
+      "aciklama": "T24"
+    },
+    "ergin yıldızoğlu": {
+      "zaman": "2026-12-19T06:55:17+00:00",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://www.cumhuriyet.com.tr/yazarlar/ergin-yildizoglu",
+          "etiket": "Cumhuriyet",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "cumhuriyet.com.tr sitesindeki yazar sayfası; 25 yazı",
+            "ornekler": [
+              {
+                "baslik": "Rejimin ‘gerçeği’ olarak fon krizi “Fon krizi”, ona paralel ortaya saçılan yolsuzluk, hırsızlık olaylarına…",
+                "url": "https://www.cumhuriyet.com.tr/yazarlar/ergin-yildizoglu/rejimin-gercegi-olarak-fon-krizi-2565582",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Haritasız ve kaptansız... Kapitalist uygarlık, 2027 yılına girerken haritası çıkarılmamış denizlerde kaptansız bir…",
+                "url": "https://www.cumhuriyet.com.tr/yazarlar/ergin-yildizoglu/haritasiz-ve-kaptansiz-2564667",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Çok kritik bir yıl: 2027 2027 yılı tarihte çok kritik bir yıl olmaya aday. ABD ile Çin arasındaki hegemonya mücadelesi…",
+                "url": "https://www.cumhuriyet.com.tr/yazarlar/ergin-yildizoglu/cok-kritik-bir-yil-2027-2563570",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 25
+          },
+          "kimlik": "site|cumhuriyet.com.tr"
+        },
+        {
+          "tur": "sayfa",
+          "url": "https://sendika.org/yazar/ergin-yildizoglu",
+          "etiket": "Sendika.Org",
+          "dogrula": true,
+          "otomatik": true,
+          "kanit": {
+            "gerekce": "sendika.org sitesindeki yazar sayfası; 13 yazı",
+            "ornekler": [
+              {
+                "baslik": "7 İklim 4 Kıta",
+                "url": "https://sendika.org/category/7-iklim-4-kita",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "Macaristan’da rejim içi devir teslim",
+                "url": "https://sendika.org/2026/04/macaristanda-rejim-ici-devir-teslim-746187",
+                "tarih": null,
+                "kanal": null
+              },
+              {
+                "baslik": "“Kızıl Goncalar” ve kültür savaşları",
+                "url": "https://sendika.org/2025/01/kizil-goncalar-ve-kultur-savaslari-717946",
+                "tarih": null,
+                "kanal": null
+              }
+            ],
+            "sayi": 13
+          },
+          "kimlik": "site|sendika.org"
+        }
+      ],
+      "aciklama": "Cumhuriyet, Sendika.Org"
     }
   },
   "reddedilen": {
