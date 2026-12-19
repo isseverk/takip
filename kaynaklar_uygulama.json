@@ -817,9 +817,9 @@
       "aciklama": "Gazete Oksijen (onaylandı)"
     },
     "alaattin aktaş": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T01:11:55+00:00",
-      "aciklama": "Diken · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); yenicaggazetesi.com (adı geçiyor ama orada yazmıyor)"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:33:06.535Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "nurcan baysal": {
       "durum": "onay_bekliyor",
@@ -903,44 +903,6 @@
     }
   },
   "oneriler": {
-    "alaattin aktaş": {
-      "zaman": "2026-12-19T01:11:55+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://www.diken.com.tr/yazarlar/alaattin-aktas",
-          "etiket": "Diken",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "diken.com.tr sitesindeki yazar sayfası; 25 yazı",
-            "ornekler": [
-              {
-                "baslik": "İlk anayasamız Kanun-ı Esasi'nin 150'nci yılında, bize hâlâ 'enstitüsyon' lazım…",
-                "url": "https://www.diken.com.tr/ilk-anayasamiz-kanun-i-esasinin-150nci-yilinda-bize-hala-enstitusyon-lazim/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Hrant Dink cinayeti ve medya: Hedef göstermeden hesap sormaya",
-                "url": "https://www.diken.com.tr/hrant-dink-cinayeti-ve-medya-hedef-gostermeden-hesap-sormaya/",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "İnsan bunu nasıl yapar?",
-                "url": "https://www.diken.com.tr/insan-bunu-nasil-yapar/",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 25
-          },
-          "kimlik": "site|diken.com.tr"
-        }
-      ],
-      "aciklama": "Diken · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); yenicaggazetesi.com (adı geçiyor ama orada yazmıyor)"
-    },
     "nurcan baysal": {
       "zaman": "2026-12-19T01:13:14+00:00",
       "kaynaklar": [
@@ -1264,6 +1226,9 @@
     ],
     "javier blas": [
       "youtube_ara|javier blas"
+    ],
+    "alaattin aktaş": [
+      "site|diken.com.tr"
     ]
   },
   "ad_esleme": {
