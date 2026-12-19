@@ -590,9 +590,9 @@
       "aciklama": "Adı haberlerde geçiyor (indyturk.com, haberglobal.com) ama köşe sayfası bulunamadı; adresi elle ekle"
     },
     "anne applebaum": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-18T23:53:33+00:00",
-      "aciklama": "YouTube, YouTube'da adı geçen"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T07:45:34.396Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "timothy snyder": {
       "durum": "onay_bekliyor",
@@ -726,75 +726,6 @@
     }
   },
   "oneriler": {
-    "anne applebaum": {
-      "zaman": "2026-12-18T23:53:33+00:00",
-      "kaynaklar": [
-        {
-          "tur": "youtube",
-          "kanal": "https://www.youtube.com/channel/UCo87BX_Sst8xqLOSqj6DQgQ",
-          "kanal_id": "UCo87BX_Sst8xqLOSqj6DQgQ",
-          "etiket": "YouTube",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "adı birebir tutan YouTube kanalı; 3 video, en yenisi bugün — kanalın gerçekten o kişiye ait olduğunu örneklerden kontrol et",
-            "ornekler": [
-              {
-                "baslik": "Chrystia Freeland and Anne Applebaum",
-                "url": "https://www.youtube.com/watch?v=fGtpRkgLadU",
-                "tarih": "2026-12-18T09:55:44+00:00",
-                "kanal": null
-              },
-              {
-                "baslik": "Anne Applebaum: Democracy’s Year in Review",
-                "url": "https://www.youtube.com/watch?v=1HnGsB3lkvY",
-                "tarih": "2026-12-02T10:19:48+00:00",
-                "kanal": null
-              },
-              {
-                "baslik": "unknown",
-                "url": "https://www.youtube.com/watch?v=diKS6pwtR58",
-                "tarih": "2026-08-01T05:26:09+00:00",
-                "kanal": null
-              }
-            ],
-            "sayi": 3
-          },
-          "kimlik": "youtube|uco87bx_sst8xqlosqj6dqgq"
-        },
-        {
-          "tur": "youtube_ara",
-          "arama": "anne applebaum",
-          "etiket": "YouTube'da adı geçen",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "başlığında adı geçen son bir haftanın videoları (farklı kanallardan); 10 video",
-            "ornekler": [
-              {
-                "baslik": "Does Trump Want Russia to Win the War? | Anne Applebaum",
-                "url": "https://www.youtube.com/watch?v=U7YEau4QqQU",
-                "tarih": "2026-12-15T23:53:33+00:00",
-                "kanal": "The Paikin Podcast"
-              },
-              {
-                "baslik": "Anne Applebaum: The U.S. now leads the global far right",
-                "url": "https://www.youtube.com/watch?v=JtZsWk9jGEA",
-                "tarih": "2026-12-15T23:53:33+00:00",
-                "kanal": "Long Reads, Explained"
-              },
-              {
-                "baslik": "Ljudbok: Demokratins skymning - Anne Applebaum Ljudbok - Demokratins skymning Ljudbok",
-                "url": "https://www.youtube.com/watch?v=NZhLq23-nBQ",
-                "tarih": "2026-12-14T23:53:33+00:00",
-                "kanal": "Audiobrary"
-              }
-            ],
-            "sayi": 10
-          },
-          "kimlik": "youtube_ara|anne applebaum"
-        }
-      ],
-      "aciklama": "YouTube, YouTube'da adı geçen"
-    },
     "timothy snyder": {
       "zaman": "2026-12-18T23:53:54+00:00",
       "kaynaklar": [
@@ -1876,6 +1807,10 @@
     "önder algedik": [
       "site|dokuz8haber.net",
       "site|sendika.org"
+    ],
+    "anne applebaum": [
+      "youtube|uco87bx_sst8xqlosqj6dqgq",
+      "youtube_ara|anne applebaum"
     ]
   },
   "ad_esleme": {
