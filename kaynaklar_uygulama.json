@@ -888,9 +888,9 @@
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "özgür gürbüz": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T07:32:24+00:00",
-      "aciklama": "YouTube · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce; birgun.net sayfası var ama son yazısı 9848 gün önce"
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:33:51.242Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
     "irfan donat": {
       "durum": "onay_bekliyor",
@@ -976,44 +976,6 @@
         }
       ],
       "aciklama": "Serbestiyet"
-    },
-    "özgür gürbüz": {
-      "zaman": "2026-12-19T07:32:24+00:00",
-      "kaynaklar": [
-        {
-          "tur": "youtube",
-          "kanal": "https://www.youtube.com/channel/UC7qY2wrMkQdc5WNfAyd-43A",
-          "kanal_id": "UC7qY2wrMkQdc5WNfAyd-43A",
-          "etiket": "YouTube",
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "adı birebir tutan YouTube kanalı; 10 video, en yenisi 47 gün önce — kanalın gerçekten o kişiye ait olduğunu örneklerden kontrol et",
-            "ornekler": [
-              {
-                "baslik": "ıssız Özgür GÜRBÜZ",
-                "url": "https://www.youtube.com/watch?v=9pRC9yFqGN8",
-                "tarih": "2026-11-01T09:11:47+00:00",
-                "kanal": null
-              },
-              {
-                "baslik": "🎸 bi gün anlarız — özgür gürbüz",
-                "url": "https://www.youtube.com/watch?v=9oErw1milT8",
-                "tarih": "2026-08-08T19:27:41+00:00",
-                "kanal": null
-              },
-              {
-                "baslik": "KIYAMET ( by Ekran f.t Özgür GÜRBÜZ)",
-                "url": "https://www.youtube.com/watch?v=GVNELXSkqi4",
-                "tarih": "2026-07-18T10:04:00+00:00",
-                "kanal": null
-              }
-            ],
-            "sayi": 10
-          },
-          "kimlik": "youtube|uc7qy2wrmkqdc5wnfayd-43a"
-        }
-      ],
-      "aciklama": "YouTube · Önerilmeyenler: bianet.org sayfası var ama son yazısı 246 gün önce; birgun.net sayfası var ama son yazısı 9848 gün önce"
     },
     "irfan donat": {
       "zaman": "2026-12-19T07:32:56+00:00",
@@ -1240,6 +1202,9 @@
     ],
     "alaattin aktaş": [
       "site|diken.com.tr"
+    ],
+    "özgür gürbüz": [
+      "youtube|uc7qy2wrmkqdc5wnfayd-43a"
     ]
   },
   "ad_esleme": {
