@@ -386,6 +386,18 @@
           "etiket": "birgun.net"
         }
       ]
+    },
+    {
+      "ad": "murat batı",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/murat-bati",
+          "etiket": "T24",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -743,9 +755,9 @@
       "aciklama": "T24 · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); gaziantepinhabercisi.com (adı geçiyor ama orada yazmıyor)"
     },
     "murat batı": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-19T06:54:49+00:00",
-      "aciklama": "T24"
+      "durum": "bulundu",
+      "zaman": "2026-12-19T08:00:59.276Z",
+      "aciklama": "T24 (onaylandı)"
     },
     "hayri kozanoğlu": {
       "durum": "bulunamadi",
@@ -1382,44 +1394,6 @@
         }
       ],
       "aciklama": "T24 · Önerilmeyenler: ekonomim.com (adı geçiyor ama orada yazmıyor); gaziantepinhabercisi.com (adı geçiyor ama orada yazmıyor)"
-    },
-    "murat batı": {
-      "zaman": "2026-12-19T06:54:49+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://t24.com.tr/yazarlar/murat-bati",
-          "etiket": "T24",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "t24.com.tr sitesindeki yazar sayfası; 10 yazı",
-            "ornekler": [
-              {
-                "baslik": "Türkiye için de önemli tespitler var: OECD’nin yeni vergi reformu raporu",
-                "url": "https://t24.com.tr/yazarlar/murat-bati/turkiye-icin-de-onemli-tespitler-var-oecdnin-yeni-vergi-reformu-raporu,60362",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Bütçe verileri açıklandı: Vergi yükü yine KDV, ÖTV ve stopajın sırtında",
-                "url": "https://t24.com.tr/yazarlar/murat-bati/butce-verileri-aciklandi-vergi-yuku-yine-kdv-otv-ve-stopajin-sirtinda,60352",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Dolaylı vergilerde OECD ve AB ülkelerinin hâlâ çok önündeyiz…",
-                "url": "https://t24.com.tr/yazarlar/murat-bati/dolayli-vergilerde-oecd-ve-ab-ulkelerinin-hl-cok-onundeyiz,60347",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 10
-          },
-          "kimlik": "site|t24.com.tr"
-        }
-      ],
-      "aciklama": "T24"
     },
     "ergin yıldızoğlu": {
       "zaman": "2026-12-19T06:55:17+00:00",
