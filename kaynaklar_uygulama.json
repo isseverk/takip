@@ -330,6 +330,17 @@
           "etiket": "t24.com.tr"
         }
       ]
+    },
+    {
+      "ad": "uğur gürses",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://gazeteoksijen.com/yazarlar/ugur-gurses",
+          "dogrula": true,
+          "etiket": "gazeteoksijen.com"
+        }
+      ]
     }
   ],
   "kapali": [
