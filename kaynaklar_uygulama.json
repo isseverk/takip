@@ -221,7 +221,7 @@
       ]
     },
     {
-      "ad": "alaattin aktaş",
+      "ad": "ALAATTİN AKTAŞ",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -647,11 +647,6 @@
       "zaman": "2026-12-19T07:36:11.104Z",
       "aciklama": "Gazete Oksijen (onaylandı)"
     },
-    "alaattin aktaş": {
-      "durum": "bulunamadi",
-      "zaman": "2026-12-19T15:33:06.535Z",
-      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
-    },
     "nurcan baysal": {
       "durum": "bulundu",
       "zaman": "2026-12-19T15:40:17.961Z",
@@ -716,6 +711,11 @@
       "durum": "bulundu",
       "zaman": "2026-12-19T23:13:38.583Z",
       "aciklama": "Cumhuriyet (onaylandı)"
+    },
+    "ALAATTİN AKTAŞ": {
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T15:33:06.535Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     }
   },
   "oneriler": {},
@@ -879,9 +879,6 @@
     "javier blas": [
       "youtube_ara|javier blas"
     ],
-    "alaattin aktaş": [
-      "site|diken.com.tr"
-    ],
     "irfan donat": [
       "site|gazeteoksijen.com"
     ],
@@ -890,6 +887,9 @@
     ],
     "ÖZGÜR GÜRBÜZ": [
       "youtube|uc7qy2wrmkqdc5wnfayd-43a"
+    ],
+    "ALAATTİN AKTAŞ": [
+      "site|diken.com.tr"
     ]
   },
   "ad_esleme": {
@@ -931,13 +931,6 @@
     "TİMUR SOYKAN",
     "NEVŞİN MENGÜ",
     "ÖZGÜR GÜRBÜZ",
-    "alaattin aktaş"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "alaattin aktaş",
-      "yeni": "ALAATTİN AKTAŞ",
-      "zaman": "2026-12-19T23:12:35.629Z"
-    }
+    "ALAATTİN AKTAŞ"
   ]
 }
