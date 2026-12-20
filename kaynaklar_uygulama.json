@@ -152,7 +152,7 @@
       ]
     },
     {
-      "ad": "ibrahim kiras",
+      "ad": "İBRAHİM KİRAS",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -583,11 +583,6 @@
       "zaman": "2026-12-18T23:39:10.078Z",
       "aciklama": "KARAR (onaylandı)"
     },
-    "ibrahim kiras": {
-      "durum": "bulundu",
-      "zaman": "2026-12-18T23:38:46.903Z",
-      "aciklama": "KARAR (onaylandı)"
-    },
     "mustafa karaalioğlu": {
       "durum": "bulundu",
       "zaman": "2026-12-18T23:37:26.331Z",
@@ -717,6 +712,11 @@
       "durum": "bulundu",
       "zaman": "2026-12-20T07:49:32.730Z",
       "aciklama": "T24 (onaylandı)"
+    },
+    "İBRAHİM KİRAS": {
+      "durum": "bulundu",
+      "zaman": "2026-12-18T23:38:46.903Z",
+      "aciklama": "KARAR (onaylandı)"
     }
   },
   "oneriler": {},
@@ -805,9 +805,6 @@
     "mustafa karaalioğlu": [
       "site|diken.com.tr"
     ],
-    "ibrahim kiras": [
-      "site|diken.com.tr"
-    ],
     "yıldıray oğur": [
       "site|serbestiyet.com"
     ],
@@ -894,6 +891,9 @@
     ],
     "Evren balta": [
       "site|karar.com"
+    ],
+    "İBRAHİM KİRAS": [
+      "site|diken.com.tr"
     ]
   },
   "ad_esleme": {
@@ -937,13 +937,6 @@
     "ÖZGÜR GÜRBÜZ",
     "ALAATTİN AKTAŞ",
     "ELİF ÇAKIR",
-    "ibrahim kiras"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "ibrahim kiras",
-      "yeni": "İBRAHİM KİRAS",
-      "zaman": "2026-12-20T11:14:35.489Z"
-    }
+    "İBRAHİM KİRAS"
   ]
 }
