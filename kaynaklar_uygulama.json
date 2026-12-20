@@ -933,5 +933,12 @@
     "ÖZGÜR GÜRBÜZ",
     "ALAATTİN AKTAŞ",
     "elif çakır"
+  ],
+  "ad_degisiklikleri": [
+    {
+      "eski": "elif çakır",
+      "yeni": "ELİF ÇAKIR",
+      "zaman": "2026-12-20T01:46:41.567Z"
+    }
   ]
 }
