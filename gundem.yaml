@@ -7,13 +7,14 @@
 #  Kaynak eklemek için bir satır kopyalayıp değiştir:
 #    ad    : yayının adı (aynı yayının birkaç akışı varsa aynı adı yaz, bir kez sayılır)
 #    url   : RSS adresi
-#    konu  : gundem / dunya / ekonomi / yapayzeka / kultur / bilimtek / spor  (adresten anlaşılamazsa bu kullanılır)
-#            yapayzeka yalnızca tümüyle yapay zekâ haberi veren akışlar içindir; öteki akışlardaki
+#    konu  : gundem / dunya / ekonomi / yapayzeka / spor  (adresten anlaşılamazsa bu kullanılır)
+#    suz   : true → akıştan yalnızca yapay zekâ haberleri alınır (genel teknoloji yayınları için)
+#            konu: yapayzeka tek başına, tümüyle yapay zekâ haberi veren akışlar içindir; öteki akışlardaki
 #            yapay zekâ haberleri başlığından tanınır ve kendiliğinden bu konuya girer.
 #    grup  : aynı sahibin yayınları (ikinci ve sonrası daha az sayılır)
 #    dil   : en → İngilizce akış; yalnızca yapay zekâ konusunda kullanılır
 #    tur: arama + ara : RSS yerine Google Haberler'de arama yapar. Aranan yer adı başlıkta geçmelidir.
-#            Şimdilik yalnızca konu: trakya ile kullanılır.
+#            Yalnızca konu: tekirdag ile kullanılır.
 #    yedek : site programı engellerse başlıklar Google Haberler'den alınır (yalnızca alan adını yaz)
 #  Geçici kapatmak için satıra  aktif: false  ekle.
 # ─────────────────────────────────────────────────────────────
@@ -32,10 +33,11 @@ ayarlar:
     dunya: 5
     ekonomi: 8
     yapayzeka: 2          # bu konuyu az yayın izler, eşik bu yüzden düşük
-    kultur: 3             # Kültür ve eğlence (ünlülerin özel hayatı alınmaz)
-    bilimtek: 3
     spor: 7
-    trakya: 2             # Tekirdağ ve Trakya (yerel yayınlar dahil)
+    tekirdag: 2           # yerel yayınlar dahil
+  # Spor: yalnızca başlığında bu adlardan biri geçen haberler alınır. Başkan ya da teknik direktör
+  # değişirse adını burada değiştir. Bütün spor haberleri için listeyi boş bırak: []
+  spor_yalniz: [Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor, Okan Buruk, Serdal Adalı]
 
 kaynaklar:
   # ── Türkiye, genel
@@ -92,20 +94,14 @@ kaynaklar:
   - {ad: Wired, dil: en, konu: yapayzeka, url: "https://www.wired.com/feed/tag/ai/latest/rss"}
   - {ad: The Guardian, dil: en, konu: yapayzeka, url: "https://www.theguardian.com/technology/artificialintelligenceai/rss"}
 
-  # ── Kültür ve eğlence (dizi, film, müzik, tiyatro, sergi, kitap)
-  - {ad: Anadolu Ajansı, grup: kamu, konu: kultur, url: "https://www.aa.com.tr/tr/rss/default?cat=kultur"}
-  - {ad: TRT Haber, grup: kamu, konu: kultur, url: "https://www.trthaber.com/kultur_sanat_articles.rss"}
-  - {ad: CNN Türk, grup: demiroren, konu: kultur, url: "https://www.cnnturk.com/feed/rss/kultur-sanat/news"}
-  - {ad: Sözcü, konu: kultur, url: "https://www.sozcu.com.tr/feeds-rss-category-kultur-sanat"}
-
-  # ── Bilim ve teknoloji (yapay zekâ haberleri buradan da gelir)
-  - {ad: DonanımHaber, konu: bilimtek, url: "https://www.donanimhaber.com/rss/tum/"}
-  - {ad: Webrazzi, konu: bilimtek, url: "https://webrazzi.com/feed"}
-  - {ad: Teknoblog, konu: bilimtek, url: "https://www.teknoblog.com/feed/"}
-  - {ad: NTV, konu: bilimtek, url: "https://www.ntv.com.tr/teknoloji.rss"}
-  - {ad: Anadolu Ajansı, grup: kamu, konu: bilimtek, url: "https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji"}
-  - {ad: Webtekno, konu: bilimtek, url: "https://www.webtekno.com/rss.xml"}
-  - {ad: ShiftDelete, konu: bilimtek, url: "https://shiftdelete.net/feed"}
+  # ── Teknoloji yayınları (yalnızca yapay zekâ haberleri alınır)
+  - {ad: DonanımHaber, konu: yapayzeka, suz: true, url: "https://www.donanimhaber.com/rss/tum/"}
+  - {ad: Webrazzi, konu: yapayzeka, suz: true, url: "https://webrazzi.com/feed"}
+  - {ad: Teknoblog, konu: yapayzeka, suz: true, url: "https://www.teknoblog.com/feed/"}
+  - {ad: NTV, konu: yapayzeka, suz: true, url: "https://www.ntv.com.tr/teknoloji.rss"}
+  - {ad: Anadolu Ajansı, grup: kamu, konu: yapayzeka, suz: true, url: "https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji"}
+  - {ad: Webtekno, konu: yapayzeka, suz: true, url: "https://www.webtekno.com/rss.xml"}
+  - {ad: ShiftDelete, konu: yapayzeka, suz: true, url: "https://shiftdelete.net/feed"}
 
   # ── Spor
   - {ad: NTV Spor, konu: spor, url: "https://www.ntvspor.net/rss/anasayfa"}
@@ -113,6 +109,5 @@ kaynaklar:
   - {ad: CNN Türk, grup: demiroren, konu: spor, url: "https://www.cnnturk.com/feed/rss/spor/news"}
   - {ad: Sabah, konu: spor, url: "https://www.sabah.com.tr/rss/spor.xml"}
 
-  # ── Tekirdağ ve Trakya (deneme) — bu iki satırın başına # koyarsan konu kalkar
-  - {ad: "Google Haberler: Tekirdağ", tur: arama, konu: trakya, ara: "Tekirdağ OR Çorlu OR Çerkezköy OR Süleymanpaşa OR Malkara OR Şarköy"}
-  - {ad: "Google Haberler: Edirne ve Kırklareli", tur: arama, konu: trakya, ara: "Edirne OR Keşan OR Kırklareli OR Lüleburgaz OR Babaeski OR Trakya"}
+  # ── Tekirdağ (Google Haberler araması) — satırın başına # koyarsan konu kalkar
+  - {ad: "Google Haberler: Tekirdağ", tur: arama, konu: tekirdag, ara: "Tekirdağ OR Çorlu OR Çerkezköy OR Süleymanpaşa OR Kapaklı OR Ergene OR Malkara OR Hayrabolu OR Muratlı OR Şarköy OR Marmaraereğlisi"}

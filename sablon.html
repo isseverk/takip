@@ -240,12 +240,12 @@ dialog.levha h2{font:600 20px var(--serif);margin:2px 0 4px}
 .g-liste b{display:block;font-size:12.5px;color:var(--soluk);font-weight:600}
 .tur.k-dunya{background:#e3ecf8;color:#24569c}.tur.k-ekonomi{background:#e3f4d8;color:#3c6b1d}
 .tur.k-yapayzeka{background:#d9f3ee;color:#0d6b5c}.tur.k-gelisme{background:#fdeccb;color:#8a5200}
-.tur.k-kultur{background:#fbe1ee;color:#9c2763}.tur.k-trakya{background:#f3ead2;color:#6f5410}
-.tur.k-bilimtek{background:#efe4fb;color:#6b3fa0}.tur.k-spor{background:#dff0fb;color:#0b6aa8}
+.tur.k-tekirdag{background:#f3ead2;color:#6f5410}
+.tur.k-spor{background:#dff0fb;color:#0b6aa8}
 @media (prefers-color-scheme: dark){.tur.k-dunya{background:#1f2a3b;color:#93b8ee}.tur.k-ekonomi{background:#253322;color:#9fd27a}
   .tur.k-yapayzeka{background:#123a34;color:#7fdcc8}.tur.k-gelisme{background:#3d2c0d;color:#f0bd68}
-  .tur.k-kultur{background:#3d1a2c;color:#f29ac4}.tur.k-trakya{background:#362c12;color:#e2c477}
-  .tur.k-bilimtek{background:#2c2240;color:#c9a8f2}.tur.k-spor{background:#18303f;color:#86c8f0}}
+  .tur.k-tekirdag{background:#362c12;color:#e2c477}
+  .tur.k-spor{background:#18303f;color:#86c8f0}}
 details.g-eski{border-top:1px solid var(--cizgi)}
 details.g-eski summary{cursor:pointer;padding:11px 14px;font-size:14.5px;display:flex;gap:8px}
 details.g-eski summary span{color:var(--soluk);margin-left:auto;font-size:13px}
@@ -986,8 +986,8 @@ footer a{color:var(--soluk)}
   }
 
   // ───────── GÜNDEM: haber yayınlarından en önemli olaylar (gundem.py hazırlar; günde iki özet)
-  const G_KONU = [["hepsi","Tümü"], ["gundem","Türkiye"], ["trakya","Tekirdağ ve Trakya"], ["dunya","Dünya"], ["ekonomi","Ekonomi"], ["yapayzeka","Yapay zekâ"], ["kultur","Kültür ve eğlence"], ["bilimtek","Bilim-teknoloji"], ["spor","Spor"]];
-  const G_AD = {gundem:"Türkiye", trakya:"Tekirdağ ve Trakya", dunya:"Dünya", ekonomi:"Ekonomi", yapayzeka:"Yapay zekâ", kultur:"Kültür ve eğlence", bilimtek:"Bilim-teknoloji", spor:"Spor"};
+  const G_KONU = [["hepsi","Tümü"], ["gundem","Türkiye"], ["tekirdag","Tekirdağ"], ["dunya","Dünya"], ["ekonomi","Ekonomi"], ["yapayzeka","Yapay zekâ"], ["spor","Spor"]];
+  const G_AD = {gundem:"Türkiye", tekirdag:"Tekirdağ", dunya:"Dünya", ekonomi:"Ekonomi", yapayzeka:"Yapay zekâ", spor:"Spor"};
   const G_ILK = 3;            // "Tümü" görünümünde her konudan önce kaç haber açık dursun (gerisi "… haber daha")
   const gTur = o => o.konu;
   const gOkunan = () => new Set(depo.al("gundem_okunan", []));
@@ -1034,10 +1034,8 @@ footer a{color:var(--soluk)}
   // bir özeti ya da biriken haberleri konulara ayırarak karta yazar
   function gDok(kart, l, sec, okunan){
     if (sec !== "hepsi"){ l.forEach(o => kart.append(gOge(o, okunan, sec === "hafta"))); return; }
-    const one = l.filter(o => o.one), kalan = l.filter(o => !o.one);
-    if (one.length){ kart.append(el("h3",{class:"g-bolum", text:"Öne çıkanlar"})); one.forEach(o => kart.append(gOge(o, okunan, true))); }
     for (const [k, ad] of G_KONU){
-      const b = kalan.filter(o => gTur(o) === k); if (!b.length) continue;
+      const b = l.filter(o => gTur(o) === k); if (!b.length) continue;
       kart.append(el("h3",{class:"g-bolum"}, ad, el("span",{text:String(b.length)})));
       b.slice(0, G_ILK).forEach(o => kart.append(gOge(o, okunan, false)));
       const g = b.slice(G_ILK);
