@@ -379,6 +379,18 @@
           "otomatik": true
         }
       ]
+    },
+    {
+      "ad": "Evren balta",
+      "kaynaklar": [
+        {
+          "tur": "sayfa",
+          "url": "https://t24.com.tr/yazarlar/evren-balta",
+          "etiket": "T24",
+          "dogrula": true,
+          "otomatik": true
+        }
+      ]
     }
   ],
   "kapali": [
@@ -718,83 +730,12 @@
       "aciklama": "KARAR (onaylandı)"
     },
     "Evren balta": {
-      "durum": "onay_bekliyor",
-      "zaman": "2026-12-20T02:04:38+00:00",
-      "aciklama": "T24, KARAR"
+      "durum": "bulundu",
+      "zaman": "2026-12-20T07:49:32.730Z",
+      "aciklama": "T24 (onaylandı)"
     }
   },
-  "oneriler": {
-    "Evren balta": {
-      "zaman": "2026-12-20T02:04:38+00:00",
-      "kaynaklar": [
-        {
-          "tur": "sayfa",
-          "url": "https://t24.com.tr/yazarlar/evren-balta",
-          "etiket": "T24",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "t24.com.tr sitesindeki yazar sayfası; 10 yazı",
-            "ornekler": [
-              {
-                "baslik": "Amerika ara seçime giderken",
-                "url": "https://t24.com.tr/yazarlar/evren-balta/amerika-ara-secime-giderken,59741",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Avrupa’nın bekleme odası",
-                "url": "https://t24.com.tr/yazarlar/evren-balta/avrupanin-bekleme-odasi-sira-bize-ne-zaman-gelecek,59537",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Türkiye ve İsrail neden karşı karşıya geliyor?",
-                "url": "https://t24.com.tr/yazarlar/evren-balta/turkiye-ve-israil-neden-karsi-karsiya-geliyor,58700",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 10
-          },
-          "kimlik": "site|t24.com.tr"
-        },
-        {
-          "tur": "sayfa",
-          "url": "https://www.karar.com/yazarlar/evren-balta",
-          "etiket": "KARAR",
-          "dogrula": true,
-          "otomatik": true,
-          "kanit": {
-            "gerekce": "karar.com sitesindeki yazar sayfası; 11 yazı",
-            "ornekler": [
-              {
-                "baslik": "1970'lerin yol tasarımı günümüzde kaldırım kaosunu büyütüyor",
-                "url": "https://www.karar.com/guncel-haberler/kaldirim-isgali-nedir-kaldirim-ihlali-nasil-onlenir-kaldirima-scooter-2091408",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Türkiye asgari ücrette Bulgaristan'ın altına geriledi",
-                "url": "https://www.karar.com/guncel-haberler/dunyada-asgari-ucret-ne-kadar-turkiyede-asgari-ucret-kac-euro-turkiye-2091407",
-                "tarih": null,
-                "kanal": null
-              },
-              {
-                "baslik": "Çanakkale Köprüsü'nü İstanbul'a bağlayan dev proje şekilleniyor: Sadece 2 saat sürecek",
-                "url": "https://www.karar.com/guncel-haberler/kinali-malkara-otoyolu-ne-zaman-acilacak-istanbul-canakkale-otoyolla-2091403",
-                "tarih": null,
-                "kanal": null
-              }
-            ],
-            "sayi": 11
-          },
-          "kimlik": "site|karar.com"
-        }
-      ],
-      "aciklama": "T24, KARAR"
-    }
-  },
+  "oneriler": {},
   "reddedilen": {
     "BARIŞ PEHLİVAN": [
       "site|sondakika.com"
@@ -966,6 +907,9 @@
     ],
     "ELİF ÇAKIR": [
       "site|diken.com.tr"
+    ],
+    "Evren balta": [
+      "site|karar.com"
     ]
   },
   "ad_esleme": {
