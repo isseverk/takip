@@ -395,7 +395,12 @@
     "BARIŞ TERKOĞLU",
     "UĞUR GÜRSES"
   ],
-  "aranacaklar": [],
+  "aranacaklar": [
+    {
+      "ad": "Evren balta",
+      "zaman": "2026-12-20T02:03:22.763Z"
+    }
+  ],
   "kesif": {
     "mustafa demirtaş": {
       "durum": "bulundu",
