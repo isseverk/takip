@@ -938,5 +938,12 @@
     "ALAATTİN AKTAŞ",
     "ELİF ÇAKIR",
     "ibrahim kiras"
+  ],
+  "ad_degisiklikleri": [
+    {
+      "eski": "ibrahim kiras",
+      "yeni": "İBRAHİM KİRAS",
+      "zaman": "2026-12-20T11:14:35.489Z"
+    }
   ]
 }
