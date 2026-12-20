@@ -17,7 +17,6 @@ import html
 import math
 import re
 import time
-import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -30,7 +29,6 @@ from bs4 import BeautifulSoup
 
 TR_SAAT = timezone(timedelta(hours=3))
 KONULAR = ("gundem", "dunya", "ekonomi", "yapayzeka", "kultur", "bilimtek", "spor")
-EN_KENDI = ("yapayzeka", "kultur")     # İngilizce haberleri "Dünya basını" yerine kendi konusunda görünen konular
 
 # Birleştirme eşikleri (gerçek başlıklarla ayarlandı)
 ESIK_KATIL = 0.27          # başlık, olayın ortalamasına bu kadar benziyorsa katılır (olay büyüdükçe artar)
@@ -49,7 +47,7 @@ ESIK_AYNI = 0.34           # özete girmiş bir habere bu kadar benzeyen olay "a
 ESIK_YENI = 0.50           # gösterilen habere bundan çok benzeyen başlık "yeni gelişme" sayılmaz
 ESIK_DIL = 0.30            # İngilizce olay, Türkçe olaya bu kadar benziyorsa aynı olaydır
 # Özete girmek için en az kaç AYRI yayın? Az yayının izlediği konularda sınır daha düşüktür.
-ESIK_KONU = {"gundem": 6, "dunya": 5, "ekonomi": 6, "yapayzeka": 2, "kultur": 3, "bilimtek": 3, "spor": 7, "en": 4}
+ESIK_KONU = {"gundem": 6, "dunya": 5, "ekonomi": 6, "yapayzeka": 2, "kultur": 3, "bilimtek": 3, "spor": 7}
 
 
 # ───────────────────────── metin ─────────────────────────
@@ -147,7 +145,7 @@ _DOLGU = re.compile(
     r"sans topu|on numara|milli piyango|cekilis sonuc\w*|bulmaca|nobetci eczane|tarif\w*|indirim kod\w*|aktuel urun\w*|katalog\w*|"
     r"son bolum\w*|yeni bolum\w*|fragman\w*|kim milyoner|kac yasinda|nereli|kimdir|kimlerdir|ne demek|nasil yapilir|"
     r"cizgilik|karikatur\w*|bu hafta ne oldu|while you were sleeping|stories we loved|what we know|"
-    r"(?:altin|doviz|dolar|euro|bitcoin|akaryakit|benzin|motorin) fiyatlari \d|deprem mi oldu|son depremler|sinav sonuc\w*|konuk edecek|konuk ediyor|mac(?:i|inin)? ne zaman|puan durumu|altin yorumu|"
+    r"(?:altin|doviz|dolar|euro|bitcoin|akaryakit|benzin|motorin) fiyatlari \d|bolum izle|full hd|eleme aday\w*|dokunulmazlik oyun\w*|odul oyunu\w*|deprem mi oldu|son depremler|sinav sonuc\w*|konuk edecek|konuk ediyor|mac(?:i|inin)? ne zaman|puan durumu|altin yorumu|"
     r"hava durumu|bugun hava|(?:altin|doviz|akaryakit|benzin) fiyatlari (?:bugun|ne kadar|kac|canli|guncel)|(?:gram|ceyrek) altin (?:bugun|ne kadar|kac)|dolar (?:ne kadar|kac)|euro (?:ne kadar|kac)|"
     r"is ilanlari|personel alim\w*|gazete mansetleri|gunun mansetleri|tarihte bugun|gunun sozu|resmi ilan\w*|"
     r"horoscope|wordle|crossword|quiz|recipe\w*|pictures of the (?:day|week)|in pictures|newsletter|podcast)\b")
@@ -276,8 +274,7 @@ def akis_oku(k: dict, al, simdi: datetime, yedek: bool = False) -> list[dict]:
 
 def hepsini_oku(kaynaklar: list[dict], al, simdi: datetime) -> tuple[list[dict], list[dict]]:
     def bir(k):
-        d = {"ad": k["ad"], "url": k["url"], "konu": "en" if k.get("dil") == "en" and k.get("konu") not in EN_KENDI else k.get("konu") or "gundem",
-             "haber": 0, "hata": None}
+        d = {"ad": k["ad"], "url": k["url"], "konu": k.get("konu") or "gundem", "haber": 0, "hata": None}
         h = []
         try:
             h = akis_oku(k, al, simdi)
@@ -485,10 +482,40 @@ def yayin_sayisi(o: dict) -> int:
     return len({x["y"] for x in o["kaynaklar"]})
 
 
-def bolumu(o: dict) -> str:
-    """Uygulamada hangi başlık altında görünecek? (İngilizce basının ayrı bölümü var)"""
+def bolumu(o: dict) -> str | None:
+    """Uygulamada hangi başlık altında görünecek? None: gösterilmez.
+    İngilizce haberler yalnızca yapay zekâ konusunda görünür; ünlü haberleri hiç görünmez."""
     k = konusu(o)
-    return "en" if o["dil"] == "en" and k not in EN_KENDI else k
+    if o["dil"] == "en" and k != "yapayzeka" or k == "kultur" and unlu_haberi_mi(o):
+        return None
+    return k
+
+
+# Kültür haberi ile ünlü haberini ayırmak için: ortada bir eser ya da etkinlik var mı, yoksa kişinin özel hayatı mı?
+_ESER_YOL = re.compile(r"/(?:kultur\w*|sanat|kultur-\w+(?:-\w+)?|sinema|muzik|dizi(?:ler)?|televizyon|tiyatro|kitap|medya)(?:/|-haber|$)")
+_ESER = re.compile(
+    r"\b(?:dizi(?:si|sin|nin|de|den|ye|ler|yi)?\w*|film\w*|sinema\w*|belgesel\w*|oyunu\w*|muzikal\w*|tiyatro\w*|opera\w*|bale\w*|konser\w*|turne\w*|sahne\w*|"
+    r"album\w*|sarki(?:si|sini|lari|nin)\w*|beste\w*|sergi\w*|muze\w*|festival\w*|bienal\w*|kitap|kitab\w*|roman(?:i|in|lari)?|edebiyat\w*|siir\w*|"
+    r"sezon\w*|bolum\w*|final\w*|kadro\w*|veda(?:si|lar\w*| et\w*| edi\w*| birden)?|karakter\w*|senaryo\w*|basrol\w*|ekranlar\w*|yayin hayat\w*|gise\w*|vizyon\w*|reyting\w*|dinleyici\w*|"
+    r"oscar\w*|altin kure|emmy|grammy|eurovision\w*|netflix\w*|disney\w*|arkeoloj\w*|antik|hoyuk\w*|unesco)\b|"
+    # sanat dünyasından bir kayıp, ünlü haberi değil kültür haberidir
+    r"\b(?:sanatci|oyuncu|yonetmen|yazar|sarkici|ressam|besteci|sair|muzisyen)\w*\b.{0,50}\b(?:hayatini kaybetti|vefat|son yolculugu\w*)")
+_OZEL_HAYAT = re.compile(
+    r"\b(?:evlen\w*|evlilik\w*|evlili\w*|bosan\w*|nikah\w*|dugun\w*|nisan(?:lan|landi)\w*|sevgili\w*|ask(?:i|ini|lari)?|ask soru\w*|hamile\w*|bebe[kg]\w*|"
+    r"miras\w*|servet\w*|birikim\w*|ihanet\w*|aldat\w*|ayrildi(?:lar)?|bekarl\w*|estetik\w*|kilo\w*|bikini\w*|"
+    r"annesi\w*|babasi\w*|yegeni\w*|esi|kizi|oglu|aci gunu|villa\w*|tatil\w*|dekolte\w*|unlu cift\w*|magazin\w*)\b")
+
+
+def unlu_haberi_mi(o: dict) -> bool:
+    """Kültür konusuna giren olay gerçekte bir ünlünün özel hayatı mı? Yayın yayın bakılır."""
+    eser, ozel, yayin = set(), set(), {x["y"] for x in o["kaynaklar"]}
+    for x in o["kaynaklar"]:
+        b = sade(x["b"])
+        if _ESER.search(b) or _ESER_YOL.search(urlparse(x["u"]).path.lower()):
+            eser.add(x["y"])
+        if _OZEL_HAYAT.search(b):
+            ozel.add(x["y"])
+    return len(eser) * 3 < len(yayin) or len(ozel) >= max(1, len(eser))
 
 
 def agirlikli_sayi(o: dict, simdi: datetime | None = None, yari_omur: float = YARI_OMUR_SAAT) -> float:
@@ -508,7 +535,7 @@ def konusu(o: dict) -> str:
     if sum(1 for x in o["kaynaklar"] if x.get("yz")) * 2 > len(o["kaynaklar"]):
         return "yapayzeka"                   # başlıkların yarısından çoğu yapay zekâdan söz ediyor
     if o["dil"] == "en":
-        return "kultur" if o["oy"].get("kultur", 0) > sum(o["oy"].values()) / 2 else "dunya"
+        return "dunya"
     return max(o["oy"].items(), key=lambda kv: (kv[1], kv[0] != "gundem"))[0] if o["oy"] else "gundem"
 
 
@@ -756,6 +783,8 @@ def ozet_hazirla(olaylar: list[dict], simdi: datetime, ayar: dict, onceki: dict 
     aday = []
     for o in bagli:
         b = bolumu(o)
+        if not b:
+            continue
         en_az = int(esikler.get(b, 5))
         # bu aralıkta yeni haber gelmemişse önceki özette zaten değerlendirilmiştir
         if yayin_sayisi(o) < en_az or agirlikli_sayi(o) < en_az - 1.2 or (o.get("eklendi") or o["son"]) <= basla or o["son"] < _yaz(_oku(basla) - timedelta(hours=3)):
@@ -795,172 +824,12 @@ def ozet_hazirla(olaylar: list[dict], simdi: datetime, ayar: dict, onceki: dict 
     # en çok yayının verdiği 5 haber en üste; tek konu doldurmasın
     sayac = Counter()
     for x in secilen:
-        b = "en" if x["dil"] == "en" and x["konu"] not in EN_KENDI else x["konu"]
-        if sum(sayac.values()) < 5 and sayac[b] < (1 if b in ("spor", "en", "kultur") else 2) and x["tur"] == "yeni":
+        b = x["konu"]
+        if sum(sayac.values()) < 5 and sayac[b] < (1 if b in ("spor", "kultur") else 2) and x["tur"] == "yeni":
             sayac[b] += 1
             x["one"] = True
-    konusulan = konusulan_sec(g, hafiza, kayitli, secilen, basla, simdi, ayar)
     g["gosterilen"] = hafiza.kayit
-    return {"saat": _yaz(sinir), "t": _yaz(simdi), "bas": basla, "olaylar": secilen + konusulan, "elenen": elenen}
-
-
-# ───────────────────────── çok konuşulanlar ─────────────────────────
-# Haber sitelerinin pek yazmadığı ama insanların konuştuğu başlıklar: Google'da o gün en çok aranan
-# konular ve Ekşi Sözlük gündemi. Her kontrolde okunup biriktirilir, özette en öne çıkanları listelenir.
-
-KONUSULAN = {
-    "google": ("Google Trends", "https://trends.google.com/trending/rss?geo=TR"),
-    "eksi": ("Ekşi Sözlük gündemi", "https://eksisozluk.com/basliklar/gundem"),
-}
-# Her gün aranan ama sohbet konusu olmayan şeyler
-_ARAMA_DOLGU = re.compile(
-    r"\b(?:eczane\w*|hava|namaz|ezan|iftar|para|dolar\w*|euro|altin(?! (?:portakal|kure|koza|kelebek|top))\w*|borsa\w*|bitcoin|doviz|benzin|motorin|mazot|"
-    r"loto|sayisal|piyango|iddaa|bilyoner|nesine|canli|izle|mac(?:i|in|inin|lari|larin)?|puan durumu|fikstur|sonuc\w*|sorgula\w*|giris|e ?devlet|edevlet|"
-    r"mhrs|uyap|e ?okul|ales|yks|kpss|lgs|yds|msu|ziraat|garanti|akbank|yapi kredi|vakifbank|halkbank|is bankasi|carrefour\w*|"
-    r"a ?101|bim|sok market|migros|trendyol|hepsiburada|deprem|son depremler|kandilli|saat kac\w*|kac kac|hangi kanal\w*|"
-    r"burc\w*|takvim\w*|resmi tatil\w*|bayram\w*|kac gun|ne zaman|bolum|fragman\w*)\b")
-_KABA = re.compile(r"\b(?:sik(?:is|ti|mek|er|tir)\w*|amina|amcik\w*|got(?:u|un|ten|unu|veren\w*)?|orospu\w*|pic(?:ler|lik)?|yarra\w*|sex|seks|"
-                   r"porno\w*|memeler\w*|mastur\w*|azgin\w*|31 cek\w*)\b")
-
-
-def _sayi(s: str) -> int:
-    """'50K+', '2,000+', '1,2b' (bin), '340' → sayı"""
-    m = re.match(r"\s*([\d.,]+)\s*([kmb]?)", (s or "").lower())
-    if not m:
-        return 0
-    ham, carpan = m.group(1), {"k": 1000, "b": 1000, "m": 1_000_000}.get(m.group(2), 1)
-    return int(float(ham.replace(",", ".")) * carpan) if carpan > 1 else int(re.sub(r"\D", "", ham) or 0)
-
-
-def _google_oku(metin: str) -> list[dict]:
-    """Google Trends RSS: aranan konu, yaklaşık arama sayısı ve aramayı doğuran haber."""
-    kok = ET.fromstring(metin.encode("utf-8"))
-    ad = lambda e: e.tag.rsplit("}", 1)[-1]
-    sonuc = []
-    for oge in kok.iter("item"):
-        x, haberler = {}, []
-        for e in oge:
-            if ad(e) == "news_item":
-                h = {ad(c): (c.text or "").strip() for c in e}
-                if h.get("news_item_title") and h.get("news_item_url", "").startswith("http"):
-                    haberler.append({"b": basligi_temizle(h["news_item_title"]), "u": h["news_item_url"], "y": h.get("news_item_source") or ""})
-            else:
-                x[ad(e)] = (e.text or "").strip()
-        if x.get("title"):
-            sonuc.append({"b": x["title"], "n": _sayi(x.get("approx_traffic", "")), "h": haberler[0] if haberler else None})
-    return sonuc
-
-
-def _eksi_oku(metin: str) -> list[dict]:
-    """Ekşi Sözlük gündem sayfası: başlık ve o günkü entry sayısı."""
-    corba = BeautifulSoup(metin, "html.parser")
-    sonuc, gorulen = [], set()
-    for a in corba.select("ul.topic-list li a[href]"):
-        adres = a["href"].split("?")[0]
-        if not re.search(r"--\d+$", adres) or adres in gorulen:
-            continue
-        gorulen.add(adres)
-        kucuk = a.find("small")
-        n = _sayi(kucuk.get_text()) if kucuk else 0
-        if kucuk:
-            kucuk.extract()
-        sonuc.append({"b": re.sub(r"\s+", " ", a.get_text(" ")).strip(), "n": n, "u": "https://eksisozluk.com" + adres})
-    return sonuc
-
-
-def konusulan_oku(g: dict, al, simdi: datetime, ayar: dict) -> list[dict]:
-    """İki kaynağı okuyup biriktirir; kontrol listesi için durumlarını döndürür."""
-    k_ = g.setdefault("konusulan", {"birikim": {}, "hafiza": {}})
-    durumlar = []
-    for tur, (ad, url) in KONUSULAN.items():
-        if (ayar.get("cok_konusulanlar") or {}).get(tur) is False:
-            continue
-        d = {"ad": ad, "url": url, "konu": "konusulan", "haber": 0, "hata": None}
-        try:
-            l = (_google_oku if tur == "google" else _eksi_oku)(al(url))
-            if not l:
-                raise ValueError("sayfa açıldı ama başlık bulunamadı")
-            d["haber"], d["yeni"] = len(l), _yaz(simdi)
-            for x in l:
-                anahtar = tur + ":" + sade(x["b"])
-                e = k_["birikim"].setdefault(anahtar, {"tur": tur, "b": x["b"], "n": 0, "ilk": _yaz(simdi)})
-                e["n"], e["son"] = max(e["n"], x["n"]), _yaz(simdi)
-                for alan in ("h", "u"):
-                    if x.get(alan):
-                        e[alan] = x[alan]
-        except Exception as e:
-            d["hata"] = re.sub(r"https?://\S+\s*", "", str(e))[:120] or type(e).__name__
-        durumlar.append(d)
-    eski = _yaz(simdi - timedelta(hours=14))
-    k_["birikim"] = {a: x for a, x in k_["birikim"].items() if x["son"] >= eski}
-    k_["hafiza"] = {a: t for a, t in k_["hafiza"].items() if _oku(t) > simdi - timedelta(days=HAFIZA_GUN)}
-    return durumlar
-
-
-def _binli(n: int) -> str:
-    if n >= 1_000_000:
-        return f"{round(n / 1_000_000, 1):g} milyon".replace(".", ",")
-    return f"{round(n / 1000, 1):g} bin".replace(".", ",") if n >= 1000 else str(n)
-
-
-def konusulan_sec(g: dict, hafiza: Hafiza, kayitli: dict, secilen: list[dict], basla: str, simdi: datetime, ayar: dict) -> list[dict]:
-    """Bu aralığın çok konuşulanları. Haberi özette zaten varsa ayrıca yazılmaz, o habere "çok aranıyor" işareti konur;
-    bir hafta içinde gösterilmiş başlık tekrar çıkmaz."""
-    k_ = g.get("konusulan")
-    if not k_:
-        return []
-    ak = ayar.get("cok_konusulanlar") or {}
-    en_fazla = int(ak.get("en_fazla") or 10)
-    kokleri = lambda b: {k for k, _ in kokler(b, "tr")}
-    bilinen = [set(a.split(":", 1)[1].split()) for a in k_["hafiza"]]
-    sonuc, sayac = [], Counter()
-
-    def ayni(kume: set) -> bool:
-        return any(kume and len(kume & b) >= 0.6 * min(len(kume), len(b)) and (len(kume & b) > 1 or kume == b) for b in bilinen if b)
-
-    for anahtar, x in sorted(k_["birikim"].items(), key=lambda t: -t[1]["n"]):
-        b = sade(x["b"])
-        if x["son"] <= basla or sayac[x["tur"]] >= en_fazla or len(b) < 4 or _KABA.search(b):
-            continue
-        karsilasma = bool(re.search(r"\s(?:-|vs)\s", b))
-        if x["tur"] == "google" and (not x.get("h") or _ARAMA_DOLGU.search(b) or dolgu_mu(x["h"]["b"]) or (karsilasma and sayac["mac"] >= 2)):
-            continue                    # arkasında haber olmayan aramalar (eczane, banka, market…) bir şey anlatmaz
-        kume = set(re.findall(r"[a-z0-9]+", b))
-        if ayni(kume):
-            continue
-        # bu konunun haberi özette ya da son bir haftanın özetlerinde var mı?
-        ks = kokleri(x["b"])
-        hedef = None
-        for s in secilen:
-            o = kayitli.get(s["id"])
-            if o and o["dil"] == "tr" and any(not genel_mi(k) for k in ks):
-                basliklar = [kokleri(y["b"]) for y in o["kaynaklar"]]
-                oran = sum(1 for y in basliklar if ks <= y) / len(basliklar)
-                if oran >= (0.4 if len(ks) > 1 else 0.6):
-                    hedef = s
-                    break
-        if not hedef and x.get("h"):
-            m = hafiza.bul({"id": "-", "dil": "tr", "kaynaklar": [{"b": x["h"]["b"]}]})
-            if m:
-                hedef = next((s for s in secilen if s["id"] in m["id"]), m)
-        if hedef:
-            if "kaynaklar" in hedef:
-                hedef["aranan"] = True
-            k_["hafiza"][anahtar] = _yaz(simdi)
-            continue
-        sayac[x["tur"]] += 1
-        sayac["mac"] += karsilasma
-        bilinen.append(kume)
-        k_["hafiza"][anahtar] = _yaz(simdi)
-        kayit = {"id": _kimlik(anahtar), "b": x["b"], "konu": "konusulan", "dil": "tr", "tur": x["tur"], "son": x["son"],
-                 "n": f"{_binli(x['n'])}+ arama" if x["tur"] == "google" else f"{_binli(x['n'])} entry" if x["n"] else "",
-                 "u": x.get("u") or x["h"]["u"]}
-        if x.get("h"):
-            kayit["haber"] = x["h"]
-        sonuc.append(kayit)
-    # iki kaynak sırayla dizilsin, ilk bakışta ikisi de görünsün
-    sira = {t: [x for x in sonuc if x["tur"] == t] for t in KONUSULAN}
-    return [x for i in range(en_fazla) for t in sira for x in sira[t][i:i + 1]]
+    return {"saat": _yaz(sinir), "t": _yaz(simdi), "bas": basla, "olaylar": secilen, "elenen": elenen}
 
 
 def _asil_adresler(ozet: dict):
@@ -1000,18 +869,7 @@ def guncelle(durum: dict, ayar_yolu: Path, al, simdi: datetime | None = None) ->
         eski = [o for o in g.get("olaylar", []) if o["son"] >= sinir]
         g["olaylar"] = olaylara_ayir(haberler, eski, simdi)
         g["son"] = _yaz(simdi)
-        if g.get("surum") != 3:                  # yeni konular eklendi: son özet baştan hazırlanır
-            g.update(surum=3, ozetler=[], gosterilen=[])
-            for o in g["olaylar"]:
-                o.pop("ozette", None)
-                o.pop("ozette_say", None)
-                o["kaynaklar"] = [dict(x, yz=1) if yz_mi(x["b"]) else x for x in o["kaynaklar"] if not dolgu_mu(x["b"])]
-                if "kultur" not in o["oy"]:
-                    oy = sum(konu_bul(x["u"], x["b"], [], None).get("kultur", 0) for x in o["kaynaklar"])
-                    if oy:
-                        o["oy"]["kultur"] = round(oy, 2)
-            g["olaylar"] = [o for o in g["olaylar"] if o["kaynaklar"]]
-        durumlar += konusulan_oku(g, al, simdi, ayar)
+        _cikarilanlari_sil(g, {(k["ad"], k.get("dil") or "tr") for k in kaynaklar})
         ozetler = g.setdefault("ozetler", [])
         if not ozetler or ozetler[0]["saat"] < _yaz(ozet_siniri(simdi, _saatler(ayar))):
             yeni = ozet_hazirla(g["olaylar"], simdi, ayar, ozetler[0] if ozetler else None, g)
@@ -1036,6 +894,30 @@ def guncelle(durum: dict, ayar_yolu: Path, al, simdi: datetime | None = None) ->
     return g
 
 
+def _cikarilanlari_sil(g: dict, etkin: set[tuple[str, str]]):
+    """gundem.yaml'dan çıkarılan yayınların haberleri kayıttan da silinir. Bir kereliğine, kaldırılan bölümler
+    (Dünya basını, Çok konuşulanlar, ünlü haberleri) hazırlanmış özetlerden de çıkarılır."""
+    for o in g["olaylar"]:
+        o["kaynaklar"] = [x for x in o["kaynaklar"] if (x["y"], o["dil"]) in etkin and (o["dil"] == "tr" or x.get("yz"))]
+    g["olaylar"] = [o for o in g["olaylar"] if o["kaynaklar"]]
+    if g.get("surum") == 4:
+        return
+    g["surum"] = 4
+    g.pop("konusulan", None)
+
+    def kalsin(o: dict) -> bool:
+        if o["konu"] == "konusulan":
+            return False
+        if o["dil"] == "en":
+            return o["konu"] == "yapayzeka" and any((x["y"], "en") in etkin for x in o.get("kaynaklar", []))
+        return not (o["konu"] == "kultur" and o.get("kaynaklar") and unlu_haberi_mi(o))
+
+    for z in g.get("ozetler", []):
+        z["olaylar"] = [o for o in z["olaylar"] if kalsin(o)]
+        for o in z["olaylar"]:
+            o.pop("aranan", None)
+
+
 def cikti(g: dict | None, simdi: datetime | None = None) -> dict | None:
     """Uygulamanın göstereceği sade kayıt: özetler + özete henüz girmemiş (sıradaki özet için biriken) olaylar."""
     if not g or not g.get("olaylar"):
@@ -1050,7 +932,7 @@ def cikti(g: dict | None, simdi: datetime | None = None) -> dict | None:
     secilen, sayac = [], Counter()
     for p, o in sirali:
         k = bolumu(o)
-        if sayac[k] >= 15 or len(secilen) >= CIKTI_OLAY:
+        if not k or sayac[k] >= 15 or len(secilen) >= CIKTI_OLAY:
             continue
         sayac[k] += 1
         t = temsil_basligi(dict(o, kaynaklar=[x for x in o["kaynaklar"] if not x.get("dil")]))

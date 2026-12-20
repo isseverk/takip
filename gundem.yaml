@@ -11,7 +11,7 @@
 #            yapayzeka yalnızca tümüyle yapay zekâ haberi veren akışlar içindir; öteki akışlardaki
 #            yapay zekâ haberleri başlığından tanınır ve kendiliğinden bu konuya girer.
 #    grup  : aynı sahibin yayınları (ikinci ve sonrası daha az sayılır)
-#    dil   : en → "Dünya basını" bölümüne girer (yapayzeka ve kultur haberleri kendi konusunda kalır)
+#    dil   : en → İngilizce akış; yalnızca yapay zekâ konusunda kullanılır
 #    yedek : site programı engellerse başlıklar Google Haberler'den alınır (yalnızca alan adını yaz)
 #  Geçici kapatmak için satıra  aktif: false  ekle.
 # ─────────────────────────────────────────────────────────────
@@ -29,15 +29,9 @@ ayarlar:
     dunya: 5
     ekonomi: 6
     yapayzeka: 2          # bu konuyu az yayın izler, eşik bu yüzden düşük
-    kultur: 3             # Kültür ve eğlence
+    kultur: 3             # Kültür ve eğlence (ünlülerin özel hayatı alınmaz)
     bilimtek: 3
     spor: 7
-    en: 4                 # Dünya basını (İngilizce)
-  # Çok konuşulanlar: haber sayfalarında pek yer almayan ama insanların konuştuğu başlıklar
-  cok_konusulanlar:
-    google: true          # Google'da o gün en çok aranan konular (Türkiye)
-    eksi: true            # Ekşi Sözlük gündemi
-    en_fazla: 10          # özette her birinden en çok kaç başlık olsun
 
 kaynaklar:
   # ── Türkiye, genel
@@ -94,26 +88,16 @@ kaynaklar:
   - {ad: Wired, dil: en, konu: yapayzeka, url: "https://www.wired.com/feed/tag/ai/latest/rss"}
   - {ad: The Guardian, dil: en, konu: yapayzeka, url: "https://www.theguardian.com/technology/artificialintelligenceai/rss"}
 
-  # ── Kültür ve eğlence (dizi, film, müzik, ünlüler, kitap)
+  # ── Kültür ve eğlence (dizi, film, müzik, tiyatro, sergi, kitap)
   - {ad: Anadolu Ajansı, grup: kamu, konu: kultur, url: "https://www.aa.com.tr/tr/rss/default?cat=kultur"}
   - {ad: TRT Haber, grup: kamu, konu: kultur, url: "https://www.trthaber.com/kultur_sanat_articles.rss"}
-  - {ad: Habertürk, grup: haberturk, konu: kultur, url: "https://www.haberturk.com/rss/magazin.xml"}
-  - {ad: CNN Türk, grup: demiroren, konu: kultur, url: "https://www.cnnturk.com/feed/rss/magazin/news"}
   - {ad: CNN Türk, grup: demiroren, konu: kultur, url: "https://www.cnnturk.com/feed/rss/kultur-sanat/news"}
-  - {ad: Hürriyet, grup: demiroren, konu: kultur, url: "https://www.hurriyet.com.tr/rss/magazin"}
-  - {ad: Milliyet, grup: demiroren, konu: kultur, url: "https://www.milliyet.com.tr/rss/rssnew/magazinrss.xml"}
-  - {ad: Sözcü, konu: kultur, url: "https://www.sozcu.com.tr/feeds-rss-category-magazin"}
   - {ad: Sözcü, konu: kultur, url: "https://www.sozcu.com.tr/feeds-rss-category-kultur-sanat"}
-  - {ad: BBC, dil: en, konu: kultur, url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"}
-  - {ad: The Guardian, dil: en, konu: kultur, url: "https://www.theguardian.com/culture/rss"}
-  - {ad: Variety, dil: en, konu: kultur, url: "https://variety.com/feed/"}
-  - {ad: Hollywood Reporter, dil: en, konu: kultur, url: "https://www.hollywoodreporter.com/feed/"}
 
   # ── Bilim ve teknoloji (yapay zekâ haberleri buradan da gelir)
   - {ad: DonanımHaber, konu: bilimtek, url: "https://www.donanimhaber.com/rss/tum/"}
   - {ad: Webrazzi, konu: bilimtek, url: "https://webrazzi.com/feed"}
   - {ad: Teknoblog, konu: bilimtek, url: "https://www.teknoblog.com/feed/"}
-  - {ad: BBC, dil: en, konu: bilimtek, url: "https://feeds.bbci.co.uk/news/technology/rss.xml"}
   - {ad: NTV, konu: bilimtek, url: "https://www.ntv.com.tr/teknoloji.rss"}
   - {ad: Anadolu Ajansı, grup: kamu, konu: bilimtek, url: "https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji"}
   - {ad: Webtekno, konu: bilimtek, url: "https://www.webtekno.com/rss.xml"}
@@ -124,17 +108,3 @@ kaynaklar:
   - {ad: TRT Haber, grup: kamu, konu: spor, url: "https://www.trthaber.com/spor_articles.rss"}
   - {ad: CNN Türk, grup: demiroren, konu: spor, url: "https://www.cnnturk.com/feed/rss/spor/news"}
   - {ad: Sabah, konu: spor, url: "https://www.sabah.com.tr/rss/spor.xml"}
-
-  # ── Dünya basını (İngilizce)
-  - {ad: BBC, dil: en, konu: dunya, url: "https://feeds.bbci.co.uk/news/world/rss.xml"}
-  - {ad: The Guardian, dil: en, konu: dunya, url: "https://www.theguardian.com/world/rss"}
-  - {ad: Al Jazeera, dil: en, konu: dunya, url: "https://www.aljazeera.com/xml/rss/all.xml"}
-  - {ad: New York Times, dil: en, konu: dunya, url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"}
-  - {ad: DW, dil: en, konu: dunya, url: "https://rss.dw.com/rdf/rss-en-world"}
-  - {ad: France 24, dil: en, konu: dunya, url: "https://www.france24.com/en/rss"}
-  - {ad: NPR, dil: en, konu: dunya, url: "https://feeds.npr.org/1004/rss.xml"}
-  - {ad: CBS News, dil: en, konu: dunya, url: "https://www.cbsnews.com/latest/rss/world"}
-  - {ad: ABC News, dil: en, konu: dunya, url: "https://abcnews.go.com/abcnews/internationalheadlines"}
-  - {ad: Washington Post, dil: en, konu: dunya, url: "https://feeds.washingtonpost.com/rss/world"}
-  - {ad: The Hindu, dil: en, konu: dunya, url: "https://www.thehindu.com/news/international/feeder/default.rss"}
-  - {ad: Straits Times, dil: en, konu: dunya, url: "https://www.straitstimes.com/news/world/rss.xml"}
