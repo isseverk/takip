@@ -92,7 +92,7 @@
       ]
     },
     {
-      "ad": "elif çakır",
+      "ad": "ELİF ÇAKIR",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -582,11 +582,6 @@
       "zaman": "2026-12-18T23:39:10.078Z",
       "aciklama": "KARAR (onaylandı)"
     },
-    "elif çakır": {
-      "durum": "bulundu",
-      "zaman": "2026-12-18T23:37:17.280Z",
-      "aciklama": "KARAR (onaylandı)"
-    },
     "ibrahim kiras": {
       "durum": "bulundu",
       "zaman": "2026-12-18T23:38:46.903Z",
@@ -716,6 +711,11 @@
       "durum": "bulunamadi",
       "zaman": "2026-12-19T15:33:06.535Z",
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
+    },
+    "ELİF ÇAKIR": {
+      "durum": "bulundu",
+      "zaman": "2026-12-18T23:37:17.280Z",
+      "aciklama": "KARAR (onaylandı)"
     }
   },
   "oneriler": {},
@@ -799,9 +799,6 @@
       "site|velev.press"
     ],
     "akif beki": [
-      "site|diken.com.tr"
-    ],
-    "elif çakır": [
       "site|diken.com.tr"
     ],
     "mustafa karaalioğlu": [
@@ -890,6 +887,9 @@
     ],
     "ALAATTİN AKTAŞ": [
       "site|diken.com.tr"
+    ],
+    "ELİF ÇAKIR": [
+      "site|diken.com.tr"
     ]
   },
   "ad_esleme": {
@@ -932,13 +932,6 @@
     "NEVŞİN MENGÜ",
     "ÖZGÜR GÜRBÜZ",
     "ALAATTİN AKTAŞ",
-    "elif çakır"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "elif çakır",
-      "yeni": "ELİF ÇAKIR",
-      "zaman": "2026-12-20T01:46:41.567Z"
-    }
+    "ELİF ÇAKIR"
   ]
 }
