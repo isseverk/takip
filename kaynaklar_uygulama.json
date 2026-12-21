@@ -885,5 +885,12 @@
     "İBRAHİM KİRAS",
     "Barış pehlivan",
     "tolga şardan"
+  ],
+  "ad_degisiklikleri": [
+    {
+      "eski": "tolga şardan",
+      "yeni": "TOLGA ŞARDAN",
+      "zaman": "2026-12-21T23:10:13.688Z"
+    }
   ]
 }
