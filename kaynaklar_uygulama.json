@@ -278,7 +278,7 @@
       ]
     },
     {
-      "ad": "binhan elif yılmaz",
+      "ad": "BİNHAN ELİF YILMAZ",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -622,11 +622,6 @@
       "zaman": "2026-12-19T08:01:25.815Z",
       "aciklama": "T24 (onaylandı)"
     },
-    "binhan elif yılmaz": {
-      "durum": "bulundu",
-      "zaman": "2026-12-19T08:01:10.282Z",
-      "aciklama": "T24 (onaylandı)"
-    },
     "murat batı": {
       "durum": "bulundu",
       "zaman": "2026-12-19T08:00:59.276Z",
@@ -686,6 +681,11 @@
       "durum": "bulundu",
       "zaman": "2026-12-18T23:38:46.903Z",
       "aciklama": "KARAR (onaylandı)"
+    },
+    "BİNHAN ELİF YILMAZ": {
+      "durum": "bulundu",
+      "zaman": "2026-12-19T08:01:10.282Z",
+      "aciklama": "T24 (onaylandı)"
     }
   },
   "oneriler": {},
@@ -908,13 +908,6 @@
     "ELİF ÇAKIR",
     "İBRAHİM KİRAS",
     "Barış pehlivan",
-    "binhan elif yılmaz"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "binhan elif yılmaz",
-      "yeni": "BİNHAN ELİF YILMAZ",
-      "zaman": "2026-12-21T13:50:18.082Z"
-    }
+    "BİNHAN ELİF YILMAZ"
   ]
 }
