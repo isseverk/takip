@@ -80,7 +80,7 @@
       ]
     },
     {
-      "ad": "tolga şardan",
+      "ad": "TOLGA ŞARDAN",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -440,7 +440,7 @@
     },
     "TOLGA ŞARDAN": {
       "durum": "bulundu",
-      "zaman": "2026-11-08T09:17:40.115Z",
+      "zaman": "2026-12-18T23:36:10.749Z",
       "aciklama": "T24 (onaylandı)"
     },
     "MURAT BATI": {
@@ -517,11 +517,6 @@
       "durum": "bulundu",
       "zaman": "2026-11-07T06:51:59+00:00",
       "aciklama": "Medyascope, YouTube"
-    },
-    "tolga şardan": {
-      "durum": "bulundu",
-      "zaman": "2026-12-18T23:36:10.749Z",
-      "aciklama": "T24 (onaylandı)"
     },
     "barış terkoğlu": {
       "durum": "bulundu",
@@ -741,9 +736,6 @@
       "site|t24.com.tr",
       "site|ankahaber.net"
     ],
-    "tolga şardan": [
-      "site|velev.press"
-    ],
     "akif beki": [
       "site|diken.com.tr"
     ],
@@ -839,6 +831,9 @@
     ],
     "İBRAHİM KİRAS": [
       "site|diken.com.tr"
+    ],
+    "TOLGA ŞARDAN": [
+      "site|velev.press"
     ]
   },
   "ad_esleme": {
@@ -884,13 +879,6 @@
     "ELİF ÇAKIR",
     "İBRAHİM KİRAS",
     "Barış pehlivan",
-    "tolga şardan"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "tolga şardan",
-      "yeni": "TOLGA ŞARDAN",
-      "zaman": "2026-12-21T23:10:13.688Z"
-    }
+    "TOLGA ŞARDAN"
   ]
 }
