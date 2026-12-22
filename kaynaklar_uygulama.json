@@ -164,7 +164,7 @@
       ]
     },
     {
-      "ad": "hayri kozanoğlu",
+      "ad": "HAYRİ KOZANOĞLU",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -553,11 +553,6 @@
       "zaman": "2026-12-19T08:00:59.276Z",
       "aciklama": "T24 (onaylandı)"
     },
-    "hayri kozanoğlu": {
-      "durum": "bulunamadi",
-      "zaman": "2026-12-19T06:55:10+00:00",
-      "aciklama": "Adı haberlerde geçiyor (birgun.net, medyascope.tv, sendika.org) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
-    },
     "ergin yıldızoğlu": {
       "durum": "bulundu",
       "zaman": "2026-12-19T08:01:41.781Z",
@@ -617,6 +612,11 @@
       "durum": "bulundu",
       "zaman": "2026-12-18T23:37:26.331Z",
       "aciklama": "KARAR (onaylandı)"
+    },
+    "HAYRİ KOZANOĞLU": {
+      "durum": "bulunamadi",
+      "zaman": "2026-12-19T06:55:10+00:00",
+      "aciklama": "Adı haberlerde geçiyor (birgun.net, medyascope.tv, sendika.org) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
     }
   },
   "oneriler": {},
@@ -841,13 +841,6 @@
     "Barış pehlivan",
     "TOLGA ŞARDAN",
     "MUSTAFA KARAALİOĞLU",
-    "hayri kozanoğlu"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "hayri kozanoğlu",
-      "yeni": "HAYRİ KOZANOĞLU",
-      "zaman": "2026-12-22T12:51:12.841Z"
-    }
+    "HAYRİ KOZANOĞLU"
   ]
 }
