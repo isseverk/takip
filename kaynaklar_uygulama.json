@@ -104,7 +104,7 @@
       ]
     },
     {
-      "ad": "mustafa karaalioğlu",
+      "ad": "MUSTAFA KARAALİOĞLU",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -533,11 +533,6 @@
       "zaman": "2026-12-18T23:39:10.078Z",
       "aciklama": "KARAR (onaylandı)"
     },
-    "mustafa karaalioğlu": {
-      "durum": "bulundu",
-      "zaman": "2026-12-18T23:37:26.331Z",
-      "aciklama": "KARAR (onaylandı)"
-    },
     "bercan tutar": {
       "durum": "bulundu",
       "zaman": "2026-12-18T23:38:25.191Z",
@@ -657,6 +652,11 @@
       "durum": "bulundu",
       "zaman": "2026-12-19T08:01:10.282Z",
       "aciklama": "T24 (onaylandı)"
+    },
+    "MUSTAFA KARAALİOĞLU": {
+      "durum": "bulundu",
+      "zaman": "2026-12-18T23:37:26.331Z",
+      "aciklama": "KARAR (onaylandı)"
     }
   },
   "oneriler": {},
@@ -737,9 +737,6 @@
       "site|ankahaber.net"
     ],
     "akif beki": [
-      "site|diken.com.tr"
-    ],
-    "mustafa karaalioğlu": [
       "site|diken.com.tr"
     ],
     "yıldıray oğur": [
@@ -834,6 +831,9 @@
     ],
     "TOLGA ŞARDAN": [
       "site|velev.press"
+    ],
+    "MUSTAFA KARAALİOĞLU": [
+      "site|diken.com.tr"
     ]
   },
   "ad_esleme": {
@@ -880,13 +880,6 @@
     "İBRAHİM KİRAS",
     "Barış pehlivan",
     "TOLGA ŞARDAN",
-    "mustafa karaalioğlu"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "mustafa karaalioğlu",
-      "yeni": "MUSTAFA KARAALİOĞLU",
-      "zaman": "2026-12-22T04:50:46.621Z"
-    }
+    "MUSTAFA KARAALİOĞLU"
   ]
 }
