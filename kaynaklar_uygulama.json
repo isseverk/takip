@@ -255,7 +255,7 @@
       ]
     },
     {
-      "ad": "Evren balta",
+      "ad": "EVREN BALTA",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -386,8 +386,8 @@
     },
     "EVREN BALTA": {
       "durum": "bulundu",
-      "zaman": "2026-11-07T08:00:03+00:00",
-      "aciklama": "T24, YouTube"
+      "zaman": "2026-12-20T07:49:32.730Z",
+      "aciklama": "T24 (onaylandı)"
     },
     "BARÇIN YİNANÇ": {
       "durum": "bulundu",
@@ -538,11 +538,6 @@
       "durum": "bulundu",
       "zaman": "2026-12-18T23:37:17.280Z",
       "aciklama": "KARAR (onaylandı)"
-    },
-    "Evren balta": {
-      "durum": "bulundu",
-      "zaman": "2026-12-20T07:49:32.730Z",
-      "aciklama": "T24 (onaylandı)"
     },
     "İBRAHİM KİRAS": {
       "durum": "bulundu",
@@ -728,9 +723,6 @@
     "ELİF ÇAKIR": [
       "site|diken.com.tr"
     ],
-    "Evren balta": [
-      "site|karar.com"
-    ],
     "İBRAHİM KİRAS": [
       "site|diken.com.tr"
     ],
@@ -742,6 +734,9 @@
     ],
     "ERGİN YILDIZOĞLU": [
       "site|sendika.org"
+    ],
+    "EVREN BALTA": [
+      "site|karar.com"
     ]
   },
   "ad_esleme": {
@@ -792,13 +787,6 @@
     "HAYRİ KOZANOĞLU",
     "GÖKÇER TAHİNCİOĞLU",
     "ERGİN YILDIZOĞLU",
-    "Evren balta"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "Evren balta",
-      "yeni": "EVREN BALTA",
-      "zaman": "2026-12-25T05:28:06.636Z"
-    }
+    "EVREN BALTA"
   ]
 }
