@@ -231,7 +231,7 @@
       ]
     },
     {
-      "ad": "Barış pehlivan",
+      "ad": "BARIŞ PEHLİVAN",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -319,11 +319,6 @@
       "zaman": "2026-12-19T15:33:51.242Z",
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
-    "Barış pehlivan": {
-      "durum": "bulundu",
-      "zaman": "2026-12-19T23:13:38.583Z",
-      "aciklama": "Cumhuriyet (onaylandı)"
-    },
     "ALAATTİN AKTAŞ": {
       "durum": "bulunamadi",
       "zaman": "2026-12-19T15:33:06.535Z",
@@ -352,6 +347,11 @@
     "ERGİN YILDIZOĞLU": {
       "durum": "bulundu",
       "zaman": "2026-12-19T08:01:41.781Z",
+      "aciklama": "Cumhuriyet (onaylandı)"
+    },
+    "BARIŞ PEHLİVAN": {
+      "durum": "bulundu",
+      "zaman": "2026-12-19T23:13:38.583Z",
       "aciklama": "Cumhuriyet (onaylandı)"
     }
   },
@@ -460,25 +460,11 @@
     "ALAATTİN AKTAŞ",
     "ELİF ÇAKIR",
     "İBRAHİM KİRAS",
+    "BARIŞ PEHLİVAN",
     "TOLGA ŞARDAN",
     "MUSTAFA KARAALİOĞLU",
     "HAYRİ KOZANOĞLU",
     "GÖKÇER TAHİNCİOĞLU",
-    "ERGİN YILDIZOĞLU",
-    "EVREN BALTA",
-    "barış terkoğlu",
-    "Barış pehlivan"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "Barış pehlivan",
-      "yeni": "BARIŞ PEHLİVAN",
-      "zaman": "2026-12-25T09:22:45.447Z"
-    },
-    {
-      "eski": "barış terkoğlu",
-      "yeni": "BARIŞ TERKOĞLU",
-      "zaman": "2026-12-25T09:23:05.665Z"
-    }
+    "ERGİN YILDIZOĞLU"
   ]
 }
