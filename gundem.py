@@ -976,13 +976,15 @@ def guncelle(durum: dict, ayar_yolu: Path, al, simdi: datetime | None = None) ->
         g["son"] = _yaz(simdi)
         _cikarilanlari_sil(g, {("*", "yr") if k.get("tur") == "arama" else (k["ad"], k.get("dil") or "tr") for k in kaynaklar},
                            yer_deseni(kaynaklar), takim_deseni(ayar))
+        if ayar.get("hafta_ozeti") is not True:   # kapalıysa hazırlanmış olanı da sil
+            g.pop("hafta", None)
         ozetler = g.setdefault("ozetler", [])
         if not ozetler or ozetler[0]["saat"] < _yaz(ozet_siniri(simdi, _saatler(ayar))):
             yeni = ozet_hazirla(g["olaylar"], simdi, ayar, ozetler[0] if ozetler else None, g)
             _asil_adresler(yeni)
             ozetler.insert(0, yeni)
             del ozetler[OZET_SAKLA:]
-            if ayar.get("hafta_ozeti") is not False and _hafta_sonu_mu(yeni["saat"], _saatler(ayar)):
+            if ayar.get("hafta_ozeti") is True and _hafta_sonu_mu(yeni["saat"], _saatler(ayar)):
                 g["hafta"] = hafta_ozeti(g, _oku(yeni["saat"]), simdi)
             for z in ozetler[4:]:                # eski özetlerde yalnızca başlık kalsın
                 for o in z["olaylar"]:

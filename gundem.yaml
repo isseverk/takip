@@ -22,7 +22,7 @@ ayarlar:
   ozet_saatleri: ["08:00", "20:00"]   # Türkiye saatiyle; tırnakları silme
   ozet_en_fazla: 0        # 0: sınır yok, önem eşiğini geçen her haber girer
   gelismeler: true        # false: özete girmiş bir konu, yeni bilgi çıksa bile bir hafta boyunca hiç dönmez
-  hafta_ozeti: true       # pazar akşamı haftanın en çok yayında çıkan 10 haberi
+  hafta_ozeti: false      # true: pazar akşamı haftanın en çok yayında çıkan 10 haberi
   saklama_saat: 36        # olaylar kaç saat tutulsun
   # Gündem'de yalnızca Dünya, Yapay zekâ ve Spor görünür. Türkiye ve ekonomi yayınları yine okunur:
   # dünya haberlerini veren yayın sayısını onlar artırır, kendi haberleri gösterilmez.

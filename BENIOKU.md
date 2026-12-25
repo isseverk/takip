@@ -178,7 +178,7 @@ Program 50'den fazla haber yayınının kendi RSS akışını yarım saatte bir 
 - **Yapay zekâ:** Bu konudaki haberler hangi yayında çıkarsa çıksın başlığından tanınır ve bu konuya girer. Yalnızca yapay zekâ yazan İngilizce akışlar ve Türkçe teknoloji yayınları da okunur; teknoloji yayınlarının öteki haberleri alınmaz.
 - **Spor:** Yalnızca Galatasaray, Fenerbahçe, Beşiktaş ve Trabzonspor haberleri alınır. Liste `gundem.yaml` içindeki `spor_yalniz` satırındadır.
 - **Gösterilmeyen konular:** Kültür-eğlence ve bilim-teknoloji haberleri de tanınır ama özete girmez.
-- **Haftanın özeti:** Pazar 20.00 özetiyle birlikte, haftanın en çok yayında çıkan 10 haberi hazırlanır. Bir buçuk gün sekmenin en üstünde, sonra eski özetlerin yanında durur. Kapatmak için `gundem.yaml`'da `hafta_ozeti: false` yaz.
+- **Haftanın özeti kapalı.** Açmak için `gundem.yaml`'da `hafta_ozeti: true` yap: pazar 20.00 özetiyle birlikte haftanın en çok yayında çıkan 10 haberi hazırlanır.
 - **Yayın sayısı:** "8 yayın"a dokununca aynı haberi kimin hangi başlıkla verdiği açılır. Aynı sahibin ikinci yayını sıralamada daha az sayılır.
 - **Süzülenler:** Burç, yayın akışı, "saat kaçta", çekiliş ve sınav sonucu, "deprem mi oldu" gibi sayfalar alınmaz.
 - **Saatleri değiştirmek:** `gundem.yaml` içinde `ozet_saatleri: ["08:00", "20:00"]`. Tırnakları silme. Üçüncü bir saat de ekleyebilirsin.
