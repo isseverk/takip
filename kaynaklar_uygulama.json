@@ -209,7 +209,7 @@
       ]
     },
     {
-      "ad": "ergin yıldızoğlu",
+      "ad": "ERGİN YILDIZOĞLU",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -504,11 +504,6 @@
       "zaman": "2026-12-19T08:00:59.276Z",
       "aciklama": "T24 (onaylandı)"
     },
-    "ergin yıldızoğlu": {
-      "durum": "bulundu",
-      "zaman": "2026-12-19T08:01:41.781Z",
-      "aciklama": "Cumhuriyet (onaylandı)"
-    },
     "vahap coşkun": {
       "durum": "bulundu",
       "zaman": "2026-12-19T15:39:50.756Z",
@@ -568,6 +563,11 @@
       "durum": "bulunamadi",
       "zaman": "2026-12-19T06:55:10+00:00",
       "aciklama": "Adı haberlerde geçiyor (birgun.net, medyascope.tv, sendika.org) ama köşe sayfası bulunamadı; adresi elle ekle · Önerilmeyenler: birgun.net sayfası var ama son yazısı 9848 gün önce"
+    },
+    "ERGİN YILDIZOĞLU": {
+      "durum": "bulundu",
+      "zaman": "2026-12-19T08:01:41.781Z",
+      "aciklama": "Cumhuriyet (onaylandı)"
     }
   },
   "oneriler": {},
@@ -685,9 +685,6 @@
       "site|sendika.org",
       "site|yurtsever.org.tr"
     ],
-    "ergin yıldızoğlu": [
-      "site|sendika.org"
-    ],
     "timothy snyder": [
       "youtube|ucmy71fgkk5kmwde_tp3kbnq",
       "youtube_ara|timothy snyder"
@@ -742,6 +739,9 @@
     ],
     "MUSTAFA KARAALİOĞLU": [
       "site|diken.com.tr"
+    ],
+    "ERGİN YILDIZOĞLU": [
+      "site|sendika.org"
     ]
   },
   "ad_esleme": {
@@ -791,13 +791,6 @@
     "MUSTAFA KARAALİOĞLU",
     "HAYRİ KOZANOĞLU",
     "GÖKÇER TAHİNCİOĞLU",
-    "ergin yıldızoğlu"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "ergin yıldızoğlu",
-      "yeni": "ERGİN YILDIZOĞLU",
-      "zaman": "2026-12-25T05:24:24.067Z"
-    }
+    "ERGİN YILDIZOĞLU"
   ]
 }
