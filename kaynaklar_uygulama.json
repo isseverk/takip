@@ -793,5 +793,12 @@
     "GÖKÇER TAHİNCİOĞLU",
     "ERGİN YILDIZOĞLU",
     "Evren balta"
+  ],
+  "ad_degisiklikleri": [
+    {
+      "eski": "Evren balta",
+      "yeni": "EVREN BALTA",
+      "zaman": "2026-12-25T05:28:06.636Z"
+    }
   ]
 }
