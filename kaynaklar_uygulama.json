@@ -151,7 +151,7 @@
       ]
     },
     {
-      "ad": "akif beki",
+      "ad": "AKİF BEKİ",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -271,11 +271,6 @@
       "zaman": "2026-11-07T06:31:15+00:00",
       "aciklama": "Gazete Oku, YouTube"
     },
-    "akif beki": {
-      "durum": "bulunamadi",
-      "zaman": "2026-12-18T23:36:38.397Z",
-      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
-    },
     "ÖZGÜR GÜRBÜZ": {
       "durum": "bulunamadi",
       "zaman": "2026-12-19T15:33:51.242Z",
@@ -320,6 +315,11 @@
       "durum": "bulundu",
       "zaman": "2026-12-18T23:39:27.965Z",
       "aciklama": "Cumhuriyet (onaylandı)"
+    },
+    "AKİF BEKİ": {
+      "durum": "bulunamadi",
+      "zaman": "2026-12-18T23:36:38.397Z",
+      "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     }
   },
   "oneriler": {},
@@ -362,9 +362,6 @@
       "site|t24.com.tr",
       "site|ankahaber.net"
     ],
-    "akif beki": [
-      "site|diken.com.tr"
-    ],
     "ÖZGÜR GÜRBÜZ": [
       "youtube|uc7qy2wrmkqdc5wnfayd-43a"
     ],
@@ -391,6 +388,9 @@
     ],
     "BARIŞ TERKOĞLU": [
       "site|12punto.com.tr"
+    ],
+    "AKİF BEKİ": [
+      "site|diken.com.tr"
     ]
   },
   "ad_esleme": {
@@ -430,14 +430,6 @@
     "HAYRİ KOZANOĞLU",
     "GÖKÇER TAHİNCİOĞLU",
     "ERGİN YILDIZOĞLU",
-    "BARIŞ TERKOĞLU",
-    "BARIŞ PEHLİVAN"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "akif beki",
-      "yeni": "AKİF BEKİ",
-      "zaman": "2026-12-25T10:16:40.205Z"
-    }
+    "BARIŞ TERKOĞLU"
   ]
 }
