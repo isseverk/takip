@@ -112,6 +112,11 @@ h1{font:600 22px/1.1 var(--serif);margin:0;letter-spacing:-.01em;flex:1;min-widt
 .dogru.kesin{color:var(--yeni)}.dogru.supheli{color:var(--uyari);border:1px solid currentColor;border-radius:6px;padding:0 5px;font-size:11.5px}
 .okunmadi-dugme{border:1px solid var(--cizgi);background:var(--kart);border-radius:99px;font:600 12px var(--sans);padding:3px 9px;cursor:pointer;color:var(--metin);margin-left:auto}
 .oge.okundu .okunmadi-dugme{opacity:1}
+.kaldir-dugme{position:absolute;top:5px;right:5px;z-index:1;border:0;background:none;color:var(--hata);font:700 17px/1 var(--sans);width:36px;height:36px;border-radius:99px;cursor:pointer;display:grid;place-items:center}
+.oge .meta{padding-right:30px}
+.kaldir-dugme:active{background:var(--vurgu-acik)}
+.dugme.sil{background:var(--hata);border-color:var(--hata);color:#fff;font-weight:600}
+.kaldir-baslik{font:600 16px/1.3 var(--serif);margin:8px 0 4px}
 .baslik:focus-visible{outline:none}.oge:focus-within{outline:2px solid var(--vurgu);outline-offset:2px}
 .ozet{font-size:14.5px;color:var(--soluk);margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bos{text-align:center;color:var(--soluk);padding:48px 12px}
@@ -374,6 +379,7 @@ footer a{color:var(--soluk)}
         <p>Okundu olarak işaretlediğin yazıların kaydı. Eşitleme açıksa temizlemek tüm cihazlarında geçerli olur.</p>
         <button class="dugme" id="okunduSifirla">Okundu işaretlerini temizle</button>
       </div>
+      <div class="ayar" id="gizliAyar"></div>
       <div class="ayar" id="hakkinda"></div>
     </div>
   </section>
@@ -458,6 +464,20 @@ footer a{color:var(--soluk)}
   </form>
 </dialog>
 
+<!-- Akıştan kaldırma onayı -->
+<dialog class="levha" id="kaldirLevha">
+  <form method="dialog">
+    <div class="levha-tutamak"></div>
+    <h2>Akıştan kaldırmayı onaylıyor musun?</h2>
+    <div class="kaldir-baslik" id="kaldirBaslik"></div>
+    <small style="display:block;color:var(--soluk);font-size:13px" id="kaldirAlt"></small>
+    <div class="levha-alt">
+      <button class="dugme" value="iptal">Vazgeç</button>
+      <button class="dugme sil" value="kaldir">Kaldır</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- Ad düzeltme -->
 <dialog class="levha" id="adLevha">
   <form method="dialog" id="adForm">
@@ -532,13 +552,14 @@ footer a{color:var(--soluk)}
   depo.yaz("son_ziyaret", Date.now());
   // ───────── KİŞİSEL KAYIT: okundu işaretleri (istenirse cihazlar arasında şifreli eşitlenir)
   // okunmadi: {id: {z: zaman, o: true/false}} — "okunmadı yap" ve sonra yeniden okuma, cihazlar arasında en sonuncusu geçerli
+  // gizli: {id: {z: zaman, o: true/false}} — akıştan kaldırılanlar (o: false = geri getirildi), en sonuncusu geçerli
   const bugunGun = () => Math.floor(Date.now() / 864e5);
   function kisiselOku(){
     const v = depo.al("kisisel", null);
-    if (v && v.okunan) return Object.assign({sifirlama: 0, okunan: {}, kayitli: {}, silinen: {}, okunmadi: {}}, v);
+    if (v && v.okunan) return Object.assign({sifirlama: 0, okunan: {}, kayitli: {}, silinen: {}, okunmadi: {}, gizli: {}}, v);
     const g = bugunGun(), okunan = {};
     for (const id of depo.al("okunanlar", [])) okunan[id] = g;   // önceki sürümün kaydını taşı
-    return {sifirlama: 0, okunan, kayitli: {}, silinen: {}, okunmadi: {}};
+    return {sifirlama: 0, okunan, kayitli: {}, silinen: {}, okunmadi: {}, gizli: {}};
   }
   let K = kisiselOku();
   let okunanlar = new Set(Object.keys(K.okunan));
@@ -550,6 +571,8 @@ footer a{color:var(--soluk)}
     for (const [id, z] of Object.entries(v.silinen)) if (z < Date.now() - 60*864e5) delete v.silinen[id];
     v.okunmadi = v.okunmadi || {};
     for (const [id, x] of Object.entries(v.okunmadi)) if (!x || x.z < Date.now() - 60*864e5) delete v.okunmadi[id];
+    v.gizli = v.gizli || {};
+    for (const [id, x] of Object.entries(v.gizli)) if (!x || x.z < Date.now() - 60*864e5) delete v.gizli[id];
     return v;
   }
   function kisiselKaydet(planla = true){
@@ -564,6 +587,15 @@ footer a{color:var(--soluk)}
       if (K.okunmadi[id]) K.okunmadi[id] = {z: Date.now(), o: false};
     }
     kisiselKaydet(); rozetler();
+  }
+  const gizliMi = id => !!(K.gizli && K.gizli[id] && K.gizli[id].o);
+  function gizliYap(idler, gizle){
+    K.gizli = K.gizli || {};
+    for (const id of idler){
+      K.gizli[id] = {z: Date.now(), o: gizle};
+      if (gizle && !K.okunan[id]) K.okunan[id] = bugunGun();   // kaldırılan yazı okundu sayılır
+    }
+    kisiselKaydet(); akisSuz(); akisCiz(); ayarGizliCiz();
   }
   function okunmadiIsaretle(idler){
     K.okunmadi = K.okunmadi || {};
@@ -587,13 +619,14 @@ footer a{color:var(--soluk)}
   }
   function birlestir(a, b){
     const s = Math.max(a.sifirlama || 0, b.sifirlama || 0), sGun = Math.floor(s / 864e5);
-    const okunan = {}, silinen = {}, kayitli = {}, okunmadi = {};
+    const okunan = {}, silinen = {}, kayitli = {}, okunmadi = {}, gizli = {};
     for (const v of [a, b]){
       const guncel = (v.sifirlama || 0) === s;   // sıfırlamayı görmemiş cihazın eski işaretleri geri gelmesin
       for (const [id, g] of Object.entries(v.okunan || {})) if (guncel || g > sGun) okunan[id] = Math.min(okunan[id] ?? g, g);
       for (const [id, z] of Object.entries(v.silinen || {})) silinen[id] = Math.max(silinen[id] || 0, z);
       for (const [id, k] of Object.entries(v.kayitli || {})) if (!kayitli[id] || k.zaman > kayitli[id].zaman) kayitli[id] = k;
       for (const [id, x] of Object.entries(v.okunmadi || {})) if (x && (!okunmadi[id] || x.z > okunmadi[id].z)) okunmadi[id] = x;
+      for (const [id, x] of Object.entries(v.gizli || {})) if (x && (!gizli[id] || x.z > gizli[id].z)) gizli[id] = x;
     }
     for (const id of Object.keys(kayitli)) if ((silinen[id] || 0) >= kayitli[id].zaman) delete kayitli[id];
     // en son "okunmadı yap" denmişse okundu işareti kalkar; sonra yeniden okunmuşsa işaret geri gelir
@@ -601,7 +634,7 @@ footer a{color:var(--soluk)}
       if (x.o) delete okunan[id];
       else if (!okunan[id]) okunan[id] = Math.floor(x.z / 864e5);
     }
-    return {sifirlama: s, okunan, kayitli, silinen, okunmadi};
+    return {sifirlama: s, okunan, kayitli, silinen, okunmadi, gizli};
   }
   const b64uB = by => { let x = ""; for (let i = 0; i < by.length; i += 0x8000) x += String.fromCharCode.apply(null, by.subarray(i, i + 0x8000));
     return btoa(x).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
@@ -665,7 +698,7 @@ footer a{color:var(--soluk)}
         const once = kanonik(K);
         const birlesik = budaK(birlestir(K, uzak));
         K = birlesik; kisiselKaydet(false);
-        if (kanonik(K) !== once){ akisCiz(); if (durum.sekme === "bulten") bultenCiz(); }
+        if (kanonik(K) !== once){ akisSuz(); akisCiz(); ayarGizliCiz(); if (durum.sekme === "bulten") bultenCiz(); }
         if (icerik && !zorla && kanonik(K) === kanonik(budaK(uzak))) break;   // uzaktaki zaten güncel
         if (await esUzakYaz(await esSifrele(K, parola, icerik && icerik.tuz), sha)) break;
         if (deneme === 3) throw new Error("Kaydedilemedi, birazdan tekrar denenecek.");
@@ -737,7 +770,8 @@ footer a{color:var(--soluk)}
         }})));
   }
   const durum = { sekme: "akis", yazar: depo.al("f_yazar", "hepsi"), ara: "", limit: 80, kaynakAra: "" };
-  let ogeler = [], akisOgeleri = [];   // akisOgeleri: Akış sekmesinde görünenler
+  let ogeler = [], akisKapsami = [], akisOgeleri = [];   // akisOgeleri: Akış sekmesinde görünenler (kaldırılanlar hariç)
+  function akisSuz(){ akisOgeleri = akisKapsami.filter(o => !gizliMi(o.id)); }
 
   // ───────── yardımcılar
   function el(t, o, ...c){ const e = document.createElement(t); if (o) for (const k in o){
@@ -767,6 +801,23 @@ footer a{color:var(--soluk)}
     if (eylem) t.append(el("button",{class:"tost-eylem", type:"button", text: eylem.yazi, onclick: () => { t.hidden = true; eylem.fn(); }}));
     tostZ = setTimeout(() => t.hidden = true, sure || 3200);
   }
+  // ───────── akıştan kaldırma (onay penceresiyle; Ayarlar'dan geri getirilebilir)
+  let kaldirilacak = null;
+  function kaldirSor(o){
+    kaldirilacak = o;
+    $("kaldirBaslik").textContent = o.baslik;
+    $("kaldirAlt").textContent = `${o.yazar}${o.kaynak ? " · " + o.kaynak : ""}. Yazı okundu sayılır; istersen Ayarlar'dan geri getirebilirsin.`;
+    $("kaldirLevha").returnValue = ""; $("kaldirLevha").showModal();
+  }
+  function ayarGizliCiz(){
+    const kap = $("gizliAyar"); if (!kap) return;
+    const n = ogeler.filter(o => gizliMi(o.id)).length;
+    kap.replaceChildren(el("h3",{text:"Akıştan kaldırdıkların"}),
+      el("p",{text: n ? `${n} yazıyı akıştan kaldırdın (✕ düğmesiyle). Eşitleme açıksa geri getirmek tüm cihazlarında geçerli olur.` : "Akıştan kaldırdığın yazı yok. Akışta bir yazının yanındaki ✕ düğmesiyle kaldırabilirsin."}),
+      el("button",{class:"dugme", type:"button", text:"Hepsini geri getir", disabled: n ? null : "", onclick: () => {
+        const idler = ogeler.filter(o => gizliMi(o.id)).map(o => o.id);
+        gizliYap(idler, false); tost(`${idler.length} yazı akışa geri getirildi`); }}));
+  }
   function kisaAdres(a){ return (a||"").replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""); }
 
   // ───────── veri
@@ -779,7 +830,8 @@ footer a{color:var(--soluk)}
       .map(o => Object.assign(o, {_t: zaman(o), _b: new Date(o.bulunma || 0)})).sort((a,b) => b._t - a._t);
     // Akışta her kişinin en fazla son AKIS_KISI_BASINA içeriği, AKIS_GUN günden yeniler (yazar sayfasındaki sayılar bütün kayda bakar)
     const sinir = Date.now() - AKIS_GUN * 864e5, say = {};
-    akisOgeleri = ogeler.filter(o => o._t.getTime() > sinir && (say[o.yazar] = (say[o.yazar] || 0) + 1) <= AKIS_KISI_BASINA);
+    akisKapsami = ogeler.filter(o => o._t.getTime() > sinir && (say[o.yazar] = (say[o.yazar] || 0) + 1) <= AKIS_KISI_BASINA);
+    akisSuz(); ayarGizliCiz();
   }
   // Türkçe harfleri sadeleştirip küçültür (programdaki sade() ile aynı mantık)
   function katla(s){
@@ -964,6 +1016,8 @@ footer a{color:var(--soluk)}
       if (okunanlar.has(o.id)) meta.append(el("button",{class:"okunmadi-dugme", type:"button",
         title:"Okunmadı olarak işaretle", "aria-label":"Okunmadı olarak işaretle", text:"↺ Okunmadı yap",
         onclick: e => { e.preventDefault(); okunmadiIsaretle([o.id]); akisCiz(); tost("Okunmadı olarak işaretlendi"); }}));
+      meta.append(el("button",{class:"kaldir-dugme", type:"button", title:"Akıştan kaldır", "aria-label":"Akıştan kaldır", text:"✕",
+        onclick: e => { e.preventDefault(); kaldirSor(o); }}));
       li.append(meta, a);
       if (o.ozet && o.ozet !== o.baslik) li.append(el("p",{class:"ozet", text:o.ozet}));
       ul.append(li);
@@ -1133,7 +1187,7 @@ footer a{color:var(--soluk)}
         onclick: () => { depo.yaz("b_aralik", d); bultenCiz(); }}));
     }
     const sinir = Date.now() - Number(aralik) * 3600e3;
-    const liste = ogeler.filter(o => o._t.getTime() > sinir);
+    const liste = ogeler.filter(o => o._t.getTime() > sinir && !gizliMi(o.id));
     const ic = $("bultenIcerik"); ic.replaceChildren();
     if (!liste.length){ ic.append(el("div",{class:"bos", text:"Bu aralıkta yeni içerik yok."})); return; }
     const kisiler = new Map();
@@ -1868,7 +1922,13 @@ footer a{color:var(--soluk)}
   $("kaynakAra").addEventListener("input", e => { durum.kaynakAra = e.target.value; kaynaklarCiz(); });
   $("dahaBtn").addEventListener("click", () => { durum.limit += 120; akisCiz(); });
   $("ekleBtn").addEventListener("click", () => ekleAc());
-  for (const d of [$("ekleLevha"), $("menuLevha"), $("yazarLevha"), $("adLevha"), $("yazarSecLevha")]) d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  for (const d of [$("ekleLevha"), $("menuLevha"), $("yazarLevha"), $("adLevha"), $("yazarSecLevha"), $("kaldirLevha")]) d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  $("kaldirLevha").addEventListener("close", () => {
+    const o = kaldirilacak; kaldirilacak = null;
+    if (!o || $("kaldirLevha").returnValue !== "kaldir") return;
+    gizliYap([o.id], true);
+    tost("Akıştan kaldırıldı", 6000, {yazi: "Geri al", fn: () => gizliYap([o.id], false)});
+  });
 
   // aşağı çekip yenile
   (function(){

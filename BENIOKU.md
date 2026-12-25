@@ -100,12 +100,14 @@ Yeni türlerle ilgili bilmen gerekenler:
 
 Açtığın yazılar soluk görünür. Yanlışlıkla okundu sayılanı kartındaki **↺ Okunmadı yap** ile geri alabilirsin.
 
+Bir yazıyı akışta görmek istemiyorsan kartın sağ üstündeki kırmızı **✕**'e bas. "Akıştan kaldırmayı onaylıyor musun?" penceresinde **Kaldır** dersen yazı akıştan, yazar sayfasından ve Günün özeti'nden kalkar ve okundu sayılır. Hemen çıkan **Geri al** ile vazgeçebilirsin; sonradan **Ayarlar → Akıştan kaldırdıkların → Hepsini geri getir** ile hepsi geri gelir. Kaldırdığın yazının yerine o yazarın daha eski bir yazısı gelmez. Eşitleme açıksa kaldırma ve geri getirme diğer cihazlarına da geçer.
+
 Okundu işaretlerini telefonunla bilgisayarın arasında eşitleyebilirsin:
 1. Her iki cihazda da Takip'i aç ve **Ayarlar → GitHub bağlantısı** bölümüne anahtarı gir (telefonda kullandığın anahtarı bilgisayarda da kullanabilirsin).
 2. Birinci cihazda **Ayarlar → Cihazlar arası eşitleme** bölümünde bir parola belirle ve **Eşitlemeyi aç**'a bas.
 3. Diğer cihazda aynı parolayı gir.
 
-Bundan sonra uygulama her açılışta ve bir yazıyı okuduğunda ya da okunmadı yaptığında birkaç saniye içinde eşitlenir. Bu bilgiler depodaki ayrı bir **okundu** dalında, senin parolanla şifrelenmiş olarak durur; depo herkese açık olsa da kimse okuyamaz. Parolayı unutursan aynı bölümden yeni parola belirleyip baştan başlayabilirsin; bu cihazdaki işaretlerin kaybolmaz.
+Bundan sonra uygulama her açılışta ve bir yazıyı okuduğunda, okunmadı yaptığında ya da akıştan kaldırdığında birkaç saniye içinde eşitlenir. Bu bilgiler depodaki ayrı bir **okundu** dalında, senin parolanla şifrelenmiş olarak durur; depo herkese açık olsa da kimse okuyamaz. Parolayı unutursan aynı bölümden yeni parola belirleyip baştan başlayabilirsin; bu cihazdaki işaretlerin kaybolmaz.
 
 ## Sevdiğim yazarlar (★)
 
