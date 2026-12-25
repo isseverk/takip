@@ -811,5 +811,12 @@
     "MUSTAFA KARAALİOĞLU",
     "HAYRİ KOZANOĞLU",
     "gökçer tahincioğlu"
+  ],
+  "ad_degisiklikleri": [
+    {
+      "eski": "gökçer tahincioğlu",
+      "yeni": "GÖKÇER TAHİNCİOĞLU",
+      "zaman": "2026-12-25T01:36:54.694Z"
+    }
   ]
 }
