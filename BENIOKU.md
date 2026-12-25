@@ -102,12 +102,14 @@ Açtığın yazılar soluk görünür. Yanlışlıkla okundu sayılanı kartınd
 
 Bir yazıyı akışta görmek istemiyorsan kartın sağ üstündeki kırmızı **✕**'e bas. "Akıştan kaldırmayı onaylıyor musun?" penceresinde **Kaldır** dersen yazı akıştan, yazar sayfasından ve Günün özeti'nden kalkar ve okundu sayılır. Hemen çıkan **Geri al** ile vazgeçebilirsin; sonradan **Ayarlar → Akıştan kaldırdıkların → Hepsini geri getir** ile hepsi geri gelir. Kaldırdığın yazının yerine o yazarın daha eski bir yazısı gelmez. Eşitleme açıksa kaldırma ve geri getirme diğer cihazlarına da geçer.
 
+Çok beğendiğin bir yazıyı saklamak için kartın sağ üstündeki **🔖** (arşiv) düğmesine bas ve "Bu yazıyı arşivlemek istiyor musun?" penceresinde **Arşivle** de. Arşivlenen yazının düğmesi dolu görünür; Akış'taki filtre satırında **🔖 Arşiv** belirir ve oraya basınca bütün arşiv açılır (arama da çalışır). Arşiv, yazının başlığını, adresini, yazarını ve tarihini kendisi sakladığı için yazı 30 günü geçip akıştan düşse de arşivde kalır. Arşivden çıkarmak için arşivdeki yazının 🔖 düğmesine basıp onayla. Arşiv okundu işaretleriyle birlikte şifreli eşitlenir; eşitleme açıksa telefon değişse ya da tarayıcı verisi silinse de kaybolmaz.
+
 Okundu işaretlerini telefonunla bilgisayarın arasında eşitleyebilirsin:
 1. Her iki cihazda da Takip'i aç ve **Ayarlar → GitHub bağlantısı** bölümüne anahtarı gir (telefonda kullandığın anahtarı bilgisayarda da kullanabilirsin).
 2. Birinci cihazda **Ayarlar → Cihazlar arası eşitleme** bölümünde bir parola belirle ve **Eşitlemeyi aç**'a bas.
 3. Diğer cihazda aynı parolayı gir.
 
-Bundan sonra uygulama her açılışta ve bir yazıyı okuduğunda, okunmadı yaptığında ya da akıştan kaldırdığında birkaç saniye içinde eşitlenir. Bu bilgiler depodaki ayrı bir **okundu** dalında, senin parolanla şifrelenmiş olarak durur; depo herkese açık olsa da kimse okuyamaz. Parolayı unutursan aynı bölümden yeni parola belirleyip baştan başlayabilirsin; bu cihazdaki işaretlerin kaybolmaz.
+Bundan sonra uygulama her açılışta ve bir yazıyı okuduğunda, okunmadı yaptığında, akıştan kaldırdığında ya da arşivlediğinde birkaç saniye içinde eşitlenir. Bu bilgiler depodaki ayrı bir **okundu** dalında, senin parolanla şifrelenmiş olarak durur; depo herkese açık olsa da kimse okuyamaz. Parolayı unutursan aynı bölümden yeni parola belirleyip baştan başlayabilirsin; bu cihazdaki işaretlerin kaybolmaz.
 
 ## Sevdiğim yazarlar (★)
 
