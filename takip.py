@@ -1523,6 +1523,49 @@ def eski_ozellik_kayitlarini_temizle(ayar_yolu: Path) -> None:
         print("– kaldırılan özelliklerin kayıtları silindi: " + ", ".join(silinen))
 
 
+def artiklari_temizle(ayar_yolu: Path) -> None:
+    """Takipten çıkarılan kişi ve kaynakların telefon dosyasında (kaynaklar_uygulama.json) kalan izlerini siler:
+    telefondan eklenip kapatılan kişi ve kaynaklar, artık var olmayan kişilerin ad düzeltmeleri, sevdiklerim
+    işaretleri ve arama geçmişi. kaynaklar.yaml'daki kapalı kişi ve kaynaklar dosyada durduğu sürece kapalı tutulur."""
+    yol = Path(ayar_yolu).with_name(UYGULAMA_DOSYASI)
+    try:
+        uyg = json.loads(yol.read_text(encoding="utf-8"))
+        with open(ayar_yolu, encoding="utf-8") as f:
+            ham = [bosluk(y.get("ad")) for y in _liste((yaml.safe_load(f) or {}).get("yazarlar")) if isinstance(y, dict)]
+    except Exception:
+        return
+    once = json.dumps(uyg, ensure_ascii=False, sort_keys=True)
+    esleme = {k: v for k, v in (uyg.get("ad_esleme") or {}).items() if k in ham} if isinstance(uyg.get("ad_esleme"), dict) else {}
+    yaml_adlar = {_ad_esle(esleme, a) for a in ham}
+    kapali_kisi, kapali = set(_liste(uyg.get("kapali_yazarlar"))), set(_liste(uyg.get("kapali")))
+    yazarlar, silinen = [], []
+    for uy in _liste(uyg.get("yazarlar")):
+        if not isinstance(uy, dict):
+            continue
+        ad = bosluk(uy.get("ad"))
+        kaynaklar = [k for k in _liste(uy.get("kaynaklar")) if not (isinstance(k, dict) and kaynak_anahtari(ad, k) in kapali)]
+        if ad in kapali_kisi or (not kaynaklar and ad not in yaml_adlar):
+            silinen.append(ad)
+            continue
+        yazarlar.append(dict(uy, kaynaklar=kaynaklar))
+    uyg["yazarlar"], uyg["ad_esleme"] = yazarlar, esleme
+    uyg["kapali_yazarlar"] = [a for a in _liste(uyg.get("kapali_yazarlar")) if a in yaml_adlar]
+    ayar = ayar_oku(ayar_yolu, uyg)
+    yaml_anahtar = {kaynak_anahtari(y["ad"], k) for y in ayar["yazarlar"] for k in y["kaynaklar"] if k.get("_kok") == "yaml"}
+    uyg["kapali"] = [a for a in _liste(uyg.get("kapali")) if a in yaml_anahtar]
+    kisiler = {y["ad"] for y in ayar["yazarlar"]}
+    gorunen = {y["ad"] for y in ayar["yazarlar"] if y.get("aktif") is not False and any(k.get("aktif") is not False for k in y["kaynaklar"])}
+    if isinstance(uyg.get("favoriler"), list):
+        uyg["favoriler"] = [a for a in uyg["favoriler"] if a in gorunen]
+    gerekli = kisiler | set((uyg.get("oneriler") or {}).keys()) | {a.get("ad") for a in _liste(uyg.get("aranacaklar")) if isinstance(a, dict)}
+    for alan in ("kesif", "reddedilen"):
+        if isinstance(uyg.get(alan), dict):
+            uyg[alan] = {a: v for a, v in uyg[alan].items() if a in gerekli}
+    if json.dumps(uyg, ensure_ascii=False, sort_keys=True) != once:
+        yol.write_text(json.dumps(uyg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("– takipten çıkarılanların artıkları silindi" + (": " + ", ".join(silinen) if silinen else ""))
+
+
 # Kaynak türü → ürettiği içerik türü (akış temizliğinde kullanılır)
 KAYNAK_ICERIK_TURU = {"sayfa": "yazi", "rss": "yazi", "google_haber": "yazi", "aktarim": "yazi", "youtube": "video", "youtube_ara": "video",
                       "bluesky": "paylasim", "telegram": "paylasim", "podcast": "podcast",
@@ -1706,16 +1749,16 @@ def kaynak_anahtari(ad: str, k: dict) -> str:
                                or k.get("yazar_dizini") or k.get("rss_url") or k.get("site") or k.get("arama")))
 
 
-def ayar_oku(yol: Path) -> dict:
+def ayar_oku(yol: Path, uyg_icerik: dict | None = None) -> dict:
     """kaynaklar.yaml'ı okur; telefondaki uygulamanın yaptığı değişiklikleri
-    (kaynaklar_uygulama.json) üzerine ekler."""
+    (kaynaklar_uygulama.json, ya da verilmişse uyg_icerik) üzerine ekler."""
     with open(yol, encoding="utf-8") as f:
         ayar = yaml.safe_load(f) or {}
     ayar.setdefault("ayarlar", {})
     ayar.setdefault("yazarlar", [])
     uyg_yol = Path(yol).with_name(UYGULAMA_DOSYASI)
-    uyg = {}
-    if uyg_yol.exists():
+    uyg = uyg_icerik if uyg_icerik is not None else {}
+    if uyg_icerik is None and uyg_yol.exists():
         try:
             uyg = json.loads(uyg_yol.read_text(encoding="utf-8")) or {}
         except Exception as e:
@@ -1957,11 +2000,11 @@ def ad_degisikliklerini_uygula(ayar_yolu: Path, durum: dict) -> bool:
                 esleme.pop(asil)
         uyg["kapali"] = [anahtar.get(x, x) for x in _liste(uyg.get("kapali"))]
         uyg["kapali_yazarlar"] = [yeni if x == eski else x for x in _liste(uyg.get("kapali_yazarlar"))]
+        if not eski_kapali:                      # takip edilen kişi yeni adıyla da görünür kalsın
+            uyg["kapali_yazarlar"] = [a for a in uyg["kapali_yazarlar"] if a != yeni]
         for x in cakisan:
             if x["ad"] != yeni:
                 continue
-            if not eski_kapali:                  # takip edilen kişi gizli kaydı devralır, gizli kalmaz
-                uyg["kapali_yazarlar"] = [a for a in uyg["kapali_yazarlar"] if a != yeni]
             ortak = set(anahtar.values())
             acik = {anahtar[kaynak_anahtari(eski, k)] for k in y["kaynaklar"] if k.get("aktif") is not False}
             uyg["kapali"] = list(dict.fromkeys([a for a in uyg["kapali"] if a not in acik]
@@ -2028,6 +2071,7 @@ def calistir(ayar_yolu: Path, sadece_kontrol: bool = False, zorla_denetim: bool 
     if not sadece_kontrol:
         tek_yazi_kaynaklarini_cikar(ayar_yolu)   # yeniden aranacaklar varsa hemen aşağıda aranır
         eski_ozellik_kayitlarini_temizle(ayar_yolu)
+        artiklari_temizle(ayar_yolu)
     ayar = ayar_oku(ayar_yolu)
     a = ayar["ayarlar"]
     ist = Istemci(bekleme=float(a.get("istekler_arasi_bekleme", 0.7)))

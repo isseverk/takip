@@ -318,6 +318,7 @@ footer a{color:var(--soluk)}
       <button class="dugme ana" id="ekleBtn">+ Ekle</button>
     </div>
     <div id="baglantiUyari"></div>
+    <div id="kaynakUyari"></div>
     <div id="bekleyenKutu"></div>
     <p class="ipucu">İpucu: YouTube'da bir kanalı ya da Chrome'da bir yazar sayfasını açıp <b>Paylaş → Takip</b> dersen doğrudan buraya eklenir.</p>
     <div id="kaynakListe"></div>
@@ -1207,7 +1208,9 @@ footer a{color:var(--soluk)}
     const ikon = {tamam:"✓", sessiz:"!", bos:"!", kismen:"!", erisilemiyor:"✗", tasinmis_olabilir:"⇄"};
     const sinif = d => d === "tamam" || !d ? "tamam" : (d === "erisilemiyor" || d === "tasinmis_olabilir") ? "hata" : "uyari";
     const sorunlu = D.filter(d => d.durum && d.durum !== "tamam" && !denetimGizli(d));
-    const kutu = $("denetimUyari"); kutu.replaceChildren();
+    // uyarı hem Akış'ın hem Kaynaklar'ın en üstünde görünür (rozet Kaynaklar sekmesinde)
+    for (const kutu of [$("denetimUyari"), $("kaynakUyari")]){
+    kutu.replaceChildren();
     if (sorunlu.length){
       const det = el("details",{class:"uyari-kutu"}, el("summary",{text:`⚠ ${sorunlu.length} yazar için takip listesini kontrol et`}));
       const ul = el("ul");
@@ -1222,6 +1225,7 @@ footer a{color:var(--soluk)}
       }
       det.append(ul);
       kutu.append(det);
+    }
     }
     const liste = $("denetimListe"); liste.replaceChildren();
     for (const d of D){

@@ -64,57 +64,12 @@ yazarlar:
         url: https://yetkinreport.com/feed/
         yazar_filtresi: Murat Yetkin
 
-  - ad: Barış Pehlivan
-    kaynaklar:
-      - tur: sayfa
-        etiket: Cumhuriyet
-        url: https://www.cumhuriyet.com.tr/yazarlar/baris-pehlivan
-        link_deseni: '/yazarlar/baris-pehlivan/.+-\d+$'
-
-  - ad: İsmail Saymaz
-    kaynaklar:
-      - tur: sayfa
-        etiket: Sözcü
-        url: https://www.sozcu.com.tr/ismail-saymaz-a36
-        link_deseni: 'sozcu\.com\.tr/[a-z0-9-]+-p\d+$'
-        dogrula: true
-        bos_uyarma: true   # site 18 Kasım 2026'dan beri yazılarını yayımlamıyor; yeniden başlarsa kendiliğinden gelir
-      - tur: aktarim
-        etiket: T24 aktarımı
-        site: t24.com.tr
-
   - ad: Mahfi Eğilmez
     kaynaklar:
       - tur: rss
         etiket: Kendime Yazılar
         url: https://www.mahfiegilmez.com/feeds/posts/default
         kesfet: https://www.mahfiegilmez.com/
-
-  - ad: Uğur Gürses
-    sessizlik_gun: 16   # haftada bir yazıyor
-    kaynaklar:
-      - tur: sayfa
-        etiket: Oksijen
-        url: https://gazeteoksijen.com/yazarlar/ugur-gurses
-        link_deseni: 'gazeteoksijen\.com/yazarlar/ugur-gurses/.+-\d+$'
-        dogrula: true
-        # Oksijen bulut sunucularını engelliyor; Google Haberler yedeğinde adı her sayfada geçtiği için
-        # adresi çözülemeyen sonuçları alma (yalnızca köşe yazısı olduğu kesin olanlar gelsin)
-        yedek_dogrula: true
-
-  - ad: Soner Yalçın
-    kaynaklar:
-      - tur: sayfa
-        etiket: Nefes
-        url: https://www.nefes.com.tr/yazarlar/soner-yalcin
-        link_deseni: '/yazarlar/soner-yalcin/.+-\d+$'
-
-  - ad: Can Ataklı
-    kaynaklar:
-      - tur: sayfa
-        etiket: Nefes
-        url: https://www.nefes.com.tr/yazarlar/can-atakli
-        link_deseni: '/yazarlar/can-atakli/.+-\d+$'
 
   - ad: Murat Ağırel
     kaynaklar:
@@ -131,14 +86,8 @@ yazarlar:
         url: https://www.cumhuriyet.com.tr/yazarlar/sinan-meydan
         link_deseni: '/yazarlar/sinan-meydan/.+-\d+$'
 
-  - ad: Barış Terkoğlu
-    kaynaklar:
-      - tur: sayfa
-        etiket: Cumhuriyet
-        url: https://www.cumhuriyet.com.tr/yazarlar/baris-terkoglu
-        link_deseni: '/yazarlar/baris-terkoglu/.+-\d+$'
-
   - ad: Timur Soykan
+    sessizlik_gun: 30   # ayda 2-4 yazı yazıyor, iki yazı arası 20 günü bulabiliyor
     kaynaklar:
       - tur: sayfa
         etiket: BirGün
@@ -154,14 +103,6 @@ yazarlar:
         url: https://www.evrensel.net/yazar/137/fehim-tastekin
         link_deseni: 'evrensel\.net/yazi/\d+/'
 
-  - ad: Zafer Arapkirli
-    kaynaklar:
-      - tur: sayfa
-        etiket: BirGün
-        yazar_dizini: https://www.birgun.net/yazarlar
-        link_deseni: 'birgun\.net/makale/.+-\d+$'
-        dogrula: true
-
   - ad: Faruk Bildirici
     sessizlik_gun: 16   # haftada bir yazıyor
     kaynaklar:
@@ -169,11 +110,6 @@ yazarlar:
         etiket: farukbildirici.com
         url: https://www.farukbildirici.com/feed/
         kesfet: https://www.farukbildirici.com/
-      - tur: sayfa
-        etiket: BirGün
-        yazar_dizini: https://www.birgun.net/yazarlar
-        link_deseni: 'birgun\.net/makale/.+-\d+$'
-        dogrula: true
 
 # ─────────────────────────────────────────────────────────────
 #  EKŞİ SÖZLÜK ve INSTAGRAM ÖRNEKLERİ
