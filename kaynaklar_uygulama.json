@@ -792,5 +792,12 @@
     "HAYRİ KOZANOĞLU",
     "GÖKÇER TAHİNCİOĞLU",
     "ergin yıldızoğlu"
+  ],
+  "ad_degisiklikleri": [
+    {
+      "eski": "ergin yıldızoğlu",
+      "yeni": "ERGİN YILDIZOĞLU",
+      "zaman": "2026-12-25T05:24:24.067Z"
+    }
   ]
 }
