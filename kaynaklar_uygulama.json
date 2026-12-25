@@ -431,5 +431,12 @@
     "GÖKÇER TAHİNCİOĞLU",
     "ERGİN YILDIZOĞLU",
     "BARIŞ TERKOĞLU"
+  ],
+  "ad_degisiklikleri": [
+    {
+      "eski": "akif beki",
+      "yeni": "AKİF BEKİ",
+      "zaman": "2026-12-25T10:19:21.084Z"
+    }
   ]
 }
