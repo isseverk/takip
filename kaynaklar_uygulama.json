@@ -209,7 +209,7 @@
       ]
     },
     {
-      "ad": "gökçer tahincioğlu",
+      "ad": "GÖKÇER TAHİNCİOĞLU",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -438,7 +438,7 @@
     },
     "GÖKÇER TAHİNCİOĞLU": {
       "durum": "bulundu",
-      "zaman": "2026-11-08T09:18:10.515Z",
+      "zaman": "2026-12-19T08:01:25.815Z",
       "aciklama": "T24 (onaylandı)"
     },
     "BEKİR AĞIRDIR": {
@@ -510,11 +510,6 @@
       "durum": "bulunamadi",
       "zaman": "2026-12-19T15:28:43.288Z",
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
-    },
-    "gökçer tahincioğlu": {
-      "durum": "bulundu",
-      "zaman": "2026-12-19T08:01:25.815Z",
-      "aciklama": "T24 (onaylandı)"
     },
     "murat batı": {
       "durum": "bulundu",
@@ -702,9 +697,6 @@
       "site|sendika.org",
       "site|yurtsever.org.tr"
     ],
-    "gökçer tahincioğlu": [
-      "site|aposto.com"
-    ],
     "ergin yıldızoğlu": [
       "site|sendika.org"
     ],
@@ -810,13 +802,6 @@
     "TOLGA ŞARDAN",
     "MUSTAFA KARAALİOĞLU",
     "HAYRİ KOZANOĞLU",
-    "gökçer tahincioğlu"
-  ],
-  "ad_degisiklikleri": [
-    {
-      "eski": "gökçer tahincioğlu",
-      "yeni": "GÖKÇER TAHİNCİOĞLU",
-      "zaman": "2026-12-25T01:36:54.694Z"
-    }
+    "GÖKÇER TAHİNCİOĞLU"
   ]
 }
