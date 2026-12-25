@@ -986,7 +986,7 @@ footer a{color:var(--soluk)}
   }
 
   // ───────── GÜNDEM: haber yayınlarından en önemli olaylar (gundem.py hazırlar; günde iki özet)
-  const G_KONU = [["hepsi","Tümü"], ["gundem","Türkiye"], ["tekirdag","Tekirdağ"], ["dunya","Dünya"], ["ekonomi","Ekonomi"], ["yapayzeka","Yapay zekâ"], ["spor","Spor"]];
+  const G_KONU = [["hepsi","Tümü"], ["dunya","Dünya"], ["yapayzeka","Yapay zekâ"], ["spor","Spor"]];
   const G_AD = {gundem:"Türkiye", tekirdag:"Tekirdağ", dunya:"Dünya", ekonomi:"Ekonomi", yapayzeka:"Yapay zekâ", spor:"Spor"};
   const G_ILK = 3;            // "Tümü" görünümünde her konudan önce kaç haber açık dursun (gerisi "… haber daha")
   const gTur = o => o.konu;
@@ -1100,7 +1100,9 @@ footer a{color:var(--soluk)}
       bozuk.sort((a, b) => (b.hata_sayisi || 0) - (a.hata_sayisi || 0)).forEach(k => satir(k, "✗", "ikon-hata", k.hata + (k.hata_sayisi > 1 ? ` · art arda ${k.hata_sayisi} kontrol` : ""), true)); }
     if (sessiz.length){ bolum("Açılıyor ama haber vermiyor"); sessiz.forEach(k => satir(k, "!", "ikon-hata", gun(k) >= 1 ? `${Math.floor(gun(k))} gündür yeni haber yok` : "Son 24 saatte haber yok", gun(k) >= 3)); }
     if (yedek.length){ bolum("Yedekten okunanlar", "Site programı engelliyor; haber başlıkları Google Haberler’den alınıyor."); yedek.forEach(k => satir(k, "↻", "ikon-tamam", "")); }
-    for (const [kod, ad] of G_KONU){ const b = iyi.filter(k => (k.konu || "gundem") === kod); if (b.length){ bolum(ad); b.forEach(k => satir(k, "✓", "ikon-tamam", "")); } }
+    // Türkiye ve ekonomi yayınlarının haberleri gösterilmez ama dünya haberlerinin yayın sayısına katılır
+    const gruplar = G_KONU.concat([["gundem","Türkiye yayınları (yalnızca sayım için)"], ["ekonomi","Ekonomi yayınları (yalnızca sayım için)"]]);
+    for (const [kod, ad] of gruplar){ const b = iyi.filter(k => (k.konu || "gundem") === kod); if (b.length){ bolum(ad); b.forEach(k => satir(k, "✓", "ikon-tamam", "")); } }
   }
 
   // ───────── GÜNÜN ÖZETİ

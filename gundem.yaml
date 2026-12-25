@@ -13,8 +13,6 @@
 #            yapay zekâ haberleri başlığından tanınır ve kendiliğinden bu konuya girer.
 #    grup  : aynı sahibin yayınları (ikinci ve sonrası daha az sayılır)
 #    dil   : en → İngilizce akış; yalnızca yapay zekâ konusunda kullanılır
-#    tur: arama + ara : RSS yerine Google Haberler'de arama yapar. Aranan yer adı başlıkta geçmelidir.
-#            Yalnızca konu: tekirdag ile kullanılır.
 #    yedek : site programı engellerse başlıklar Google Haberler'den alınır (yalnızca alan adını yaz)
 #  Geçici kapatmak için satıra  aktif: false  ekle.
 # ─────────────────────────────────────────────────────────────
@@ -26,15 +24,14 @@ ayarlar:
   gelismeler: true        # false: özete girmiş bir konu, yeni bilgi çıksa bile bir hafta boyunca hiç dönmez
   hafta_ozeti: true       # pazar akşamı haftanın en çok yayında çıkan 10 haberi
   saklama_saat: 36        # olaylar kaç saat tutulsun
+  # Gündem'de yalnızca Dünya, Yapay zekâ ve Spor görünür. Türkiye ve ekonomi yayınları yine okunur:
+  # dünya haberlerini veren yayın sayısını onlar artırır, kendi haberleri gösterilmez.
   # Önem eşiği: özete girmek için haberi en az kaç AYRI yayın vermiş olmalı?
   # Özet uzun gelirse sayıyı artır, kısa gelirse azalt.
   en_az_kaynak:
-    gundem: 8             # Türkiye (kaza ve asayiş haberleri hiç alınmaz)
     dunya: 5
-    ekonomi: 8
     yapayzeka: 2          # bu konuyu az yayın izler, eşik bu yüzden düşük
     spor: 7
-    tekirdag: 2           # yerel yayınlar dahil
   # Spor: yalnızca başlığında bu adlardan biri geçen haberler alınır. Başkan ya da teknik direktör
   # değişirse adını burada değiştir. Bütün spor haberleri için listeyi boş bırak: []
   spor_yalniz: [Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor, Okan Buruk, Serdal Adalı]
@@ -108,6 +105,3 @@ kaynaklar:
   - {ad: TRT Haber, grup: kamu, konu: spor, url: "https://www.trthaber.com/spor_articles.rss"}
   - {ad: CNN Türk, grup: demiroren, konu: spor, url: "https://www.cnnturk.com/feed/rss/spor/news"}
   - {ad: Sabah, konu: spor, url: "https://www.sabah.com.tr/rss/spor.xml"}
-
-  # ── Tekirdağ (Google Haberler araması) — satırın başına # koyarsan konu kalkar
-  - {ad: "Google Haberler: Tekirdağ", tur: arama, konu: tekirdag, ara: "Tekirdağ OR Çorlu OR Çerkezköy OR Süleymanpaşa OR Kapaklı OR Ergene OR Malkara OR Hayrabolu OR Muratlı OR Şarköy OR Marmaraereğlisi"}

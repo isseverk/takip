@@ -28,9 +28,9 @@ import yaml
 from bs4 import BeautifulSoup
 
 TR_SAAT = timezone(timedelta(hours=3))
-# Uygulamada görünen konular. Kültür ve bilim-teknoloji haberleri de tanınır ama gösterilmez;
-# tanınmasalardı "Türkiye" başlığının altına karışırlardı.
-KONULAR = ("gundem", "tekirdag", "dunya", "ekonomi", "yapayzeka", "spor")
+# Uygulamada görünen konular. Türkiye, ekonomi, kültür ve bilim-teknoloji haberleri de tanınır ama gösterilmez;
+# tanınmasalardı dünya haberlerinin arasına karışırlardı. Türkçe genel yayınlar bu yüzden okunmaya devam eder.
+KONULAR = ("dunya", "yapayzeka", "spor")
 
 # Birleştirme eşikleri (gerçek başlıklarla ayarlandı)
 ESIK_KATIL = 0.27          # başlık, olayın ortalamasına bu kadar benziyorsa katılır (olay büyüdükçe artar)

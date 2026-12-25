@@ -4,7 +4,7 @@ Takip ettiğin yazarların yeni köşe yazılarını, YouTube videolarını, pod
 
 Uygulamanın üç ekranı var:
 - **Akış:** Yeni içerikler en üstte, gün gün ayrılmış halde. Bir yazarın adına dokununca o yazarın sayfası açılır. Yazar filtresi, arama ve okundu işareti var. Yazar satırında **‹ ›** oklarıyla kayabilir ya da **☰ Yazar seç**'e dokunup listeden (isimle süzerek) seçebilirsin. Okunmuş bir yazının kartındaki **↺ Okunmadı yap** onu yeniden okunmamış yapar. Aşağı çekince yenilenir (bilgisayarda **F5**), internet yokken de son akışı gösterir. Kontroller 2 saatten uzun süredir yapılmadıysa en üstte uyarı çıkar.
-- **Gündem:** Türkiye'deki ve dünyadaki en önemli haberler, her sabah 08.00 ve akşam 20.00 özetiyle. Ayrıntısı aşağıda **Gündem sekmesi** bölümünde.
+- **Gündem:** Dünyadaki en önemli haberler, yapay zekâ ve dört büyük takımın spor haberleri, her sabah 08.00 ve akşam 20.00 özetiyle. Ayrıntısı aşağıda **Gündem sekmesi** bölümünde.
 - **Günün özeti:** Son 24 saatte, 3 günde ya da 7 günde gelenler kişiye göre toplu halde. Ana ekrandaki Takip simgesine uzun basıp **Günün özeti**'ni seçerek açılır.
 - **Kaynaklar:** Yazar ya da kanal ekleyip çıkarırsın, bir kaynağın adresini değiştirirsin, bir kişinin adını düzeltirsin (⋯ → **Adını düzelt**). Telefonda YouTube'da ya da Chrome'da açtığın bir sayfayı **Paylaş → Takip** ile doğrudan ekleyebilirsin.
 - **Ayarlar:** GitHub bağlantısı, cihazlar arası eşitleme ve "şimdi kontrol et" düğmesi.
@@ -169,16 +169,15 @@ Bilgisayarında `python takip.py --kontrol` komutunu çalıştırırsan her kayn
 
 Program 50'den fazla haber yayınının kendi RSS akışını yarım saatte bir okur, aynı olayı anlatan başlıkları birleştirir ve olayları **kaç ayrı yayının haber yaptığına göre** sıralar. Yapay zekâ kullanmaz; başlıklar yayınların kendi başlıklarıdır.
 
-- **Sabah ve akşam özeti:** Her gün 08.00 ve 20.00'den sonraki ilk kontrolde, önceki özetten bu yana önem eşiğini geçen bütün haberler toplanır. Sayı sınırı yoktur. Haberler konulara ayrılır: Türkiye, Tekirdağ, Dünya, Ekonomi, Yapay zekâ, Spor. Her konunun ilk 3 haberi açıktır; gerisi **"… haber daha"** düğmesindedir.
-- **Önem eşiği:** Türkiye ve ekonomi haberi için en az 8, dünya için 5, spor için 7, yapay zekâ ile Tekirdağ için 2 ayrı yayın. `gundem.yaml` içindeki `en_az_kaynak` bölümünden değiştirilir: özet uzun geliyorsa sayıyı artır, kısa geliyorsa azalt.
+- **Sabah ve akşam özeti:** Her gün 08.00 ve 20.00'den sonraki ilk kontrolde, önceki özetten bu yana önem eşiğini geçen bütün haberler toplanır. Sayı sınırı yoktur. Haberler üç konuya ayrılır: Dünya, Yapay zekâ, Spor. Her konunun ilk 3 haberi açıktır; gerisi **"… haber daha"** düğmesindedir.
+- **Önem eşiği:** Dünya haberi için en az 5, spor için 7, yapay zekâ için 2 ayrı yayın. `gundem.yaml` içindeki `en_az_kaynak` bölümünden değiştirilir: özet uzun geliyorsa sayıyı artır, kısa geliyorsa azalt.
+- **Türkiye ve ekonomi haberleri gösterilmez.** Bu yayınlar yine okunur, çünkü dünya haberlerini kaç yayının verdiğini onlar da artırır.
 - **Aynı haber ikinci kez çıkmaz:** Özete giren her haber bir hafta hatırlanır. Onu yazan yayın sayısı artsa da, haber başka başlıkla ya da İngilizce olarak yeniden gelse de özete girmez.
 - **yeni gelişme:** Daha önce özete girmiş bir konu ancak yeni başlıkların en az yarısında, eskilerde hiç geçmeyen bir bilgi varsa döner. Yeni başlığıyla görünür, altında önceki başlık yazar. Hiç istemiyorsan `gundem.yaml`'da `gelismeler: false` yap.
 - **Sıradaki özete kadar birikenler:** İki özet arasında çıkan haberler burada kapalı durur. Beklemeden bakmak istersen dokun.
 - **Yapay zekâ:** Bu konudaki haberler hangi yayında çıkarsa çıksın başlığından tanınır ve bu konuya girer. Yalnızca yapay zekâ yazan İngilizce akışlar ve Türkçe teknoloji yayınları da okunur; teknoloji yayınlarının öteki haberleri alınmaz.
 - **Spor:** Yalnızca Galatasaray, Fenerbahçe, Beşiktaş ve Trabzonspor haberleri alınır. Liste `gundem.yaml` içindeki `spor_yalniz` satırındadır.
-- **Gösterilmeyen konular:** Kültür-eğlence ve bilim-teknoloji haberleri tanınır ama özete girmez.
-- **Kaza ve asayiş haberleri alınmaz:** Trafik kazası, yangın, cinayet, uyuşturucu ve bahis operasyonu gibi haberler Türkiye ve Tekirdağ konularından elenir. Deprem ve sel, siyasi ya da kamusal davalar, gazetecilere ve belediyelere yönelik soruşturmalar ve en az 5 kişinin öldüğü olaylar kalır. Dünya haberlerine uygulanmaz.
-- **Tekirdağ:** Yerel yayınlar dahil, Tekirdağ'ın ya da bir ilçesinin adı başlıkta geçen haberler Google Haberler'den aranır. En az 2 yayının verdiği haberlerden en çok 10'u girer. Sosyal medya gönderileri alınmaz, genel özette çıkmış haber burada yinelenmez. Kaldırmak için `gundem.yaml` dosyasının son satırının başına `#` koy.
+- **Gösterilmeyen konular:** Kültür-eğlence ve bilim-teknoloji haberleri de tanınır ama özete girmez.
 - **Haftanın özeti:** Pazar 20.00 özetiyle birlikte, haftanın en çok yayında çıkan 10 haberi hazırlanır. Bir buçuk gün sekmenin en üstünde, sonra eski özetlerin yanında durur. Kapatmak için `gundem.yaml`'da `hafta_ozeti: false` yaz.
 - **Yayın sayısı:** "8 yayın"a dokununca aynı haberi kimin hangi başlıkla verdiği açılır. Aynı sahibin ikinci yayını sıralamada daha az sayılır.
 - **Süzülenler:** Burç, yayın akışı, "saat kaçta", çekiliş ve sınav sonucu, "deprem mi oldu" gibi sayfalar alınmaz.
