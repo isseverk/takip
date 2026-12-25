@@ -810,5 +810,12 @@
     "TOLGA ŞARDAN",
     "MUSTAFA KARAALİOĞLU",
     "HAYRİ KOZANOĞLU"
+  ],
+  "ad_degisiklikleri": [
+    {
+      "eski": "Barış pehlivan",
+      "yeni": "BARIŞ PEHLİVAN",
+      "zaman": "2026-12-25T01:22:42.342Z"
+    }
   ]
 }
