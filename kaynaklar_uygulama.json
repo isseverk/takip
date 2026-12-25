@@ -140,7 +140,7 @@
       ]
     },
     {
-      "ad": "barış terkoğlu",
+      "ad": "BARIŞ TERKOĞLU",
       "kaynaklar": [
         {
           "tur": "sayfa",
@@ -294,11 +294,6 @@
       "zaman": "2026-11-07T06:31:15+00:00",
       "aciklama": "Gazete Oku, YouTube"
     },
-    "barış terkoğlu": {
-      "durum": "bulundu",
-      "zaman": "2026-12-18T23:39:27.965Z",
-      "aciklama": "Cumhuriyet (onaylandı)"
-    },
     "akif beki": {
       "durum": "bulunamadi",
       "zaman": "2026-12-18T23:36:38.397Z",
@@ -353,6 +348,11 @@
       "durum": "bulundu",
       "zaman": "2026-12-19T23:13:38.583Z",
       "aciklama": "Cumhuriyet (onaylandı)"
+    },
+    "BARIŞ TERKOĞLU": {
+      "durum": "bulundu",
+      "zaman": "2026-12-18T23:39:27.965Z",
+      "aciklama": "Cumhuriyet (onaylandı)"
     }
   },
   "oneriler": {},
@@ -398,9 +398,6 @@
     "akif beki": [
       "site|diken.com.tr"
     ],
-    "barış terkoğlu": [
-      "site|12punto.com.tr"
-    ],
     "abdülkadir selvi": [
       "youtube_ara|abdulkadir selvi"
     ],
@@ -427,6 +424,9 @@
     ],
     "EVREN BALTA": [
       "site|karar.com"
+    ],
+    "BARIŞ TERKOĞLU": [
+      "site|12punto.com.tr"
     ]
   },
   "ad_esleme": {
@@ -465,6 +465,8 @@
     "MUSTAFA KARAALİOĞLU",
     "HAYRİ KOZANOĞLU",
     "GÖKÇER TAHİNCİOĞLU",
-    "ERGİN YILDIZOĞLU"
+    "ERGİN YILDIZOĞLU",
+    "BARIŞ TERKOĞLU",
+    "BARIŞ PEHLİVAN"
   ]
 }
