@@ -255,122 +255,14 @@
       ]
     }
   ],
-  "kapali": [
-    "bd18cc8f160c",
-    "4d43e995a22b",
-    "0ba720b5a3bb",
-    "5cd09afc0398",
-    "9c3b80a49da9"
-  ],
-  "kapali_yazarlar": [
-    "ZAFER ARAPKİRLİ",
-    "BARIŞ PEHLİVAN",
-    "CAN ATAKLI",
-    "BARIŞ TERKOĞLU",
-    "UĞUR GÜRSES",
-    "İSMAİL SAYMAZ"
-  ],
+  "kapali": [],
+  "kapali_yazarlar": [],
   "aranacaklar": [],
   "kesif": {
-    "mustafa demirtaş": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:12:25+00:00",
-      "aciklama": "YouTube"
-    },
-    "emre özcan": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:12:47+00:00",
-      "aciklama": "Ülke TV, YouTube"
-    },
-    "sedef kabaş": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:22:53+00:00",
-      "aciklama": "YouTube"
-    },
-    "şirin payzın": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:30:08+00:00",
-      "aciklama": "T24"
-    },
-    "yılmaz özdil": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:30:42+00:00",
-      "aciklama": "Haber Hürriyeti, YouTube"
-    },
-    "ayşenur arslan": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:31:17+00:00",
-      "aciklama": "Günebakış Gazetesi Trabzon, YouTube"
-    },
-    "bahadır özgür": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:32:07+00:00",
-      "aciklama": "İlke TV, Diken"
-    },
-    "şaban sevinç": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:32:36+00:00",
-      "aciklama": "Odatv, YouTube"
-    },
-    "erdal sağlam": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:38:29+00:00",
-      "aciklama": "10Haber, YouTube"
-    },
-    "amberin zaman": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:38:35+00:00",
-      "aciklama": "TR724, YouTube"
-    },
-    "enver aysever": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:39:39+00:00",
-      "aciklama": "YouTube"
-    },
-    "ahmet şık": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:40:16+00:00",
-      "aciklama": "Cumhuriyet, T24, YouTube"
-    },
-    "can dündar": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:40:33+00:00",
-      "aciklama": "Medyascope, YouTube"
-    },
-    "evrim kepenek": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T08:00:32+00:00",
-      "aciklama": "Bianet, YouTube"
-    },
-    "bülent şık": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T08:01:00+00:00",
-      "aciklama": "YouTube"
-    },
-    "Mustafa demirtaş": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T15:27:01.705Z",
-      "aciklama": "YouTube'da adı geçen (onaylandı)"
-    },
-    "Emre özcan": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T15:26:54.917Z",
-      "aciklama": "YouTube'da adı geçen (onaylandı)"
-    },
     "TOLGA ŞARDAN": {
       "durum": "bulundu",
       "zaman": "2026-12-18T23:36:10.749Z",
       "aciklama": "T24 (onaylandı)"
-    },
-    "MURAT BATI": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T07:56:37+00:00",
-      "aciklama": "T24, YouTube"
-    },
-    "HAKAN AKSAY": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T08:00:20+00:00",
-      "aciklama": "T24, YouTube"
     },
     "EVREN BALTA": {
       "durum": "bulundu",
@@ -382,35 +274,10 @@
       "zaman": "2026-11-07T07:59:47+00:00",
       "aciklama": "T24"
     },
-    "TOLGA ŞİRİN": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:53:24+00:00",
-      "aciklama": "T24, YouTube"
-    },
-    "FÜSUN SARP NEBİL": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T08:00:27+00:00",
-      "aciklama": "T24"
-    },
     "NEVŞİN MENGÜ": {
       "durum": "bulunamadi",
       "zaman": "2026-11-08T08:48:29.329Z",
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
-    },
-    "YALÇIN KARATEPE": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:51:35+00:00",
-      "aciklama": "birgun.net, YouTube"
-    },
-    "MERDAN YANARDAĞ": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:40:05+00:00",
-      "aciklama": "birgun.net"
-    },
-    "ERDOĞAN SAĞLAM": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T07:56:58+00:00",
-      "aciklama": "T24, YouTube"
     },
     "GÖKÇER TAHİNCİOĞLU": {
       "durum": "bulundu",
@@ -422,20 +289,10 @@
       "zaman": "2026-11-07T06:52:10+00:00",
       "aciklama": "T24, MediaCat"
     },
-    "CANSU ÇAMLIBEL": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:52:22+00:00",
-      "aciklama": "T24, YouTube"
-    },
     "DENİZ ZEYREK": {
       "durum": "bulundu",
       "zaman": "2026-11-07T06:31:15+00:00",
       "aciklama": "Gazete Oku, YouTube"
-    },
-    "RUŞEN ÇAKIR": {
-      "durum": "bulundu",
-      "zaman": "2026-11-07T06:51:59+00:00",
-      "aciklama": "Medyascope, YouTube"
     },
     "barış terkoğlu": {
       "durum": "bulundu",
@@ -447,65 +304,15 @@
       "zaman": "2026-12-18T23:36:38.397Z",
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
     },
-    "yıldıray oğur": {
-      "durum": "bulundu",
-      "zaman": "2026-12-18T23:39:10.078Z",
-      "aciklama": "KARAR (onaylandı)"
-    },
-    "bercan tutar": {
-      "durum": "bulundu",
-      "zaman": "2026-12-18T23:38:25.191Z",
-      "aciklama": "Sabah (onaylandı)"
-    },
     "cansu çamlıbel": {
       "durum": "bulundu",
       "zaman": "2026-12-18T23:38:11.628Z",
       "aciklama": "T24 (onaylandı)"
     },
-    "ibrahim kahveci": {
-      "durum": "bulundu",
-      "zaman": "2026-12-18T23:37:41.619Z",
-      "aciklama": "KARAR (onaylandı)"
-    },
-    "çağrı mert bakırcı": {
-      "durum": "bulundu",
-      "zaman": "2026-12-19T07:30:47.601Z",
-      "aciklama": "Gazete Oksijen (onaylandı)"
-    },
-    "sedat ergin": {
-      "durum": "bulundu",
-      "zaman": "2026-12-19T07:36:11.104Z",
-      "aciklama": "Gazete Oksijen (onaylandı)"
-    },
-    "nurcan baysal": {
-      "durum": "bulundu",
-      "zaman": "2026-12-19T15:40:17.961Z",
-      "aciklama": "Gazete Oksijen (onaylandı)"
-    },
     "abdülkadir selvi": {
       "durum": "bulunamadi",
       "zaman": "2026-12-19T15:28:43.288Z",
       "aciklama": "Önerilen kaynaklar yanlış bulundu; adresi biliyorsan elle ekle"
-    },
-    "murat batı": {
-      "durum": "bulundu",
-      "zaman": "2026-12-19T08:00:59.276Z",
-      "aciklama": "T24 (onaylandı)"
-    },
-    "vahap coşkun": {
-      "durum": "bulundu",
-      "zaman": "2026-12-19T15:39:50.756Z",
-      "aciklama": "Serbestiyet (onaylandı)"
-    },
-    "füsun sarp nebil": {
-      "durum": "bulundu",
-      "zaman": "2026-12-19T07:58:29.900Z",
-      "aciklama": "T24 (onaylandı)"
-    },
-    "bağış erten": {
-      "durum": "bulundu",
-      "zaman": "2026-12-19T07:58:56.445Z",
-      "aciklama": "Gazete Oksijen (onaylandı)"
     },
     "ÖZGÜR GÜRBÜZ": {
       "durum": "bulunamadi",
@@ -532,11 +339,6 @@
       "zaman": "2026-12-18T23:38:46.903Z",
       "aciklama": "KARAR (onaylandı)"
     },
-    "BİNHAN ELİF YILMAZ": {
-      "durum": "bulundu",
-      "zaman": "2026-12-19T08:01:10.282Z",
-      "aciklama": "T24 (onaylandı)"
-    },
     "MUSTAFA KARAALİOĞLU": {
       "durum": "bulundu",
       "zaman": "2026-12-18T23:37:26.331Z",
@@ -555,9 +357,6 @@
   },
   "oneriler": {},
   "reddedilen": {
-    "BARIŞ PEHLİVAN": [
-      "site|sondakika.com"
-    ],
     "SONER YALÇIN": [
       "site|gazeteoku.com"
     ],
@@ -569,22 +368,8 @@
       "site|borsaningundemi.com",
       "site|haber.doviz.com"
     ],
-    "Timur Soykan": [
-      "site|gazetepencere.com"
-    ],
-    "MERDAN YANARDAĞ": [
-      "site|cumhuriyet.com.tr",
-      "site|ilketv.com.tr"
-    ],
     "TİMUR SOYKAN": [
       "site|gazetepencere.com"
-    ],
-    "şaban sevinç": [
-      "site|cumhuriyet.com.tr",
-      "site|hurriyet.com.tr"
-    ],
-    "bahadır özgür": [
-      "site|cumhuriyet.com.tr"
     ],
     "BEKİR AĞIRDIR": [
       "site|mediacat.com"
@@ -595,32 +380,12 @@
     "ÇİĞDEM TOKER": [
       "site|yurtsever.org.tr"
     ],
-    "AZİZ ÇELİK": [
-      "site|sendika.org",
-      "site|sondakika.com"
-    ],
     "TAHA AKYOL": [
       "site|gazeteoku.com"
-    ],
-    "GÜVEN SAK": [
-      "site|ekonomigazetesi.com"
-    ],
-    "SERVET YILDIRIM": [
-      "site|ekonomigazetesi.com"
     ],
     "MURAT AĞIREL": [
       "site|haberler.com",
       "site|sabah.com.tr"
-    ],
-    "UĞUR GÜRSES": [
-      "site|cumhuriyet.com.tr",
-      "site|diken.com.tr"
-    ],
-    "İSMAİL SAYMAZ": [
-      "site|cumhuriyet.com.tr"
-    ],
-    "YALÇIN KARATEPE": [
-      "site|cumhuriyet.com.tr"
     ],
     "DENİZ ZEYREK": [
       "site|nationalturk.com",
@@ -633,74 +398,11 @@
     "akif beki": [
       "site|diken.com.tr"
     ],
-    "yıldıray oğur": [
-      "site|serbestiyet.com"
-    ],
     "barış terkoğlu": [
       "site|12punto.com.tr"
     ],
-    "ruşen çakır": [
-      "site|notbir.com.tr",
-      "site|12punto.com.tr"
-    ],
-    "hakan kara": [
-      "site|velev.press",
-      "site|boldmedya.com"
-    ],
-    "soli özel": [
-      "site|sondakika.com"
-    ],
-    "burak arzova": [
-      "site|aposto.com"
-    ],
-    "serdar kuzuloğlu": [
-      "site|mediacat.com"
-    ],
-    "önder algedik": [
-      "site|dokuz8haber.net",
-      "site|sendika.org"
-    ],
-    "anne applebaum": [
-      "youtube|uco87bx_sst8xqlosqj6dqgq",
-      "youtube_ara|anne applebaum"
-    ],
-    "aziz çelik": [
-      "site|sendika.org",
-      "site|yurtsever.org.tr"
-    ],
-    "timothy snyder": [
-      "youtube|ucmy71fgkk5kmwde_tp3kbnq",
-      "youtube_ara|timothy snyder"
-    ],
-    "martin wolf": [
-      "youtube|uciiw6nxlvcyi9ft4kv52hcq",
-      "youtube_ara|martin wolf"
-    ],
-    "adam tooze": [
-      "youtube_ara|adam tooze"
-    ],
-    "ethan mollick": [
-      "youtube|ucuevinol2tlekzeeck50yug",
-      "youtube_ara|ethan mollick"
-    ],
-    "paul krugman": [
-      "site|diken.com.tr"
-    ],
-    "ben thompson": [
-      "youtube|ucy4p6f8vfxfzf6oozezmpaq",
-      "youtube_ara|ben thompson"
-    ],
     "abdülkadir selvi": [
       "youtube_ara|abdulkadir selvi"
-    ],
-    "javier blas": [
-      "youtube_ara|javier blas"
-    ],
-    "irfan donat": [
-      "site|gazeteoksijen.com"
-    ],
-    "thomas friedman": [
-      "youtube_ara|thomas friedman"
     ],
     "ÖZGÜR GÜRBÜZ": [
       "youtube|uc7qy2wrmkqdc5wnfayd-43a"
@@ -730,24 +432,14 @@
   "ad_esleme": {
     "Murat Yetkin": "MURAT YETKİN",
     "Fatih Altaylı": "FATİH ALTAYLI",
-    "Barış Pehlivan": "BARIŞ PEHLİVAN",
-    "İsmail Saymaz": "İSMAİL SAYMAZ",
     "Mahfi Eğilmez": "MAHFİ EĞİLMEZ",
-    "Uğur Gürses": "UĞUR GÜRSES",
-    "Can Ataklı": "CAN ATAKLI",
-    "Soner Yalçın": "SONER YALÇIN",
     "Sinan Meydan": "SİNAN MEYDAN",
     "Murat Ağırel": "MURAT AĞIREL",
-    "Barış Terkoğlu": "BARIŞ TERKOĞLU",
     "Timur Soykan": "TİMUR SOYKAN",
     "Fehim Taştekin": "FEHİM TAŞTEKİN",
-    "Zafer Arapkirli": "ZAFER ARAPKİRLİ",
     "Faruk Bildirici": "FARUK BİLDİRİCİ"
   },
   "favoriler": [
-    "UĞUR GÜRSES",
-    "GÜVEN SAK",
-    "EVRİM KEPENEK",
     "EVREN BALTA",
     "BEKİR AĞIRDIR",
     "BARÇIN YİNANÇ",
@@ -756,7 +448,6 @@
     "FARUK BİLDİRİCİ",
     "FATİH ALTAYLI",
     "FEHİM TAŞTEKİN",
-    "İSMAİL SAYMAZ",
     "MAHFİ EĞİLMEZ",
     "MURAT AĞIREL",
     "MURAT YETKİN",
