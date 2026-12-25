@@ -1936,9 +1936,15 @@ def ad_degisikliklerini_uygula(ayar_yolu: Path, durum: dict) -> bool:
         if not y:
             print(f"! ad düzeltme: '{eski}' bulunamadı")
             continue
-        if any(x is not y and x["ad"].casefold() == yeni.casefold() for x in ayar["yazarlar"]):
+        # Aynı adı taşıyan biri varsa: uygulamada görünüyorsa başka bir kişidir, değiştirme. Takipten çıkarılıp
+        # gizlenmişse (ör. listeden kaldırılıp isimle yeniden eklenen yazarın eski kaydı) ikisi tek kişide birleşir;
+        # gizli kaydın ortak olmayan kaynakları kapalı kalır.
+        gorunur = lambda x: x.get("aktif") is not False and not (x["kaynaklar"] and all(k.get("aktif") is False for k in x["kaynaklar"]))
+        cakisan = [x for x in ayar["yazarlar"] if x is not y and sade(x["ad"]) == sade(yeni)]
+        if any(gorunur(x) for x in cakisan) or (y.get("_kok") != "uygulama" and any(x.get("_kok") != "uygulama" for x in cakisan)):
             print(f"! ad düzeltme: '{yeni}' adında başka biri zaten var; '{eski}' değiştirilmedi")
             continue
+        eski_kapali = eski in _liste(uyg.get("kapali_yazarlar"))
         anahtar = {kaynak_anahtari(eski, k): kaynak_anahtari(yeni, k) for k in y["kaynaklar"]}
         for uy in _liste(uyg.get("yazarlar")):
             if isinstance(uy, dict) and bosluk(uy.get("ad")) == eski:
@@ -1951,8 +1957,19 @@ def ad_degisikliklerini_uygula(ayar_yolu: Path, durum: dict) -> bool:
                 esleme.pop(asil)
         uyg["kapali"] = [anahtar.get(x, x) for x in _liste(uyg.get("kapali"))]
         uyg["kapali_yazarlar"] = [yeni if x == eski else x for x in _liste(uyg.get("kapali_yazarlar"))]
+        for x in cakisan:
+            if x["ad"] != yeni:
+                continue
+            if not eski_kapali:                  # takip edilen kişi gizli kaydı devralır, gizli kalmaz
+                uyg["kapali_yazarlar"] = [a for a in uyg["kapali_yazarlar"] if a != yeni]
+            ortak = set(anahtar.values())
+            acik = {anahtar[kaynak_anahtari(eski, k)] for k in y["kaynaklar"] if k.get("aktif") is not False}
+            uyg["kapali"] = list(dict.fromkeys([a for a in uyg["kapali"] if a not in acik]
+                                               + [a for a in (kaynak_anahtari(yeni, k) for k in x["kaynaklar"]) if a not in ortak]))
+            print(f"✏ ad düzeltme: '{eski}', takipten çıkarılmış '{x['ad']}' kaydıyla birleştirildi")
+        uyg["kapali_yazarlar"] = list(dict.fromkeys(uyg["kapali_yazarlar"]))
         if isinstance(uyg.get("favoriler"), list):
-            uyg["favoriler"] = [yeni if x == eski else x for x in uyg["favoriler"]]
+            uyg["favoriler"] = list(dict.fromkeys(yeni if x == eski else x for x in uyg["favoriler"]))
         for alan in ("kesif", "oneriler", "reddedilen"):
             if isinstance(uyg.get(alan), dict) and eski in uyg[alan]:
                 uyg[alan][yeni] = uyg[alan].pop(eski)
@@ -1963,7 +1980,9 @@ def ad_degisikliklerini_uygula(ayar_yolu: Path, durum: dict) -> bool:
         for e, n in anahtar.items():
             if e in kayitlar:
                 kayitlar[n] = dict(kayitlar.pop(e), yazar=yeni)
-        for o in durum.get("ogeler", []):
+        var_olan = {o.get("url") for o in durum.get("ogeler", []) if o.get("yazar") == yeni}
+        durum["ogeler"] = [o for o in durum.get("ogeler", []) if not (o.get("yazar") == eski and o.get("url") in var_olan and not o.get("konu_haberi"))]
+        for o in durum["ogeler"]:
             if o.get("yazar") == eski and not o.get("konu_haberi"):
                 o["yazar"] = yeni
                 o["kaynak_id"] = anahtar.get(o.get("kaynak_id"), o.get("kaynak_id"))

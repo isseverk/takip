@@ -113,7 +113,7 @@ Kaynaklar'da kişinin kartındaki **☆**'e ya da yazar sayfasındaki **☆ Sevd
 
 ## Yazar adını düzeltmek
 
-Kaynaklar'da kişinin ⋯ menüsünden ya da yazar sayfasından **✏️ Adını düzelt**'e bas ve doğru yazılışı gir (ör. *ismail arı* → *İsmail Arı*). Sıradaki kontrolde ad her yerde değişir; geçmiş içerikler, okundu işaretleri ve kapattığın kaynaklar korunur. `kaynaklar.yaml`'daki kişilerde dosyanın kendisi değişmez; düzeltme `kaynaklar_uygulama.json` içinde `ad_esleme` altında saklanır. Başka birinin adını vermek engellenir.
+Kaynaklar'da kişinin ⋯ menüsünden ya da yazar sayfasından **✏️ Adını düzelt**'e bas ve doğru yazılışı gir (ör. *ismail arı* → *İsmail Arı*). Sıradaki kontrolde ad her yerde değişir; geçmiş içerikler, okundu işaretleri ve kapattığın kaynaklar korunur. `kaynaklar.yaml`'daki kişilerde dosyanın kendisi değişmez; düzeltme `kaynaklar_uygulama.json` içinde `ad_esleme` altında saklanır. Uygulamada görünen başka birinin adını vermek engellenir. Takipten çıkardığın (görünmeyen) birinin adını verirsen ikisi tek kişide birleşir: içerikler korunur, gizli kaydın ayrı kaynakları kapalı kalır.
 
 ## Yazar sayfası
 
