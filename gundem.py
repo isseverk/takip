@@ -40,7 +40,7 @@ OLAY_PENCERE_SAAT = 30     # son haberi bundan eski olaya yeni haber eklenmez
 YARI_OMUR_SAAT = 7         # bir haberin sıralamadaki ağırlığı bu sürede yarıya iner
 YAYIN_BASINA_EN_FAZLA = 60 # bir akıştan en çok kaç haber alınsın
 CIKTI_OLAY = 90            # uygulamaya gönderilecek en fazla (özete girmemiş) olay
-OZET_SAKLA = 14            # kaç özet geriye dönük görünsün (günde 2 özet → 7 gün)
+OZET_SAKLA = 3             # en üstteki özet ve altında son 2 özet (haftanın özeti açıksa 14 tutulur: 7 gün)
 
 # Tekrar önleme
 OZET_SAATLERI = ("08:00", "20:00")
@@ -979,16 +979,17 @@ def guncelle(durum: dict, ayar_yolu: Path, al, simdi: datetime | None = None) ->
         if ayar.get("hafta_ozeti") is not True:   # kapalıysa hazırlanmış olanı da sil
             g.pop("hafta", None)
         ozetler = g.setdefault("ozetler", [])
+        sakla = 14 if ayar.get("hafta_ozeti") is True else OZET_SAKLA
         if not ozetler or ozetler[0]["saat"] < _yaz(ozet_siniri(simdi, _saatler(ayar))):
             yeni = ozet_hazirla(g["olaylar"], simdi, ayar, ozetler[0] if ozetler else None, g)
             _asil_adresler(yeni)
             ozetler.insert(0, yeni)
-            del ozetler[OZET_SAKLA:]
             if ayar.get("hafta_ozeti") is True and _hafta_sonu_mu(yeni["saat"], _saatler(ayar)):
                 g["hafta"] = hafta_ozeti(g, _oku(yeni["saat"]), simdi)
             for z in ozetler[4:]:                # eski özetlerde yalnızca başlık kalsın
                 for o in z["olaylar"]:
                     o.pop("kaynaklar", None)
+        del ozetler[sakla:]
         # özetten sonra da yayılan haberlerin ulaştığı en yüksek yayın sayısı (haftanın özeti buna bakar)
         canli = {o["id"]: o for o in g["olaylar"]}
         for z in ozetler[:4]:

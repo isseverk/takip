@@ -736,7 +736,7 @@ footer a{color:var(--soluk)}
         }})));
   }
   const durum = { sekme: "akis", yazar: depo.al("f_yazar", "hepsi"), ara: "", limit: 80, kaynakAra: "" };
-  let ogeler = [];
+  let ogeler = [], akisOgeleri = [];   // akisOgeleri: Akış sekmesinde görünenler
 
   // ───────── yardımcılar
   function el(t, o, ...c){ const e = document.createElement(t); if (o) for (const k in o){
@@ -769,12 +769,16 @@ footer a{color:var(--soluk)}
   function kisaAdres(a){ return (a||"").replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""); }
 
   // ───────── veri
+  const AKIS_KISI_BASINA = 5, AKIS_GUN = 30;
   function veriHazirla(){
     const zaman = o => { const b = new Date(o.bulunma || 0), t = o.tarih ? new Date(o.tarih) : b;
       return (t > new Date(b.getTime() + 6*3600e3)) ? b : t; };
     const gizli = gizlenenler(), gizliKaynak = new Set(gizli.map(g => g.kaynak).filter(Boolean)), gizliYazar = new Set(gizli.map(g => g.yazar).filter(Boolean));
     ogeler = V.ogeler.filter(o => !o.konu_haberi && !gizliKaynak.has(o.kaynak_id) && !gizliYazar.has(o.yazar))
       .map(o => Object.assign(o, {_t: zaman(o), _b: new Date(o.bulunma || 0)})).sort((a,b) => b._t - a._t);
+    // Akışta her kişinin en fazla son AKIS_KISI_BASINA içeriği, AKIS_GUN günden yeniler (yazar sayfasındaki sayılar bütün kayda bakar)
+    const sinir = Date.now() - AKIS_GUN * 864e5, say = {};
+    akisOgeleri = ogeler.filter(o => o._t.getTime() > sinir && (say[o.yazar] = (say[o.yazar] || 0) + 1) <= AKIS_KISI_BASINA);
   }
   // Türkçe harfleri sadeleştirip küçültür (programdaki sade() ile aynı mantık)
   function katla(s){
@@ -911,15 +915,15 @@ footer a{color:var(--soluk)}
 
   function filtrele(){
     const q = sade(durum.ara.trim());
-    return ogeler.filter(o =>
+    return akisOgeleri.filter(o =>
       (durum.yazar === "hepsi" || o.yazar === durum.yazar || (durum.yazar === "__favori" && favoriMi(o.yazar))) &&
       (!q || sade(o.baslik + " " + o.yazar + " " + (o.ozet||"")).includes(q)));
   }
   function akisCiz(){
-    const turSay = {}; for (const o of ogeler){ const t = o.tur||"yazi"; turSay[t] = (turSay[t]||0)+1; }
-    const yazarSay = {}; for (const o of ogeler) yazarSay[o.yazar] = (yazarSay[o.yazar]||0)+1;
+    const turSay = {}; for (const o of akisOgeleri){ const t = o.tur||"yazi"; turSay[t] = (turSay[t]||0)+1; }
+    const yazarSay = {}; for (const o of akisOgeleri) yazarSay[o.yazar] = (yazarSay[o.yazar]||0)+1;
     const yazarlar = [["hepsi", "Tüm yazarlar"]].concat(V.yazarlar.map(y => [y, y, yazarSay[y]||0]));
-    const fav = favoriler(), favSay = ogeler.filter(o => fav.has(o.yazar)).length;
+    const fav = favoriler(), favSay = akisOgeleri.filter(o => fav.has(o.yazar)).length;
     if (durum.yazar === "__favori" && !fav.size) durum.yazar = "hepsi";
     if (durum.yazar !== "__favori" && !yazarlar.some(x => x[0] === durum.yazar)) durum.yazar = "hepsi";
     // satırda yalnızca "Yazar seç", "Tüm yazarlar", "★ Sevdiklerim" ve (seçildiyse) seçili kişi durur
@@ -934,7 +938,7 @@ footer a{color:var(--soluk)}
     const liste = filtrele();
     const akis = $("akis"); akis.replaceChildren();
     if (!liste.length){
-      akis.append(el("div",{class:"bos", text: ogeler.length ? "Bu filtreye uyan içerik yok." :
+      akis.append(el("div",{class:"bos", text: akisOgeleri.length ? "Bu filtreye uyan içerik yok." :
         "Henüz içerik yok. İlk kontrol tamamlanınca burada görünecek."}));
     }
     let sonGun = null, ul = null;
@@ -965,19 +969,19 @@ footer a{color:var(--soluk)}
     }
     $("dahaBtn").hidden = liste.length <= durum.limit;
 
-    const yeniSay = ogeler.filter(yeniMi).length;
+    const yeniSay = akisOgeleri.filter(yeniMi).length;
     durumSatirCiz();
     document.title = (yeniSay ? `(${yeniSay}) ` : "") + V.baslik;
     rozetler();
   }
   function durumSatirCiz(){
-    const yeniSay = ogeler.filter(yeniMi).length;
+    const yeniSay = akisOgeleri.filter(yeniMi).length;
     const ds = $("durumSatir"); ds.replaceChildren();
     ds.append(kontrolSuruyor() ? "Yeni yazılar aranıyor…" : "Son kontrol " + onceki(new Date(V.olusturma)));
     if (yeniSay) ds.append(el("span",{class:"yeni-rozet", text: yeniSay + " yeni"}));
   }
   function rozetler(){
-    const okunmamisYeni = ogeler.filter(o => yeniMi(o) && !okunanlar.has(o.id)).length;
+    const okunmamisYeni = akisOgeleri.filter(o => yeniMi(o) && !okunanlar.has(o.id)).length;
     const r = $("akisRozet"); r.hidden = !okunmamisYeni; r.textContent = okunmamisYeni > 99 ? "99+" : okunmamisYeni;
     if ("setAppBadge" in navigator) { try { okunmamisYeni ? navigator.setAppBadge(okunmamisYeni) : navigator.clearAppBadge(); } catch(e){} }
     const sorun = (V.denetim||[]).filter(d => d.durum && d.durum !== "tamam" && !denetimGizli(d)).length + bekleyenOneriler().length;
@@ -1176,10 +1180,11 @@ footer a{color:var(--soluk)}
         ic.append(el("div",{class:"yazar-kaynak"}, el("span",{class:sinif, text:ikon}), el("span",{class:"tur " + k.tur, text: KAYNAK_TUR[k.tur] || k.tur}), adres));
       }
     }
-    if (kendi.length){
+    const akistaki = akisOgeleri.filter(o => o.yazar === ad);   // akıştakiyle aynı: en fazla 5, son 30 gün
+    if (akistaki.length){
       ic.append(el("div",{class:"alt-baslik", text:"Son içerikler"}));
       const kart = el("div",{class:"kart", style:"margin:4px -4px 0"});
-      kendi.slice(0, 8).forEach(o => kart.append(bultenOge(o)));
+      akistaki.forEach(o => kart.append(bultenOge(o)));
       ic.append(kart);
     }
     if (!$("yazarLevha").open) $("yazarLevha").showModal();
@@ -1350,9 +1355,9 @@ footer a{color:var(--soluk)}
     let yeni = null;
     try { const r = await fetch("veri.json?t=" + Date.now(), {cache: "no-store"}); if (r.ok) yeni = await r.json(); } catch(e){}
     if (!yeni || yeni.olusturma === V.olusturma){ kontrolIzle(); return; }
-    const onceki_ = new Set(ogeler.map(o => o.id));
+    const onceki_ = new Set(akisOgeleri.map(o => o.id));
     V = yeni; veriHazirla(); gecikmeCiz();
-    const say = ogeler.filter(o => !onceki_.has(o.id)).length;
+    const say = akisOgeleri.filter(o => !onceki_.has(o.id)).length;
     // aşağıda bir şey okunuyorsa ekranı altından kaydırma; "Göster"e basınca yenilensin
     const mesgul = window.scrollY > 200 || !!document.querySelector("dialog[open]");
     if (!mesgul) hepsiniCiz();

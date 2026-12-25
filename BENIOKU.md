@@ -120,15 +120,15 @@ Kaynaklar'da kişinin ⋯ menüsünden ya da yazar sayfasından **✏️ Adını
 Akışta, Günün özeti ekranında ya da Kaynaklar'da bir yazarın adına dokun. Açılan sayfada şunlar var:
 - Son 30 günde kaç içerik geldiği ve haftada ortalama kaç yazdığı.
 - Kaynaklarının durumu ve varsa adres denetimi uyarısı.
-- Son içerikleri, yapay zekâ özetleriyle.
+- Akışta görünen son içerikleri (en fazla 5).
 - **Kaynakları düzenle** ve **Adını düzelt** düğmeleri.
 
 ## Akışa hangi yazılar girer?
 
-- Her kişinin **son 1 ayda (30 gün)** yazdığı yazılar akışta görünür. Bir kaynak ilk eklendiğinde de son 30 günün yazıları (en az en yeni 3'ü) akışa konur ("yeni" sayılmaz).
+- Akışta her kişinin **en fazla son 5 içeriği** görünür ve **30 günden eskiler gösterilmez**. Bir kaynak ilk eklendiğinde de son 30 günün yazıları (en az en yeni 3'ü) alınır ("yeni" sayılmaz).
 - Sonraki her kontrolde yalnızca yeni yazılar eklenir. Yazının sayfasında tarih yoksa adresteki gün kullanılır (ör. `…/2026-10-23/…`); saati bilinmediği için kartta saat yazmaz.
 - Sitenin listesinde sonradan beliren eski bir yazı ("çok okunanlar" kutusu gibi) 3 günden eskiyse "yeni" sayılmaz, 30 günden eskiyse hiç alınmaz.
-- Akışta 45 günden eski içerik tutulmaz (yazının kendi tarihine bakılır).
+- Program 45 günlük içeriği saklar (yazının kendi tarihine bakılır). Yazar sayfasındaki "son 30 günde kaç içerik" sayısı bunlardan hesaplanır; akışta yine yalnızca son 5'i görünür. **Günün özeti** ekranı seçtiğin aralıktaki bütün içerikleri gösterir.
 
 ## Doğrulama işareti (✓ / ?)
 
@@ -174,6 +174,7 @@ Program 50'den fazla haber yayınının kendi RSS akışını yarım saatte bir 
 - **Türkiye ve ekonomi haberleri gösterilmez.** Bu yayınlar yine okunur, çünkü dünya haberlerini kaç yayının verdiğini onlar da artırır.
 - **Aynı haber ikinci kez çıkmaz:** Özete giren her haber bir hafta hatırlanır. Onu yazan yayın sayısı artsa da, haber başka başlıkla ya da İngilizce olarak yeniden gelse de özete girmez.
 - **yeni gelişme:** Daha önce özete girmiş bir konu ancak yeni başlıkların en az yarısında, eskilerde hiç geçmeyen bir bilgi varsa döner. Yeni başlığıyla görünür, altında önceki başlık yazar. Hiç istemiyorsan `gundem.yaml`'da `gelismeler: false` yap.
+- **Eski özetler:** Sekmenin altında yalnızca son 2 özet durur, daha eskileri silinir.
 - **Sıradaki özete kadar birikenler:** İki özet arasında çıkan haberler burada kapalı durur. Beklemeden bakmak istersen dokun.
 - **Yapay zekâ:** Bu konudaki haberler hangi yayında çıkarsa çıksın başlığından tanınır ve bu konuya girer. Yalnızca yapay zekâ yazan İngilizce akışlar ve Türkçe teknoloji yayınları da okunur; teknoloji yayınlarının öteki haberleri alınmaz.
 - **Spor:** Yalnızca Galatasaray, Fenerbahçe, Beşiktaş ve Trabzonspor haberleri alınır. Liste `gundem.yaml` içindeki `spor_yalniz` satırındadır.
