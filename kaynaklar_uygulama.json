@@ -467,5 +467,12 @@
     "GÖKÇER TAHİNCİOĞLU",
     "ERGİN YILDIZOĞLU",
     "EVREN BALTA"
+  ],
+  "ad_degisiklikleri": [
+    {
+      "eski": "Barış pehlivan",
+      "yeni": "BARIŞ PEHLİVAN",
+      "zaman": "2026-12-25T09:22:45.447Z"
+    }
   ]
 }
