@@ -2091,6 +2091,7 @@ def calistir(ayar_yolu: Path, sadece_kontrol: bool = False, zorla_denetim: bool 
         a = ayar["ayarlar"]
     dogrulama_isaretini_tamamla(ayar, durum)
     gec_gelen_eskileri_ayikla(durum)
+    ayni_yazilari_birlestir(durum)
     basliklari_onar(ist, durum)
     # (günlük yeni kaynak taraması kullanıcının isteğiyle kapatıldı; gunluk_tarama() artık çağrılmıyor)
     akis_siniri = simdi() - timedelta(days=int(a.get("akista_tutulacak_gun", 45)))
@@ -2177,6 +2178,18 @@ def calistir(ayar_yolu: Path, sadece_kontrol: bool = False, zorla_denetim: bool 
         dogrula = k.get("dogrula", bool(k.get("yazar_dizini")) or kd.get("tahmini", False))
         eklenen = 0
         for o in taze:
+            ayni = _ayni_yazi(durum["ogeler"] + yeni_ogeler, y["ad"], o["url"])
+            if ayni:
+                # site yazının adresini ve başlığını sonradan değiştirmiş: yeni yazı sayma, eski kaydı güncelle
+                # (kimliği aynı kalır: okundu, arşiv ve akıştan kaldırma işaretleri korunur)
+                baslik = yazar_adini_at(o.get("baslik") or "", y["ad"])
+                ayni["url"] = o["url"]
+                if baslik and sade(baslik) != sade(y["ad"]):
+                    ayni["baslik"] = baslik
+                gorulen.add(o["url"])
+                mevcut_url.add(o["url"])
+                print(f"   ↻ {etiket}: yazının adresi değişmiş, aynı yazı güncellendi: {ayni['baslik'][:60]}")
+                continue
             yedekten = bool(o.pop("_yedek", False))
             imza_dogrulandi = False
             if tur == "sayfa" and not yedekten and ayrinti_sayaci < ayrinti_siniri \
@@ -2554,6 +2567,50 @@ def _etiket_tahmin(k: dict, tur: str) -> str:
     adres = k.get("url") or k.get("yazar_dizini") or ""
     host = urlparse(adres).netloc.replace("www.", "")
     return host.split(".")[0].capitalize() if host else tur
+
+
+_YAZI_NO = re.compile(r"(\d{5,})(?:\.[a-z]{2,5})?/?$")
+
+
+def yazi_numarasi(url: str) -> tuple[str, str] | None:
+    """Adresin sonundaki yazı numarası (birgun.net/makale/…-754572). Site başlığı düzeltince adresteki yazı adı
+    değişir ama numara aynı kalır: "tekin-de-ozata-…-754572" → "gursel-tekin-de-ozata-…-754572"."""
+    try:
+        u = urlparse(url or "")
+    except Exception:
+        return None
+    m = _YAZI_NO.search(u.path)
+    if not m or re.fullmatch(r"(?:19|20)\d{6}", m.group(1)):     # sondaki tarih (20261229) yazı numarası değildir
+        return None
+    return u.netloc.lower().removeprefix("www."), m.group(1)
+
+
+def _ayni_yazi(ogeler: list[dict], yazar: str, url: str) -> dict | None:
+    """Aynı kişinin, aynı sitede aynı numaralı ama başka adresli yazısı (adresi sonradan değişmiş aynı yazı)."""
+    no = yazi_numarasi(url)
+    if not no:
+        return None
+    return next((o for o in ogeler if o.get("yazar") == yazar and o.get("url") != url and yazi_numarasi(o.get("url")) == no), None)
+
+
+def ayni_yazilari_birlestir(durum: dict) -> None:
+    """Adresi sonradan değiştiği için akışa iki kez girmiş yazıları teke indirir. İlk kayıt kalır (okundu, arşiv
+    işaretleri onun kimliğine bağlı); adresi ve başlığı en son görülenle güncellenir."""
+    gruplar: dict[tuple, list] = {}
+    for o in durum.get("ogeler", []):
+        no = yazi_numarasi(o.get("url"))
+        if no and not o.get("konu_haberi"):
+            gruplar.setdefault((o.get("yazar"), no), []).append(o)
+    fazla = []
+    for l in gruplar.values():
+        if len(l) > 1:
+            l.sort(key=lambda o: o.get("bulunma") or "")
+            l[0].update(url=l[-1]["url"], baslik=l[-1]["baslik"])
+            fazla += l[1:]
+            print(f"↻ aynı yazı iki kez akışta, birleştirildi: {l[0]['yazar']} — {l[0]['baslik'][:60]}")
+    if fazla:
+        silinecek = {id(o) for o in fazla}
+        durum["ogeler"] = [o for o in durum["ogeler"] if id(o) not in silinecek]
 
 
 def _ayni_baslik_var(ogeler: list[dict], yazar: str, baslik: str) -> bool:

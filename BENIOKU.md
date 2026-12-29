@@ -129,6 +129,7 @@ Akışta, Günün özeti ekranında ya da Kaynaklar'da bir yazarın adına dokun
 
 ## Akışa hangi yazılar girer?
 
+- Site bir yazının başlığını sonradan düzeltip adresini değiştirse de (ör. BirGün'de `tekin-de-…-754572` → `gursel-tekin-de-…-754572`) adresin sonundaki yazı numarası aynı kaldığı için yazı akışa ikinci kez girmez; mevcut kart yeni başlık ve adresle güncellenir, okundu ve arşiv işaretleri korunur.
 - Akışta her kişinin **en fazla son 5 içeriği** görünür ve **30 günden eskiler gösterilmez**. Bir kaynak ilk eklendiğinde de son 30 günün yazıları (en az en yeni 3'ü) alınır ("yeni" sayılmaz).
 - Sonraki her kontrolde yalnızca yeni yazılar eklenir. Yazının sayfasında tarih yoksa adresteki gün kullanılır (ör. `…/2026-10-23/…`); saati bilinmediği için kartta saat yazmaz.
 - Sitenin listesinde sonradan beliren eski bir yazı ("çok okunanlar" kutusu gibi) 3 günden eskiyse "yeni" sayılmaz, 30 günden eskiyse hiç alınmaz.
