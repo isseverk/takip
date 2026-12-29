@@ -125,6 +125,9 @@ def genel_mi(k: str) -> bool:
         _YERLER.update(_yer_kokleri())
         _YERLER.update(k for k, _ in kokler("ceo karar kararı başkan bakan genel müdür şirket yüzde milyon milyar trilyon dolar lira "
                                             "euro kişi toplantı mesaj uyarı ünlü dikkat kritik yıllık "
+                                            # başlık kalıpları: ortak olmaları iki haberi aynı olay yapmaz ("yıla damga vuran 8 grafik")
+                                            "damga vuran sosyal medya yürek yakan korkutan sevindiren acı haber flaş gelişme detaylar "
+                                            "merak edilen dikkat çeken gündeme oturdu şok "
                                             "tekirdağ çorlu çerkezköy süleymanpaşa malkara edirne keşan kırklareli lüleburgaz babaeski trakya"))
     return k in _YERLER or bool(_YIL.fullmatch(k))
 
@@ -376,28 +379,73 @@ def carpim(a: dict, b: dict) -> float:
 
 
 class Olay:
-    __slots__ = ("kayit", "vek", "top")
+    __slots__ = ("kayit", "vek", "top", "yayin", "df")
 
     def __init__(self, kayit: dict):
-        self.kayit, self.vek, self.top = kayit, [], defaultdict(float)
+        self.kayit, self.vek, self.top, self.yayin, self.df = kayit, [], defaultdict(float), [], Counter()
 
-    def vektor_ekle(self, v: dict):
+    def vektor_ekle(self, v: dict, yayin: str = ""):
         self.vek.append(v)
+        self.yayin.append(yayin)
+        self.df.update(v.keys())
         for k, x in v.items():
             self.top[k] += x
 
-    def benzerlik(self, v: dict) -> tuple[float, float]:
-        boy = math.sqrt(sum(x * x for x in self.top.values())) or 1.0
-        return carpim(v, self.top) / boy, max((carpim(v, u) for u in self.vek[-14:]), default=0.0)
+    def baskalari(self, yayin: str) -> tuple[dict, list, Counter]:
+        """Olayın, verilen yayının kendi başlıkları dışında kalan kısmı. Bir yayın aynı kalıpla başlayan dizi
+        başlıkları atar ("Ruşen Çakır yorumladı: …", "X yazdı: …"); bunlar kendi aralarında olay kurmasın ve
+        o kalıptaki adı taşıyan ilgisiz haberleri (ör. Uğurcan Çakır) içine çekmesin."""
+        if not yayin or yayin not in self.yayin:
+            return self.top, self.vek, self.df
+        top, vek, df = defaultdict(float), [], Counter()
+        for v, y in zip(self.vek, self.yayin):
+            if y != yayin:
+                vek.append(v)
+                df.update(v.keys())
+                for k, x in v.items():
+                    top[k] += x
+        return top, vek, df
+
+    def benzerlik(self, v: dict, yayin: str = "") -> tuple[float, float, dict, Counter, int]:
+        top, vek, df = self.baskalari(yayin)
+        boy = math.sqrt(sum(x * x for x in top.values())) or 1.0
+        return carpim(v, top) / boy, max((carpim(v, u) for u in vek[-14:]), default=0.0), top, df, len(vek)
 
     def merkez(self) -> dict:
         boy = math.sqrt(sum(x * x for x in self.top.values())) or 1.0
         return {k: x / boy for k, x in self.top.items()}
 
 
-def _ortak(v: dict, top: dict, vek: Vektorler, dil: str) -> int:
-    """İki tarafta da geçen, ayırt edici (sık geçmeyen) kök sayısı. Yer adları ve yıllar sayılmaz."""
-    return sum(1 for k in v if k in top and vek.idf(k, dil) > 2.2 and not (dil != "en" and genel_mi(k)))
+_TAKIM: set[str] = set()
+CEKIRDEK_BASLIK = 4      # bu kadar ya da daha çok başlıklı olayda, olaya katılmak için ortak kökler en az iki başlıkta geçmeli
+
+
+def _takim_kokleri() -> set[str]:
+    if not _TAKIM:
+        _TAKIM.update(k for k, _ in kokler("galatasaray fenerbahçe beşiktaş trabzonspor aslan cimbom kanarya kartal fırtına "
+                                            "sarı-kırmızı sarı-lacivert siyah-beyaz bordo-mavi sarı kırmızı lacivert siyah beyaz bordo mavi"))
+    return _TAKIM
+
+
+def _ortak(v: dict, top: dict, vek: Vektorler, dil: str, df: Counter | None = None, n: int = 0) -> int:
+    """İki tarafta da geçen, ayırt edici (sık geçmeyen) kök sayısı. Yer adları ve yıllar sayılmaz.
+    Büyük takımların adları en çok bir kez sayılır: "Galatasaray'da ayrılık" ile "Fenerbahçe'de ayrılık" ya da
+    takımların ortak sponsor haberi, takım adı yüzünden aynı olay olmasın. Olay üç ya da daha çok başlıklıysa
+    yalnızca en az iki başlığında geçen kökler sayılır: tek bir başlığın sözcüğü (ör. "sosyal medyadan veda etti")
+    ilgisiz haberi ("Valilik sosyal medyadan ilan etti") olaya bağlamasın. (Bu sayı küçük olaylarda uygulanmaz:
+    "Dursun Özbek" ile "Özbek" gibi farklı yazılışlar ayrı kalmasın.)"""
+    takimlar, takim, say = _takim_kokleri(), False, 0
+    for k in v:
+        if k not in top or vek.idf(k, dil) <= 2.2 or (dil != "en" and genel_mi(k)):
+            continue
+        if df is not None and n >= CEKIRDEK_BASLIK and df[k] < 2:
+            continue
+        if k in takimlar:
+            if takim:
+                continue
+            takim = True
+        say += 1
+    return say
 
 
 def _ayirt_ediciler(v: dict, vek: Vektorler, dil: str, sinir: float) -> list[str]:
@@ -424,7 +472,7 @@ def olaylara_ayir(haberler: list[dict], eski: list[dict], simdi: datetime) -> li
         for x in o["kaynaklar"]:
             bilinen.add((o["dil"], x["u"].split("?")[0]))
             v = vek.vektor(x["b"], "", o["dil"])
-            ol.vektor_ekle(v)
+            ol.vektor_ekle(v, x.get("y", ""))
             dizine_yaz(len(olaylar), v, o["dil"])
         olaylar.append(ol)
 
@@ -435,16 +483,23 @@ def olaylara_ayir(haberler: list[dict], eski: list[dict], simdi: datetime) -> li
         adaylar = Counter()
         for k in _ayirt_ediciler(v, vek, dil, 1.6):
             adaylar.update(dizin[dil].get(k, ()))
-        en_iyi, puan = None, 0.0
+        en_iyi, puan, engelli = None, 0.0, False
         for i, _ in adaylar.most_common(60):
             ol = olaylar[i]
             if h["t"] - _oku(ol.kayit["son"]) > timedelta(hours=OLAY_PENCERE_SAAT):
                 continue
-            ort, tek = ol.benzerlik(v)
             # kalabalık olay (ör. günlerce süren soruşturma) ilgisiz haberleri de çekmesin
             esik = ESIK_KATIL + min(0.10, 0.005 * max(0, len(ol.vek) - 6))
-            if (ort >= esik or tek >= ESIK_TEK) and (tek >= 0.62 or _ortak(v, ol.top, vek, dil) >= 2) and max(ort, tek * 0.8) > puan:
-                en_iyi, puan = i, max(ort, tek * 0.8)
+            uyar = lambda ort, tek, top, df, n: (ort >= esik or tek >= ESIK_TEK) and (tek >= 0.62 or _ortak(v, top, vek, dil, df, n) >= 2)
+            ort, tek, *kalan = ol.benzerlik(v)
+            if not uyar(ort, tek, *kalan) or max(ort, tek * 0.8) <= puan:
+                continue
+            en_iyi, puan = i, max(ort, tek * 0.8)
+            # aynı yayının kendi başlıkları çıkarılınca da uymalı: dizi başlıkları ("Ruşen Çakır yorumladı: …")
+            # kendi aralarında olay kurmasın, kalıptaki adı taşıyan ilgisiz haberi (Uğurcan Çakır) çekmesin
+            engelli = h["yayin"] in ol.yayin and not uyar(*ol.benzerlik(v, h["yayin"]))
+        if en_iyi is not None and engelli:       # en uygun olay engellendiyse ikinci uyguna kayma, yeni olay aç
+            en_iyi = None
         if en_iyi is None:
             en_iyi = len(olaylar)
             olaylar.append(Olay({"id": _kimlik(h["url"]), "dil": dil, "ilk": _yaz(h["t"]), "son": _yaz(h["t"]),
@@ -469,7 +524,15 @@ def olaylara_ayir(haberler: list[dict], eski: list[dict], simdi: datetime) -> li
                 continue
             b = olaylar[j]
             yakin = carpim(m, b.merkez())
-            if yakin >= ESIK_BIRLESTIR and (yakin >= 0.62 or _ortak(b.top, a.top, vek, dil) >= 2) \
+            uyar = yakin >= ESIK_BIRLESTIR and (yakin >= 0.62 or _ortak(b.top, a.top, vek, dil) >= 2)
+            # tek yayının başlıklarından oluşan olay, o yayının öteki başlıkları üzerinden bağlanmasın
+            tek_yayin = set(b.yayin)
+            if uyar and len(tek_yayin) == 1 and tek_yayin <= set(a.yayin):
+                atop = a.baskalari(next(iter(tek_yayin)))[0]
+                boy = math.sqrt(sum(x * x for x in atop.values())) or 1.0
+                yakin2 = carpim(b.merkez(), atop) / boy if atop else 0.0
+                uyar = yakin2 >= ESIK_BIRLESTIR and (yakin2 >= 0.62 or _ortak(b.top, atop, vek, dil) >= 2)
+            if uyar \
                     and abs(_oku(a.kayit["son"]) - _oku(b.kayit["son"])) < timedelta(hours=OLAY_PENCERE_SAAT):
                 _birlestir(a, b)
                 yutulan.add(j)
@@ -481,7 +544,7 @@ def _haber_ekle(ol: Olay, h: dict, v: dict):
     o["ilk"], o["son"] = min(o["ilk"], t), max(o["son"], t)
     for k, x in h["oy"].items():
         o["oy"][k] = round(o["oy"].get(k, 0) + x, 2)
-    ol.vektor_ekle(v)
+    ol.vektor_ekle(v, h["yayin"])
     kayit = {"y": h["yayin"], "g": h["grup"], "b": h["baslik"], "u": h["url"], "t": t}
     if h.get("yz"):
         kayit["yz"] = 1
@@ -499,8 +562,8 @@ def _birlestir(a: Olay, b: Olay):
     for k, v in y["oy"].items():
         x["oy"][k] = round(x["oy"].get(k, 0) + v, 2)
     x["kaynaklar"] += y["kaynaklar"]
-    for v in b.vek:
-        a.vektor_ekle(v)
+    for v, y in zip(b.vek, b.yayin):
+        a.vektor_ekle(v, y)
 
 
 def _kimlik(url: str) -> str:
@@ -539,10 +602,11 @@ def takim_deseni(ayar: dict) -> re.Pattern | None:
 
 
 def takim_mi(o: dict, desen: re.Pattern) -> bool:
-    """Haberi veren yayınların yarısı ya da haberin başlığı bu takımlardan birini anıyor mu?"""
+    """Haberi veren yayınların yarısı (ya da en az üçü) veya haberin başlığı bu takımlardan birini anıyor mu?
+    Üç yayın yeter: "Salah'ın adı Trabzon'da caddeye verildi" başlıklarının çoğunda takım değil şehir adı geçer."""
     yayin = {x["y"] for x in o["kaynaklar"]}
     anan = {x["y"] for x in o["kaynaklar"] if desen.search(sade(x["b"]))}
-    return len(anan) * 2 >= len(yayin) or bool(desen.search(sade(temsil_basligi(o)["b"])))
+    return len(anan) * 2 >= len(yayin) or len(anan) >= 3 or bool(desen.search(sade(temsil_basligi(o)["b"])))
 
 
 _ASAYIS = re.compile(
@@ -615,8 +679,11 @@ def temsil_basligi(o: dict) -> dict:
         return ks[0]
     vek = Vektorler([(o["dil"], x["b"]) for x in ks])
     vs = [vek.vektor(x["b"], "", o["dil"]) for x in ks]
-    # olayın içinde SIK geçen sözcükler önemlidir; bu yüzden burada idf yerine yaygınlık kullanılır
-    sik = Counter(k for v in vs for k in v)
+    # olayın içinde SIK geçen sözcükler önemlidir; bu yüzden burada idf yerine yaygınlık kullanılır.
+    # Yaygınlık kaç ayrı yayında geçtiğiyle ölçülür: bir yayının kalıplaşmış dizi başlıkları öne çıkmasın.
+    sik = Counter()
+    for y in {x["y"] for x in ks}:
+        sik.update({k for x, v in zip(ks, vs) if x["y"] == y for k in v})
 
     def puan(i: int) -> float:
         b, v = ks[i]["b"], vs[i]
